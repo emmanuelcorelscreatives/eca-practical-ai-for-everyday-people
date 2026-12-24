@@ -1,0 +1,96 @@
+EMMANUEL CORELS ACADEMY — PRACTICAL AI FOR EVERYDAY PEOPLE
+Lesson 2: The 4-Part Everyday Prompt Formula (Role, Task, Context, Format)
+10 Copy-and-Paste Everyday Prompt Templates (Works in ChatGPT, Claude & Google Gemini)
+========================================================================================
+
+THE 4-PART FORMULA AT A GLANCE:
+  1. ROLE    — Who should the AI act as?
+  2. TASK    — What exact job do you want done?
+  3. CONTEXT — What real-life details, limits, or tone matter?
+  4. FORMAT  — How should the answer look?
+
+PRIVACY REMINDER: Never paste passwords, full account numbers, Social Security numbers,
+credit card numbers, or private medical IDs into any AI chat window.
+
+----------------------------------------------------------------------------------------
+1. WAIVE A LATE FEE (Live Demo 1 from Lesson 2)
+----------------------------------------------------------------------------------------
+Role: Act as a polite, calm consumer advocate.
+Task: Write a short email asking my internet provider to waive a $25 late fee.
+Context: I have paid on time for three years, forgot this month while traveling, and paid the full balance today. Keep the tone warm and respectful.
+Format: Under 110 words, ready to send, with a clear subject line and zero bracketed placeholders except my name.
+
+----------------------------------------------------------------------------------------
+2. SIMPLIFY A CONFUSING INSURANCE OR UTILITY NOTICE (Live Demo 2 from Lesson 2)
+----------------------------------------------------------------------------------------
+Role: Act as a patient plain-English translator for everyday homeowners.
+Task: Explain what this renewal notice means for my wallet.
+Context: I dislike legal jargon and just want to know if my bill is going up, why, and what deadline matters.
+Format: 3 short bullet points plus one bold action step at the bottom.
+
+Sample Notice (from Lesson 2):
+"Pursuant to Section 14(b), your annual dwelling premium adjusts from $1,420 to $1,615 effective Feb 1 due to regional replacement-cost indexing; optional $2,500 deductible election must be submitted by Jan 20 to reduce premium by 11%."
+
+----------------------------------------------------------------------------------------
+3. BUDGET WEEKEND DINNER & GROCERY PLAN (Live Demo 3 from Lesson 2)
+----------------------------------------------------------------------------------------
+Role: Act as a practical, budget-conscious family cook.
+Task: Build a Saturday and Sunday dinner plan for four people.
+Context: Total grocery budget is $45, no seafood, and each dinner must take under 30 minutes to cook.
+Format: A short 2-day meal list followed by one grouped grocery checklist with estimated prices.
+
+----------------------------------------------------------------------------------------
+4. POLITE LANDLORD OR REPAIR REQUEST
+----------------------------------------------------------------------------------------
+Role: Act as a calm, respectful tenant communicator.
+Task: Write a message to my landlord reporting a slow leak under the bathroom sink.
+Context: I first noticed it yesterday, placed a bucket underneath so there is no water damage, and am available Tuesday or Thursday afternoon for a plumber.
+Format: 4 short sentences, friendly and clear, suitable for text or email.
+
+----------------------------------------------------------------------------------------
+5. DECLINE AN INVITATION WITHOUT AWKWARDNESS
+----------------------------------------------------------------------------------------
+Role: Act as a warm, thoughtful friend.
+Task: Write a polite text declining a Saturday evening dinner invitation.
+Context: I have had an exhausting week and need a quiet night to recharge, but I genuinely value the friendship and want to suggest coffee next weekend instead.
+Format: 3 short, natural sentences — warm and genuine, not overly formal.
+
+----------------------------------------------------------------------------------------
+6. COMPARE TWO EVERYDAY PURCHASES (E.G., VACUUMS OR HEADPHONES)
+----------------------------------------------------------------------------------------
+Role: Act as an unbiased consumer product advisor.
+Task: Compare a cordless stick vacuum versus a corded upright vacuum for a two-bedroom apartment.
+Context: We have one shedding dog, mostly hardwood floors with two area rugs, and a budget under $250.
+Format: A simple 3-column comparison table (Feature, Cordless, Corded) plus a 2-sentence recommendation at the bottom.
+
+----------------------------------------------------------------------------------------
+7. PREPARE QUESTIONS FOR A DOCTOR OR MECHANIC APPOINTMENT
+----------------------------------------------------------------------------------------
+Role: Act as a supportive patient advocate.
+Task: Give me smart, plain-English questions to ask my doctor about starting a new blood pressure medication.
+Context: I want to understand common side effects, whether to take it with food, and when I should follow up — without scary medical jargon.
+Format: 5 short numbered questions I can read directly from my phone.
+
+----------------------------------------------------------------------------------------
+8. PLAN A RELAXED 2-DAY FAMILY ROAD TRIP
+----------------------------------------------------------------------------------------
+Role: Act as a laid-back family travel planner.
+Task: Create a relaxed Saturday-to-Sunday itinerary for a weekend trip to a nearby coastal town.
+Context: Two adults and two kids (ages 7 and 10), moderate budget, no packed schedule — we want one outdoor activity and one great casual meal each day.
+Format: Morning, Afternoon, and Evening bullet points for each day.
+
+----------------------------------------------------------------------------------------
+9. TURN A MESSY VOICE NOTE INTO A CLEAN TO-DO LIST
+----------------------------------------------------------------------------------------
+Role: Act as a calm personal organizer.
+Task: Turn my messy brain-dump paragraph below into a prioritized weekend checklist.
+Context: I only have 4 free hours on Saturday and want to knock out the most urgent errands first.
+Format: Two short groups ("Must Do Saturday" and "Can Wait Until Next Week") with estimated minutes next to each item.
+
+----------------------------------------------------------------------------------------
+10. SMALL-SPACE HOW-TO CHECKLIST (From Lesson 2 Quick Check)
+----------------------------------------------------------------------------------------
+Role: Act as a friendly neighbor.
+Task: Explain how to compost kitchen scraps on a small apartment balcony without bad smells.
+Context: I am a complete beginner with zero gardening gear and want a low-cost setup.
+Format: 5 short numbered steps under 150 words that I can tape to my fridge.

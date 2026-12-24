@@ -1,3 +1,0 @@
-# Banner provenance and permission
-
-Both the SVG master and actual PNG export are self-created Academy practice artwork, released under CC0-1.0. This is a fictional event, with no third-party logo, stock photograph, private data or real booking claim. `garden-open-day-banner-v1.svg` is the editable source. `garden-open-day-banner-v1.png` is the actual raster-rendered included attachment matching the saved scene example; inspect the included PNG, not merely its icon. Raster export proof preserves exact source/output hashes. Both support only the event facts supplied in event-brief.json. Accessibility and contact details remain absent.

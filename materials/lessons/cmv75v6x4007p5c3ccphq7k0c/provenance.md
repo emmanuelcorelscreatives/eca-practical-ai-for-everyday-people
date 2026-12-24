@@ -1,3 +1,0 @@
-# Practice data and limitations
-All datasets and examples here are fictional, self-created teaching material prepared by Emmanuel Corels Academy. The garden scenario and six-task structure follow the saved authored lesson. Generated draft examples are labelled as such; they are not vendor UI captures, real messages, actual assistant test histories or independent fact evidence. Test logs are intentionally blank until observed. Dates in the lesson's rewriting revision are teaching-scenario dates, not today's review claim.
-No copyrighted vendor UI, account, credential or learner data is included.

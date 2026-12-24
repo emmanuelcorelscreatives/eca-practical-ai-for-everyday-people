@@ -1,0 +1,50 @@
+Practical AI for Everyday People — Lesson 1 Sample Everyday Prompts
+Emmanuel Corels Academy | Course: Practical AI for Everyday People
+====================================================================
+
+BUCKET 1: CHAT AI (ChatGPT, Claude, Google Gemini)
+Best for: Writing, rewriting tone, brainstorming, everyday planning, plain-English explanations.
+
+1. Polite Landlord Email (Shown Live in Lesson 1 — chatgpt.com):
+Rewrite this into a polite, calm 4-sentence email to my landlord: "Hey the kitchen sink has been leaking under the cabinet for 3 days and water is ruining the wood, please send a plumber asap."
+
+2. 3-Day Budget Dinner Plan (Shown Live in Lesson 1 — gemini.google.com):
+Give me a 3-day simple budget dinner plan using chicken, rice, and frozen broccoli in 3 short bullet points.
+
+3. Plain-English Explanation (Try in ChatGPT, Claude, or Gemini):
+Explain how a home mortgage escrow account works in 5 short bullet points using plain everyday English, as if you are explaining it to a friend over coffee.
+
+4. Calm To-Do List Reset:
+Here is my messy list of errands for Saturday: [paste your list]. Group them into Morning, Afternoon, and Quick 5-Minute Wins so I don't feel overwhelmed.
+
+
+BUCKET 2: SEARCH AI (Perplexity, ChatGPT Live Web Search)
+Best for: Current fees, prices, store policies, travel rules, and product comparisons with clickable sources.
+
+5. Current Airline Fee Check (Shown Live in Lesson 1):
+What is the exact Delta Air Lines standard first checked bag fee for US domestic main cabin flights today, and give me the official link?
+
+6. Everyday Shopping Comparison (Shown in Lesson 1 — perplexity.ai):
+Best budget carry-on luggage under $150 with warranty links
+
+7. Store Return Policy Check:
+What is the current return window and restocking fee policy for electronics at Best Buy today? Link the official return policy page.
+
+
+BUCKET 3: DOCUMENT AI (NotebookLM — notebooklm.google.com)
+Best for: Reading YOUR own PDFs, leases, insurance policies, manuals, and handouts with exact citations.
+
+8. Apartment Lease Hidden-Fee Audit (Upload your lease PDF to NotebookLM first):
+List every fee, deposit, late-rent grace period, and early termination penalty mentioned in this lease, and quote the exact section for each one.
+
+9. Car Owner's Manual Quick Lookup (Upload your car's PDF manual):
+According to this manual, what tire pressure and oil grade are recommended, and what does the amber wrench dashboard light mean?
+
+10. School or Benefits Handbook Summary:
+Summarize the 5 most important deadlines and attendance rules from this handbook in plain English with page references.
+
+
+EVERYDAY SAFETY REMINDER
+------------------------
+Never paste passwords, Social Security numbers, credit card numbers, or private bank logins into any AI tool.
+Always click the source link to double-check important money, travel, legal, or health facts.
