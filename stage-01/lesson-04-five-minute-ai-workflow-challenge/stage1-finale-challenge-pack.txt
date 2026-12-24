@@ -1,0 +1,115 @@
+================================================================================
+PRACTICAL AI FOR EVERYDAY PEOPLE — STAGE 1 FINALE CHALLENGE PACK (LESSON 4)
+Instructor: Emmanuel Corels (Emmanuel Corels Academy)
+================================================================================
+
+YOUR 3-STEP 5-MINUTE EVERYDAY AI WORKFLOW
+--------------------------------------------------------------------------------
+Step 1: PICK THE RIGHT TOOL
+  - Chat AI (ChatGPT or Google Gemini) -> Drafting, brainstorming, planning, checklists
+  - Search AI (Perplexity)             -> Live current facts, hours, prices, clickable sources
+  - Document AI (NotebookLM)           -> Your own PDFs, leases, manuals, policies with page citations
+
+Step 2: WRITE A 4-PART PROMPT
+  [Role] + [Context] + [Task] + [Format]
+
+Step 3: COACH WITH 1-2 FOLLOW-UPS (SAME CHAT!)
+  - Adjust the Tone    ("Make this warmer and less stiff.")
+  - Trim or Reshape    ("Cut this under 45 words" / "Turn into a 5-step checklist.")
+  - Swap One Detail    ("Swap outdoor walk for a cozy indoor option.")
+  - Interview Me First ("Ask me 3 quick questions before writing.")
+
+================================================================================
+6 REAL-WORLD 5-MINUTE CHALLENGES (TRY THEM YOURSELF!)
+================================================================================
+
+CHALLENGE 1: THE BANGING WASHING MACHINE (DEMO 1 FROM LESSON 4)
+  Goal: Safely troubleshoot a household appliance before paying for a repair call.
+  Best Tool: Chat AI (ChatGPT or Google Gemini)
+  Starter 4-Part Prompt:
+    "Act as a friendly home appliance expert. My 6-year-old front-load washing
+     machine started making a loud banging noise during the spin cycle. Explain
+     the top 3 safest things a beginner should check first before calling a
+     repair technician. Use plain English and short bullet points."
+  Follow-Up Twist (Same Chat):
+    "Turn those top 3 checks into a 5-step safety checklist I can do in under
+     5 minutes with zero tools."
+
+--------------------------------------------------------------------------------
+CHALLENGE 2: PARENTS' SUNDAY VISIT ON A $60 BUDGET (DEMO 2 FROM LESSON 4)
+  Goal: Plan an entire relaxed afternoon, comfort dinner, grocery list & text invite.
+  Best Tool: Chat AI (Google Gemini or ChatGPT)
+  Starter 4-Part Prompt:
+    "Act as a thoughtful family host planner. My parents in their late 60s are
+     visiting this Sunday from 1 PM to 7 PM. My mom prefers quiet places instead
+     of loud restaurants, my dad loves simple home-cooked comfort food, and my
+     total budget is 60 dollars. Give me a relaxed afternoon plan, an easy
+     dinner idea with a short grocery list, and a warm text message inviting
+     them over. Format it in three clean sections."
+  Follow-Up Twist (Same Chat):
+    "Love this plan! Two quick tweaks: swap any outdoor activity for a cozy
+     indoor option in case it is chilly, and make the text message even warmer
+     and under 45 words."
+
+--------------------------------------------------------------------------------
+CHALLENGE 3: SUNDAY HOLIDAY PHARMACY HOURS (QUICK CHECK A)
+  Goal: Confirm whether a local pharmacy or clinic is open today with verified hours.
+  Best Tool: Search AI (Perplexity)
+  Starter 4-Part Prompt:
+    "Act as a helpful local assistant. I need to pick up a prescription this
+     Sunday holiday in [Your City/Neighborhood]. List 3 major pharmacy chains
+     open today with their typical holiday hours and official store-locator
+     links so I can double-check before driving over. Use a short bullet list."
+  Follow-Up Twist (Same Chat):
+    "Which of those usually has a 24-hour drive-thru option, and what should I
+     verify on their website first?"
+
+--------------------------------------------------------------------------------
+CHALLENGE 4: THE 22-PAGE APARTMENT LEASE PET DEPOSIT (QUICK CHECK B)
+  Goal: Find an exact rule inside your own PDF without AI guessing or inventing clauses.
+  Best Tool: Document AI (NotebookLM)
+  Starter Steps:
+    1. Upload your lease PDF (remove sensitive IDs first if desired) into a new
+       NotebookLM notebook.
+    2. Ask: "Based ONLY on this uploaded lease, what is the exact pet deposit
+       amount, monthly pet rent, and notice requirement? Quote the exact section
+       and page number."
+  Follow-Up Twist (Same Notebook):
+    "Summarize all move-out cleaning and security deposit return deadlines into
+     a 5-bullet checklist with page citations."
+
+--------------------------------------------------------------------------------
+CHALLENGE 5: DELAYED DELIVERY REFUND EMAIL -> LIVE CHAT (QUICK CHECK C)
+  Goal: Write a calm, firm refund request and then compress it for a chat box.
+  Best Tool: Chat AI (ChatGPT or Google Gemini)
+  Starter 4-Part Prompt:
+    "Act as a polite, calm consumer advocate. My online order was promised by
+     Tuesday, it is now Friday with no tracking update, and I paid $14 for
+     express shipping. Draft a polite but firm email asking for a refund of the
+     shipping fee and a clear delivery date. Keep it under 110 words."
+  Follow-Up Twist (Same Chat):
+    "Now turn that same request into a friendly 2-sentence message I can paste
+     into a customer support live chat window."
+
+--------------------------------------------------------------------------------
+CHALLENGE 6: SUNDAY GROCERY RESET FOR A BUSY WEEK
+  Goal: Turn what is already in your fridge into 3 quick weeknight dinners.
+  Best Tool: Chat AI (ChatGPT or Google Gemini)
+  Starter 4-Part Prompt:
+    "Act as a practical home cook. I have chicken thighs, rice, frozen broccoli,
+     eggs, and pasta at home, and I only have 25 minutes to cook each evening.
+     Give me 3 easy weeknight dinner ideas plus a tiny shopping list under $20
+     for anything missing. Keep each recipe to 4 short steps."
+  Follow-Up Twist (Same Chat):
+    "Make dinner #2 dairy-free and combine all missing items into one aisle-by-aisle
+     grocery list."
+
+================================================================================
+EVERYDAY PRIVACY & ACCURACY GUARDRAILS (NEVER SKIP!)
+================================================================================
+1. NEVER paste passwords, bank account numbers, Social Security numbers, medical
+   IDs, or your full home address into public AI chats.
+2. ALWAYS double-check live hours, prices, medical guidance, and legal rules
+   from official sources.
+3. STAY IN THE SAME CHAT for 1-2 quick follow-ups before clicking New Chat.
+================================================================================
