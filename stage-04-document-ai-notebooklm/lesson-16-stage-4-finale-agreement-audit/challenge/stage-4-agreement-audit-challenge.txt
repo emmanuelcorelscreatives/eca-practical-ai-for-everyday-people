@@ -1,0 +1,24 @@
+EMMANUEL CORELS ACADEMY | PRACTICAL AI FOR EVERYDAY PEOPLE (2027 EDITION)
+STAGE 4 FINALE MINI-CHALLENGE: AUDIT THE SAMPLE 10-PAGE AGREEMENT IN 5 MINUTES
+
+Your mission: imagine a friend is about to sign the Sample 10-Page Residential Lease
+and Service Agreement. In five minutes, use NotebookLM (Gemini Notebook) and the
+Lesson 16 prompts pack to find the six red flags, then verify each one in the PDF.
+
+THE 5-MINUTE CLOCK
+  Minute 1: Upload ONLY the sample agreement and run Prompt 1 (page map).
+  Minute 2: Run Prompt 2 (money audit) and write down the true monthly cost.
+  Minute 3: Run Prompt 3 (deadline audit) and write down the notice deadline date.
+  Minute 4: Run Prompt 4 (maintenance and early termination).
+  Minute 5: Run Prompt 5 (red-flag summary), then Ctrl+F every citation in the PDF.
+
+WRITE YOUR ANSWERS
+  1. What happens if the tenant gives no written notice before the lease ends?  ____________
+  2. What is the last date to deliver that written notice?                     ____________
+  3. How long does the landlord have to return the security deposit?           ____________
+  4. Name the three fees hidden in the Building Service Addendum.              ____________
+  5. Who replaces the HVAC air filter, how often, and what is the penalty?     ____________
+  6. What does it cost to end the lease early?                                 ____________
+  7. What is the true total monthly cost, excluding electricity and internet?  ____________
+
+Check your work against the worked solution in the solution folder.

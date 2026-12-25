@@ -1,0 +1,55 @@
+EMMANUEL CORELS ACADEMY | PRACTICAL AI FOR EVERYDAY PEOPLE (2027 EDITION)
+STAGE 4 FINALE - LESSON 16: RED-FLAG CLAUSE VERIFICATION CHECKLIST
+
+Agreement audited: ______________________________________________
+Date audited: ______________________
+
+HOW TO USE: Run the 5 prompts from the Lesson 16 prompts pack. For each red flag,
+write what the AI answered, then open the ORIGINAL PDF, press Ctrl+F (Cmd+F on Mac),
+find the sentence, and tick VERIFIED only when the page says the same thing.
+
+--------------------------------------------------------------------------------
+# | RED FLAG                      | AI ANSWER        | PAGE / SECTION | CTRL+F WORD      | VERIFIED?
+--------------------------------------------------------------------------------
+1 | Auto-renewal trap             | ______________   | ____________   | "automatically"  | [ ]
+2 | 60-day notice deadline        | ______________   | ____________   | "sixty (60)"     | [ ]
+3 | Security deposit return window| ______________   | ____________   | "thirty (30)"    | [ ]
+4 | Hidden fee clause             | ______________   | ____________   | "non-refundable" | [ ]
+5 | Maintenance responsibility    | ______________   | ____________   | "air filter"     | [ ]
+6 | Early termination penalty     | ______________   | ____________   | "early termination fee" | [ ]
+--------------------------------------------------------------------------------
+
+MONTHLY COST CHECK (add every recurring charge, not just the rent)
+  Base rent:                 $ __________
+  Monthly community fees:    $ __________
+  Monthly amenity fee:       $ __________
+  Water and sewer:           $ __________
+  TOTAL PER MONTH:           $ __________
+
+ONE-TIME COST CHECK AT SIGNING
+  Security deposit:          $ __________
+  Lease preparation fee:     $ __________
+  TOTAL AT SIGNING:          $ __________
+
+QUESTIONS TO ASK IN WRITING BEFORE SIGNING
+  1. ______________________________________________________________________
+  2. ______________________________________________________________________
+  3. ______________________________________________________________________
+
+FINAL CHECK
+  [ ] Only this agreement was uploaded to the notebook (one topic per notebook)
+  [ ] Every AI answer had a Page and Section number
+  [ ] Every dollar amount and deadline was confirmed with Ctrl+F in the PDF
+  [ ] Any answer marked "Not stated in the document" was left as a question for the landlord
+
+ANSWER KEY FOR THE SAMPLE AGREEMENT
+  1. Auto-renewal: new 12-month term, rent rises to $2,050.00/month - Page 4, Section 4.2
+  2. Notice deadline: at least 60 days before Feb 29, 2028 = no later than Dec 31, 2027 - Page 4, Section 4.1
+  3. Deposit return: within 30 days after surrender, after written forwarding address - Page 3, Sections 3.2-3.3
+  4. Hidden fees: $250.00 signing fee, $45.00/month amenity fee, $150.00 move-out fee - Page 7, Sections 7.1-7.3
+  5. Maintenance: tenant replaces HVAC filter every 30 days, $75.00 per missed replacement - Page 5, Section 5.3
+  6. Early termination: 60 days notice + $3,700.00 fee, plus rent during notice - Page 6, Sections 6.1-6.2
+  Total per month: $1,850 + $55 + $45 + $40 = $1,990.00
+  Total at signing: $1,850 + $250 = $2,100.00
+
+Fictional practice document for learning. Not legal advice.

@@ -1,0 +1,147 @@
+EMMANUEL CORELS ACADEMY | PRACTICAL AI FOR EVERYDAY PEOPLE (2027 EDITION)
+STAGE 4 FINALE - LESSON 16: AUDITING A SAMPLE 10-PAGE AGREEMENT IN 5 MINUTES
+COPY-AND-PASTE 5-MINUTE AGREEMENT AUDIT PROMPTS PACK (WITH VERIFIED ANSWER KEY)
+
+Practice file: Sample-10-Page-Residential-Lease-and-Service-Agreement.pdf
+(Maple Grove Apartments, Unit 4B - a fictional 10-page practice agreement from your
+Lesson 16 course resources folder.)
+
+HOW TO USE THIS PACK
+1. Open notebooklm.google (Gemini Notebook) and create a new notebook.
+2. Upload ONLY the 10-page sample agreement PDF, so no other document can mix in.
+3. Paste one prompt at a time, in order. Each prompt is one minute of the 5-minute audit.
+4. After every answer, open the original PDF, press Ctrl+F (Cmd+F on Mac), and confirm
+   the quoted sentence on the cited page before you write it on your checklist.
+5. Compare your findings with the VERIFIED ANSWER KEY at the bottom of this file.
+
+GROUNDING RULE USED IN EVERY PROMPT
+"Use ONLY the uploaded agreement. After every fact, put the exact Page and Section
+number in parentheses and quote the key sentence. If the agreement does not say it,
+write: Not stated in the document. Do not guess."
+
+------------------------------------------------------------------------------
+MINUTE 1 - PROMPT 1: PAGE MAP OF THE WHOLE AGREEMENT
+------------------------------------------------------------------------------
+Using ONLY the uploaded agreement, give me a page-by-page map of all 10 pages.
+For each page, list the Section numbers and a short plain-English title of what
+that page covers. Then tell me which pages contain money terms, which pages
+contain deadlines, and which pages contain repair or responsibility terms.
+Use ONLY the uploaded agreement. After every fact, put the exact Page and Section
+number in parentheses. If the agreement does not say it, write: Not stated in the document.
+
+------------------------------------------------------------------------------
+MINUTE 2 - PROMPT 2: MONEY AUDIT (RENT, RECURRING FEES & HIDDEN FEES)
+------------------------------------------------------------------------------
+Act as a careful tenant-side reviewer. Using ONLY the uploaded agreement, list
+every amount of money the tenant must pay: base rent, late fees, monthly community
+fees, the security deposit, one-time fees, monthly service fees, move-out fees,
+and utility charges. Put each amount in a table with columns: Charge | Amount |
+When it is paid | Page and Section. Then calculate the tenant's total monthly
+cost excluding electricity and internet, and list every one-time cost due at signing.
+Use ONLY the uploaded agreement. After every fact, put the exact Page and Section
+number in parentheses and quote the key sentence. If not stated, write: Not stated in the document.
+
+------------------------------------------------------------------------------
+MINUTE 3 - PROMPT 3: DEADLINE AUDIT (NOTICE, RENEWAL & DEPOSIT RETURN)
+------------------------------------------------------------------------------
+Using ONLY the uploaded agreement, list every deadline the tenant must not miss.
+Include: the written notice deadline to stop the lease from renewing, the exact
+calendar date of that deadline, what happens if the notice is late or missing,
+how much the rent becomes after renewal, and how many days the landlord has to
+return the security deposit and what the tenant must provide first.
+Use ONLY the uploaded agreement. After every fact, put the exact Page and Section
+number in parentheses and quote the key sentence. If not stated, write: Not stated in the document.
+
+------------------------------------------------------------------------------
+MINUTE 4 - PROMPT 4: RESPONSIBILITY & EXIT AUDIT (MAINTENANCE & EARLY TERMINATION)
+------------------------------------------------------------------------------
+Using ONLY the uploaded agreement, explain in plain English: which repairs the
+landlord handles, which maintenance jobs the tenant handles, how often the tenant
+must replace the HVAC air filter and the charge for a missed replacement, how
+quickly the tenant must report a leak, and exactly what it costs and what notice
+is required to end the lease early. Also say whether a job relocation waives the
+early termination fee.
+Use ONLY the uploaded agreement. After every fact, put the exact Page and Section
+number in parentheses and quote the key sentence. If not stated, write: Not stated in the document.
+
+------------------------------------------------------------------------------
+MINUTE 5 - PROMPT 5: RED-FLAG SUMMARY WITH QUOTES TO VERIFY
+------------------------------------------------------------------------------
+Using ONLY the uploaded agreement, list the six biggest red flags a tenant should
+check before signing: the automatic renewal and rent increase, the 60-day notice
+deadline, the security deposit return window, the hidden fees in the Building
+Service Addendum, the tenant's maintenance duties, and the early termination
+penalty. For each red flag give: the plain-English risk, the exact quoted sentence,
+and the Page and Section. Finish with three polite questions the tenant could ask
+the landlord in writing before signing.
+Use ONLY the uploaded agreement. After every fact, put the exact Page and Section
+number in parentheses and quote the key sentence. If not stated, write: Not stated in the document.
+
+------------------------------------------------------------------------------
+BONUS FOLLOW-UP PROMPT: POLITE WRITTEN QUESTIONS FOR THE LANDLORD
+------------------------------------------------------------------------------
+Using ONLY the uploaded agreement, draft a short, polite email from the tenant to
+the landlord asking for written confirmation of: the total monthly cost including
+all fees, the exact non-renewal notice deadline, the security deposit return
+timeline, and whether the $150 move-out administrative fee can be waived.
+Keep the tone friendly and professional, and do not accuse anyone of anything.
+
+==============================================================================
+VERIFIED ANSWER KEY (checked by Emmanuel Corels against the sample PDF with Ctrl+F)
+==============================================================================
+MINUTE 1 - PAGE MAP
+  Page 1  - Section 1: Parties, Premises & Lease Term (March 1, 2027 to February 29, 2028)
+  Page 2  - Section 2: Monthly Rent, Payment Method & Late Fees
+  Page 3  - Section 3: Security Deposit & Move-Out Deductions
+  Page 4  - Section 4: Renewal, 60-Day Notice Deadline & Automatic Renewal
+  Page 5  - Section 5: Maintenance & Repair Responsibilities
+  Page 6  - Section 6: Early Termination
+  Page 7  - Section 7: Building Service Addendum & Additional Fees
+  Page 8  - Sections 8 & 9: Utilities & Services; Landlord Entry, Notices & House Rules
+  Page 9  - Sections 10 & 11: Pets, Parking & Alterations; Default
+  Page 10 - Section 12: Signatures & Acknowledgment
+
+MINUTE 2 - MONEY
+  Base monthly rent: $1,850.00 (Page 2, Section 2.1)
+  Late fee: $125.00 flat from the 6th day, plus $15.00 per extra day; $50.00 NSF fee (Page 2, Section 2.2)
+  Community fees: $35.00 valet trash + $20.00 pest control/lighting = $55.00/month (Page 2, Section 2.3)
+  Security deposit: $1,850.00, refundable (Page 3, Section 3.1)
+  Lease preparation fee: $250.00 one-time, non-refundable, due at signing (Page 7, Section 7.1)
+  Amenity and package-locker fee: $45.00/month, owed even if unused (Page 7, Section 7.2)
+  Move-out administrative fee: $150.00 deducted from the deposit (Page 7, Section 7.3)
+  Water and sewer: $40.00/month flat (Page 8, Section 8.2)
+  Total monthly cost excluding electricity and internet:
+      $1,850.00 + $55.00 + $45.00 + $40.00 = $1,990.00 per month
+  One-time costs due at signing: $1,850.00 deposit + $250.00 lease preparation fee = $2,100.00
+
+MINUTE 3 - DEADLINES
+  Non-renewal notice: at least 60 calendar days before February 29, 2028,
+      no later than December 31, 2027 (Page 4, Section 4.1)
+  A 30-day notice is NOT valid (Page 4, Section 4.1 IMPORTANT box)
+  Late or missing notice: automatic renewal for a NEW 12-month term, and base rent
+      rises from $1,850.00 to $2,050.00/month (Page 4, Section 4.2)
+  Deposit return: within 30 days after surrender, IF a forwarding address is given
+      in writing; otherwise the 30 days start only when the address is received
+      (Page 3, Sections 3.2 and 3.3)
+
+MINUTE 4 - RESPONSIBILITIES & EXIT
+  Landlord: structure, roof, main plumbing, electrical, heating and cooling equipment (Page 5, Section 5.1)
+  Tenant: cleanliness, light bulbs, drain clogs caused by tenant use (Page 5, Section 5.2)
+  HVAC air filter: tenant replaces every 30 days and keeps receipts; $75.00 per missed replacement (Page 5, Section 5.3)
+  Report leaks, mold, or loss of heating/cooling in writing within 48 hours (Page 5, Section 5.2)
+  Misuse repairs: tenant pays the first $100.00 (Page 5, Section 5.4)
+  Early termination: 60 days written notice AND a fee of two months' base rent = $3,700.00 (Page 6, Section 6.1)
+  The fee is IN ADDITION to rent during the 60-day notice period (Page 6, Section 6.2)
+  Job relocation does NOT waive the fee unless the landlord agrees in writing (Page 6, Section 6.4)
+
+MINUTE 5 - SIX RED FLAGS
+  1. Automatic 12-month renewal with rent increase to $2,050.00/month (Page 4, Section 4.2)
+  2. 60-day written notice deadline, no later than December 31, 2027 (Page 4, Section 4.1)
+  3. Deposit returned within 30 days, only after a written forwarding address (Page 3, Sections 3.2-3.3)
+  4. Hidden addendum fees: $250.00 signing fee, $45.00/month amenity fee, $150.00 move-out fee (Page 7, Sections 7.1-7.3)
+  5. Tenant filter duty every 30 days, $75.00 per missed replacement (Page 5, Section 5.3)
+  6. Early termination penalty of $3,700.00 plus rent during notice (Page 6, Sections 6.1-6.2)
+
+NOTE: This is a fictional practice document for learning. It is not legal advice.
+For a real agreement, confirm important terms with the other party in writing and,
+when the stakes are high, with a qualified local professional.
