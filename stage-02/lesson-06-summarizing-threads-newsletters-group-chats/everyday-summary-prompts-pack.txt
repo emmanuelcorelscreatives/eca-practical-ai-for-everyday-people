@@ -1,0 +1,86 @@
+================================================================================
+PRACTICAL AI FOR EVERYDAY PEOPLE — STAGE 2, LESSON 6
+12 COPY-AND-PASTE EVERYDAY SUMMARY PROMPTS PACK
+By Emmanuel Corels (Emmanuel Corels Academy)
+================================================================================
+
+HOW TO USE THIS PACK:
+1. Copy any prompt below into ChatGPT or Google Gemini.
+2. Replace the [BRACKETS] with your quick context (who you are or what you care about).
+3. Paste the email thread, newsletter, or group chat underneath and press Send.
+4. Safety First: Remove passwords, bank/card numbers, SSNs, or private medical IDs before pasting!
+
+--------------------------------------------------------------------------------
+PART 1: LONG EMAIL THREADS (THE 3-BUCKET ACTION DIGEST)
+--------------------------------------------------------------------------------
+
+1. THE CLASSIC 3-BUCKET ACTION DIGEST (HOA, School, Family, Work)
+"Summarize this email thread for me. I am [YOUR ROLE OR NAME, e.g., a Maple Street resident / Maya's parent]. Sort everything into 3 short buckets in plain English:
+1. Decisions Made (dates, times, locations)
+2. Action Items & Deadlines for Me (what I need to do and by when)
+3. Open Questions (things still undecided)
+[PASTE EMAIL THREAD HERE]"
+
+2. SAME-CHAT 2-SENTENCE CONFIRMATION REPLY
+"Draft a warm, clear 2-sentence reply to [NAME] confirming that I saw the update, I will handle [MY ITEM], and I will complete it by [DAY/TIME]."
+
+3. SCHOOL / PTA / SPORTS TEAM THREAD DECODER
+"Summarize this school/team email thread for a busy parent. Pull out ONLY: (a) schedule changes, (b) forms or fees due with exact dates, (c) what my child needs to bring, and (d) whether I need to reply.
+[PASTE THREAD HERE]"
+
+4. CUSTOMER SERVICE OR INSURANCE CASE TIMELINE
+"Turn this back-and-forth customer support email chain into a clean chronological timeline with dates, case/ticket numbers, what was promised to me, and the exact next step I should take.
+[PASTE THREAD HERE]"
+
+--------------------------------------------------------------------------------
+PART 2: NEWSLETTERS & LONG ARTICLES (THE 5+1 FILTER)
+--------------------------------------------------------------------------------
+
+5. THE 5+1 NEWSLETTER DIGEST
+"Summarize this newsletter into:
+1. Five Plain-English Takeaways (one short sentence each)
+2. One Thing Worth Acting On This Week (and why)
+Skip filler, fluff, and ads.
+[PASTE NEWSLETTER HERE]"
+
+6. DATES, COSTS & WEBSITES CHECKLIST (SAME-CHAT FOLLOW-UP)
+"Now extract ONLY the specific dates, deadlines, dollar amounts, and websites mentioned in that newsletter as a clean scannable checklist."
+
+7. HEALTH, WELLNESS OR FINANCE NEWSLETTER REALITY CHECK
+"Summarize the main advice in this newsletter in plain English for an everyday reader. List the 3 most practical tips, note any costs or deadlines, and flag anything I should double-check with a professional before acting on it.
+[PASTE NEWSLETTER HERE]"
+
+8. "IS THIS WORTH READING?" 15-SECOND SKIMMER
+"Give me a 3-bullet verdict on this long article: (1) What is the core point in one sentence? (2) Does it contain any actionable tip for [MY GOAL]? (3) Should I read the full piece or skip it?
+[PASTE ARTICLE HERE]"
+
+--------------------------------------------------------------------------------
+PART 3: CHAOTIC GROUP CHATS (THE 3-QUESTION CATCH-UP)
+--------------------------------------------------------------------------------
+
+9. THE 3-QUESTION FAMILY / NEIGHBORHOOD GROUP CHAT CATCH-UP
+"I missed these messages in our group chat. Ignore jokes and side tangents, and tell me:
+1. What was finally decided (time, place, plan)?
+2. What did I miss that directly affects me (I am [YOUR NAME])?
+3. One short, friendly reply I can copy and send right now.
+[PASTE GROUP CHAT HERE]"
+
+10. WHO IS BRINGING WHAT? (POTLUCK / TRIP / EVENT TRACKER)
+"Read this messy group chat and build a simple 2-column list: (1) Who already volunteered for what, and (2) What is still missing or unclaimed.
+[PASTE GROUP CHAT HERE]"
+
+--------------------------------------------------------------------------------
+PART 4: MEETING NOTES & COMMUNITY UPDATES
+--------------------------------------------------------------------------------
+
+11. MESSY MEETING OR HOA MINUTES TO ACTION LIST
+"Turn these messy meeting notes into a crisp 1-minute summary: Key Decisions, Who Owns Each Next Step (with deadlines), and Any Costs or Votes Mentioned.
+[PASTE NOTES HERE]"
+
+12. "EXPLAIN THIS UPDATE TO MY SPOUSE / PARTNER IN 30 SECONDS"
+"Summarize this long update in 4 friendly, plain-English bullet points I can text to my [spouse/partner/parent] so they know the plan, cost, and timing without reading the whole thread.
+[PASTE UPDATE HERE]"
+
+================================================================================
+Emmanuel Corels Academy  •  Practical AI for Everyday People (2027)
+================================================================================
