@@ -17,6 +17,11 @@ See [`CURRICULUM.md`](./CURRICULUM.md) for the complete 12-stage, 48-lesson road
   - [`stage-01/lesson-02/4-Part-Prompt-Formula-Cheat-Sheet.pdf`](./stage-01/lesson-02/4-Part-Prompt-Formula-Cheat-Sheet.pdf)
   - [`stage-01/lesson-02/everyday-prompt-templates.txt`](./stage-01/lesson-02/everyday-prompt-templates.txt)
 
+### Stage 3: Research, Fact-Checking & Comparing Options with Search AI
+- **Lesson 11 — Spotting AI Hallucinations: A 60-Second Verification Routine Anyone Can Use**
+  - [`stage-03-research-fact-checking/lesson-11-spotting-ai-hallucinations/60-Second-AI-Hallucination-Verification-Cheat-Sheet.pdf`](./stage-03-research-fact-checking/lesson-11-spotting-ai-hallucinations/60-Second-AI-Hallucination-Verification-Cheat-Sheet.pdf)
+  - [`stage-03-research-fact-checking/lesson-11-spotting-ai-hallucinations/ai-hallucination-verification-prompts-and-red-flags-pack.txt`](./stage-03-research-fact-checking/lesson-11-spotting-ai-hallucinations/ai-hallucination-verification-prompts-and-red-flags-pack.txt)
+
 *(Lessons 3–48 are added here continuously as each lesson publishes.)*
 
 ---

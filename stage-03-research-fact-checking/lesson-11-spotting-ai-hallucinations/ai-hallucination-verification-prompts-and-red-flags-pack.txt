@@ -1,0 +1,91 @@
+PRACTICAL AI FOR EVERYDAY PEOPLE (2027 EDITION) — STAGE 3, LESSON 11
+Spotting AI Hallucinations: A 60-Second Verification Routine Anyone Can Use
+Taught by Emmanuel Corels — Emmanuel Corels Academy
+=========================================================================
+
+THE 60-SECOND VERIFICATION ROUTINE (4 x 15 SECONDS)
+-------------------------------------------------------------------------
+0:00–0:15  SCAN FOR RED FLAGS
+           Look for suspiciously neat rule numbers ("Rule 42-B"), exact
+           quotes without links, unverified statistics ("94.3%"), or
+           answers that agree with you too eagerly.
+
+0:15–0:30  ISOLATE THE EXACT NUMBERS, DATES & NAMES
+           Circle every dollar figure, deadline, percentage, law, or
+           policy name that would cost you money or time if wrong.
+
+0:30–0:45  CHECK THE PRIMARY SOURCE
+           Open the official .gov, manufacturer, bank, airline, or
+           policy page directly and confirm the exact number yourself.
+
+0:45–1:00  RUN A TWO-WITNESS CROSS-CHECK
+           Ask a second search-grounded AI to fact-check the claim, or
+           run the Uncertainty-Forcing Prompt below so the AI flags
+           what it actually knows vs. what needs a live lookup.
+
+=========================================================================
+5 HALLUCINATION RED FLAGS TO SPOT IMMEDIATELY
+-------------------------------------------------------------------------
+1. Formal-sounding rule or section numbers with no agency or official link
+   (Example: "2027 Federal Electronics Refund Rule 42-B").
+2. Hyper-specific statistics or quotes with no clickable study or source
+   (Example: "94.3% of shoppers win instant refunds").
+3. Current prices, local store fees, schedules, or deadlines answered
+   without a live web search.
+4. Answers that agree too eagerly with a false assumption in your prompt.
+5. Book titles, research papers, or website URLs that lead to a 404 page.
+
+=========================================================================
+COPY-AND-PASTE VERIFICATION PROMPTS
+-------------------------------------------------------------------------
+
+PROMPT 1 — THE HALLUCINATION AUDIT PROMPT
+(Use when someone sends you an AI-generated answer or bold claim.)
+
+"Audit the paragraph below for possible AI hallucinations and red flags.
+Point out every suspicious claim, fake-sounding rule or section number,
+unverified statistic, or citation I must double-check at an official
+source. Tell me which official website I should open to confirm each
+point:
+[PASTE THE CLAIM OR AI ANSWER HERE]"
+
+-------------------------------------------------------------------------
+
+PROMPT 2 — THE UNCERTAINTY-FORCING VERIFICATION PROMPT
+(Use BEFORE you trust an AI answer on practical everyday questions.)
+
+"Answer my question below, but follow strict verification rules:
+- Label every claim as [Verified Fact], [Needs Live Check], or [Unknown].
+- Never guess a number, date, URL, law, or quote.
+- If you cannot verify a current detail, say 'I cannot verify this' and
+  name the exact official page I should check.
+
+My question: [TYPE YOUR QUESTION HERE]"
+
+-------------------------------------------------------------------------
+
+PROMPT 3 — THE TWO-WITNESS CROSS-CHECK PROMPT
+(Paste into a SECOND AI tool — e.g., Gemini or Bing AI Mode.)
+
+"Please fact-check this claim in plain English: [PASTE CLAIM].
+Tell me what is actually true, what is false or misleading, and give me
+the exact official government, manufacturer, or company website where I
+can verify it myself."
+
+-------------------------------------------------------------------------
+
+PROMPT 4 — THE PRIMARY-SOURCE NUMBER & DEADLINE CHECK
+(Best in a search-grounded AI like Perplexity or Bing AI Mode.)
+
+"What is the official rule or policy for [TOPIC], including exact
+deadlines, fees, and exceptions? Cite the official .gov or company
+policy page directly so I can click and verify the exact wording."
+
+=========================================================================
+HIGH-STAKES RULE & PRIVACY REMINDER
+-------------------------------------------------------------------------
+* High-Stakes Rule: For medical, legal, financial, tax, travel, or
+  official government forms, ALWAYS verify directly on the official
+  primary source or with a qualified professional before acting.
+* Privacy Rule: Never paste passwords, account numbers, Social Security
+  numbers, payment card numbers, or private medical records into a chat.
