@@ -1,0 +1,39 @@
+# Practical AI for Everyday People (2027 Edition) — Stage 5, Lesson 19
+# Sample Household & Moving Context (Practice File)
+# Safe Placeholder Edition — Zero real street addresses, account numbers, or alarm codes!
+
+======================================================================
+SCENARIO A: 6-WEEK APARTMENT-TO-HOUSE MOVE
+======================================================================
+Household:
+- Two adults (Alex & Jordan)
+- One 8-year-old child (Maya)
+- One indoor cat (Milo)
+
+Move Details (Redacted Placeholders):
+- Current Home: 2-bedroom apartment [CURRENT_ADDRESS], 3rd floor (elevator booking required)
+- New Home: 3-bedroom townhouse [NEW_ADDRESS], move-in date: 6 weeks from Saturday
+- Movers: Local truck booked for Saturday 8:00 AM - 2:00 PM (4-hour minimum)
+- Utilities to transfer/cancel: Electricity [UTILITY_ELEC], Fiber Internet [UTILITY_NET], Water/Trash [UTILITY_WATER], Renter's -> Home Insurance [INSURANCE_CO]
+- Must-update addresses: Postal forwarding, employer payroll, bank/cards, Maya's school office, Milo's vet
+- Constraints:
+  * Both adults work Mon-Fri 9:00 AM - 5:00 PM (packing happens Tue/Thu evenings + weekends)
+  * Need a dedicated "Open-First" box so Day 1 evening is calm (bedding, kettle, phone chargers, Milo's litter/food, Maya's comfort items, basic tools)
+  * Elevator at [CURRENT_ADDRESS] must be reserved 14 days in advance
+
+======================================================================
+SCENARIO B: MESSY RECURRING HOUSEHOLD ERRANDS & MAINTENANCE DUMP
+======================================================================
+Raw list of tasks people keep forgetting until something breaks:
+- Change HVAC air filter (supposed to be every 90 days, nobody remembers last date)
+- Car oil change & tire rotation (every 6 months) + annual registration renewal (due in October)
+- Test smoke & carbon monoxide detector batteries (twice a year)
+- Trash & recycling bins to curb (Wednesday night) + grocery & pantry restock (Sunday morning)
+- Monthly bill, autopay & subscription quick check (1st Sunday of the month)
+- Deep-clean fridge shelves & wipe pantry bins (once a month)
+- Wash bed sheets & towels (weekly)
+- Clean dryer lint trap duct & dishwasher filter (quarterly)
+- Renew passport / check ID expiration dates & home emergency kit (once a year)
+- Drop off dry cleaning / returns / pharmacy refills (recurring weekly errand loop)
+- Water indoor plants & trim patio herbs (twice a week)
+- Gutter check & outdoor faucet shutoff before winter (annual fall prep)

@@ -1,0 +1,63 @@
+# Practical AI for Everyday People (2027 Edition) — Stage 5, Lesson 19
+# Household Checklists, Moving Plans & Recurring Errands — Prompts Pack
+# Copy & paste into any free AI chat (ChatGPT, Claude, or Gemini).
+# PRIVACY RULE: Always replace real street addresses, account numbers, and door codes with [PLACEHOLDERS].
+
+======================================================================
+PROMPT 1: 6-WEEK BACKWARD MOVING TIMELINE & UTILITY TRANSFER BUILDER
+======================================================================
+Act as a calm, practical home operations planner. Using the redacted move context below, build a 6-week backward moving timeline grouped into 5 clear milestones:
+1. T-6 Weeks (Bookings, Declutter & Paperwork)
+2. T-4 Weeks (Utilities, Address Changes & Supplies)
+3. T-2 Weeks (Non-Essential Packing & Elevator/Mover Confirmation)
+4. Moving Week (Final Packing, Fridge Defrost & Essentials)
+5. Moving Day & Day-One Survival
+
+Rules:
+- Keep every task concrete (under 15 words), realistic for working adults on evenings/weekends, and assign a suggested Owner (Alex, Jordan, or Together).
+- Highlight utility transfer deadlines and elevator booking notices clearly.
+- Include a 3-item "Don't Forget Before Handing Back Keys" final walk-through check.
+
+[PASTE SCENARIO A HERE]
+
+======================================================================
+PROMPT 2: ROOM-BY-ROOM PACKING & BOX-LABEL MATRIX
+======================================================================
+Using the same move context, create a clean Room-by-Room Packing & Box-Label Matrix table with exactly 5 columns:
+Room | Box Code Prefix | Open-First? (Yes/No) | Fragile / Prep Note | Owner
+
+Rules:
+- Cover Kitchen, Living Room, Primary Bedroom, Maya's Room, Bathroom/Linens, Pet/Milo Supplies, and a dedicated "OF-01 Open-First Survival Box".
+- Keep prep notes short and actionable (e.g., "Wrap glassware in dish towels; tape screws to bed frame").
+- End with a 4-line Box Labeling Standard so movers and family know which room every box goes into on sight.
+
+======================================================================
+PROMPT 3: RECURRING HOUSEHOLD ERRANDS & MAINTENANCE CADENCE
+======================================================================
+Turn the messy household errands list below into a clean 4-Rhythm Recurring Home Cadence:
+1. Weekly Rhythm (day of week + 15-30 min window)
+2. Monthly Rhythm (1st weekend / specific date)
+3. Quarterly Rhythm (every 90 days: Jan / Apr / Jul / Oct)
+4. Annual Rhythm (seasonal month)
+
+Rules:
+- Output a structured table with columns: Task | Rhythm | Est. Time | Suggested Slot | Owner.
+- NEVER leave an owner blank or vague ("someone"). If an owner is not specified in my notes, flag it as [NEEDS OWNER].
+- NEVER stack more than 2 heavy chores on the same day; if a day looks overloaded, flag it as [OVERLOADED DAY] and rebalance across the week.
+- Keep total weekly maintenance realistic (70%-full rule so we leave breathing room).
+
+[PASTE SCENARIO B HERE]
+
+======================================================================
+PROMPT 4: SHARED FAMILY HANDOFF & 10-MINUTE WEEKLY HOME RESET
+======================================================================
+Convert our recurring household cadence into a calm, 1-page Shared Family Handoff Checklist that fits on a phone screen or fridge door:
+- Top section: "Sunday 10-Minute Weekly Home Reset" (5 quick bullets to sync calendars, errands, and meals)
+- Middle section: "Who Owns What This Week" (clean scannable bullets by person)
+- Bottom section: "Next 30-Day Maintenance Heads-Up" (so no filter change, renewal, or bill sneaks up)
+Keep the tone friendly, encouraging, and under 220 words total.
+
+======================================================================
+BONUS PROMPT: 15-MINUTE UNEXPECTED-GUEST HOME RESET
+======================================================================
+Friends or family are stopping by in 20 minutes and the house feels cluttered. Give me a calm, timed 15-minute reset plan (Minutes 0-5 Entryway & Living Room, Minutes 5-10 Kitchen Counters & Sink, Minutes 10-15 Bathroom Quick Refresh) with 3 simple actions per zone — zero perfectionism, maximum visual calm.
