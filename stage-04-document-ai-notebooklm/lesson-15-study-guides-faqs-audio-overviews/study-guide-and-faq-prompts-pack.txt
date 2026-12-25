@@ -1,0 +1,91 @@
+================================================================================
+PRACTICAL AI FOR EVERYDAY PEOPLE (2027 EDITION) — STAGE 4, LESSON 15
+Study Guide, Plain-English FAQ & Audio Overview Prompts Pack
+Instructor: Emmanuel Corels | Emmanuel Corels Academy
+================================================================================
+
+PRACTICE DOCUMENT INCLUDED IN THIS FOLDER:
+- Sample-SmartHome-HeatPump-Warranty-and-Owner-Manual.pdf (6 pages, text-selectable)
+  Fictional owner manual & 5-year limited warranty for the NordicAir Pro-400 Home Heat Pump.
+
+--------------------------------------------------------------------------------
+PROMPT 1 — STRUCTURED 1-PAGE STUDY GUIDE (WITH EXACT PAGE CITATIONS)
+--------------------------------------------------------------------------------
+Using ONLY the uploaded NordicAir Pro-400 manual, build a clean 1-page Study Guide
+organized into four short sections:
+1. Everyday Thermostat & Defrost Rules
+2. Mandatory Maintenance Schedule (exact day/month intervals)
+3. Diagnostic Error Codes (E04, E12, E19, E27) and safe homeowner steps
+4. Warranty Coverage & What Voids It
+
+Put the exact page number and Section number in parentheses after every fact.
+If a detail is not in the PDF, write: Not stated in the document.
+
+--------------------------------------------------------------------------------
+PROMPT 2 — PLAIN-ENGLISH FAMILY & ROOMMATE FAQ (ZERO JARGON)
+--------------------------------------------------------------------------------
+Using ONLY the uploaded NordicAir Pro-400 manual, write a plain-English 5-question
+FAQ that anyone in my household can read in 60 seconds and tape inside the utility
+closet. Answer these five everyday questions in friendly, 8th-grade language:
+1. What temperature should we leave the thermostat on to keep bills low?
+2. Why did the unit pause for 8 minutes and let out white steam in winter?
+3. How often do we wash the intake filter — and does having no pets change that?
+4. What should we do if Error Code E04 or Error Code E27 blinks on screen?
+5. Are we covered for 5 full years of free parts AND labor?
+
+Cite the exact Page and Section after each answer.
+
+--------------------------------------------------------------------------------
+PROMPT 3 — CUSTOM FOCUS INSTRUCTIONS FOR NOTEBOOKLM AUDIO OVERVIEW
+--------------------------------------------------------------------------------
+(Paste this into the Customize box BEFORE clicking Generate on Audio Overview!)
+
+Focus this Audio Overview strictly on three practical homeowner topics from the
+NordicAir Pro-400 manual:
+1. The exact 30-day filter cleaning schedule and why large thermostat swings waste power.
+2. Normal 6-to-10-minute winter defrost pauses vs. real error codes (especially E04 and E27).
+3. The exact difference between the 5-year parts warranty and the Year-1-only labor
+   coverage, plus the annual licensed inspection required to keep compressor coverage.
+
+Keep the tone practical and everyday — do not guess or add rules that are not in the PDF.
+
+--------------------------------------------------------------------------------
+PROMPT 4 — 60-SECOND AUDIO FACT-CHECK FOLLOW-UP PROMPT
+--------------------------------------------------------------------------------
+I just listened to the Audio Overview and heard two claims I want to verify against
+the exact pages of the uploaded manual:
+Claim A: "Parts and labor are covered for five full years."
+Claim B: "Clean the filter every 30 days, or every 90 days if you have no pets."
+
+For each claim, quote the exact sentence from the uploaded PDF, give the Page and
+Section number, and state clearly whether the claim is SUPPORTED or CONTRADICTED.
+
+================================================================================
+5-MINUTE PRACTICE LAB — VERIFIED ANSWER KEY (CHECK WITH CTRL+F!)
+================================================================================
+1. Thermostat best practice: Keep steady within a 2-to-3 degree band (e.g., 68 F day /
+   65 F night in winter). Swings of 8-10 degrees trigger costly auxiliary heat strips.
+   -> Page 2, Section 2.1
+
+2. Winter defrost pause: Normal 6 to 10 minutes (typically 8 minutes) below 38 F in damp
+   air; light white steam is normal, no service call needed.
+   -> Page 2, Section 2.2
+
+3. Filter cleaning schedule (CLAIM B — CONTRADICTED!): Washable intake mesh filter MUST
+   be cleaned every 30 days REGARDLESS of whether pets live in the home (every 14 days
+   in heavy-dust or multi-pet homes). There is NO 90-day pet-free exception.
+   -> Page 3, Section 3.1
+
+4. Error Codes E04 vs E27:
+   - E04 = Restricted indoor airflow (safe fix: turn off, wash & air-dry filter 45 min,
+     hold RESET 5 seconds). -> Page 4, Section 4.1
+   - E27 = High-pressure refrigerant fault / inverter lockout (do NOT repeatedly reset
+     breaker; turn OFF and call authorized technician). -> Page 4, Section 4.1
+
+5. Parts vs. Labor Warranty (CLAIM A — CONTRADICTED!):
+   - Parts: 5 years (if registered within 60 days; otherwise 2 years). -> Page 5, Sec 5.1
+   - Labor: ONLY 12 months (Year 1). Homeowner pays labor & diagnostics in Years 2-5.
+     -> Page 5, Section 6.1
+   - Voiding trap: Skipping the documented annual licensed HVAC inspection voids
+     compressor warranty coverage. -> Page 5, Section 6.2
+================================================================================

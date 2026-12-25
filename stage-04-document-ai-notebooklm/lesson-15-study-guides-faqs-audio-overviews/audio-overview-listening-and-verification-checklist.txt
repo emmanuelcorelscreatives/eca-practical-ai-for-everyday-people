@@ -1,0 +1,60 @@
+================================================================================
+PRACTICAL AI FOR EVERYDAY PEOPLE (2027 EDITION) — STAGE 4, LESSON 15
+Audio Overview Listening & 60-Second Verification Checklist
+Instructor: Emmanuel Corels | Emmanuel Corels Academy
+================================================================================
+
+HOW TO USE THIS WORKSHEET:
+An Audio Overview is an amazing way to grasp the big picture of a 40-page manual,
+school handbook, or benefits packet while walking or commuting. Because two AI hosts
+speak conversationally, they can occasionally smooth over an exception or deadline.
+
+RULE: Before you act on any dollar amount, deadline, safety step, or warranty rule
+you heard in an Audio Overview, log it below and run the 60-Second Ctrl+F Check!
+
+--------------------------------------------------------------------------------
+PART 1: BEFORE YOU CLICK GENERATE (30-SECOND SETUP)
+--------------------------------------------------------------------------------
+[ ] 1. Uploaded clean, text-selectable PDF(s) only (removed unrelated sources).
+[ ] 2. Opened Studio -> Audio Overview -> Customize (Focus Instructions).
+[ ] 3. Typed 2-3 specific questions I actually care about (deadlines, costs, rules).
+
+--------------------------------------------------------------------------------
+PART 2: WHILE LISTENING — LOG KEY CLAIMS TO VERIFY
+--------------------------------------------------------------------------------
+Row 1 (Example — Practice Lab):
+  Claim Heard in Audio : "Parts and labor are covered for 5 full years."
+  Cited Page & Section : Page 5, Section 5.1 & Section 6.1
+  Ctrl+F Search Term   : "Labor coverage"
+  Exact PDF Rule       : Parts = 5 years; Labor = 12 months (Year 1) ONLY.
+  Verdict (KEEP/FIX)   : FIX — Budget for technician labor after Month 12.
+
+Row 2 (Practice Lab — Pause & Predict):
+  Claim Heard in Audio : "Clean filter every 30 days, or 90 days if no pets."
+  Cited Page & Section : _______________________________________________________
+  Ctrl+F Search Term   : _______________________________________________________
+  Exact PDF Rule       : _______________________________________________________
+  Verdict (KEEP/FIX)   : [ ] KEEP   [ ] FIX
+
+Row 3 (Your Own Document):
+  Claim Heard in Audio : _______________________________________________________
+  Cited Page & Section : _______________________________________________________
+  Ctrl+F Search Term   : _______________________________________________________
+  Exact PDF Rule       : _______________________________________________________
+  Verdict (KEEP/FIX)   : [ ] KEEP   [ ] FIX
+
+Row 4 (Your Own Document):
+  Claim Heard in Audio : _______________________________________________________
+  Cited Page & Section : _______________________________________________________
+  Ctrl+F Search Term   : _______________________________________________________
+  Exact PDF Rule       : _______________________________________________________
+  Verdict (KEEP/FIX)   : [ ] KEEP   [ ] FIX
+
+--------------------------------------------------------------------------------
+PART 3: WHEN TO PICK WHICH FORMAT (QUICK PICKER)
+--------------------------------------------------------------------------------
+- Need to study, memorize, or review specs before a decision? -> STUDY GUIDE
+- Need to share clear rules with family, roommates, or team?  -> PLAIN-ENGLISH FAQ
+- Want to absorb the big picture while walking or commuting?  -> AUDIO OVERVIEW
+- Need to rely on a deadline, fee, or warranty exclusion?     -> CTRL+F THE PDF!
+================================================================================
