@@ -1,0 +1,66 @@
+PRACTICAL AI FOR EVERYDAY PEOPLE (2027 EDITION) — LESSON 18 PROMPTS PACK
+========================================================================
+File: meeting-prep-prompts-pack.txt
+Copy and paste any prompt below into ChatGPT, Claude, or Gemini.
+Always remove sensitive IDs, account numbers, or private medical numbers first.
+
+------------------------------------------------------------------------
+STEP 1: 2-MINUTE AGENDA & OBJECTIVE BUILDER (BEFORE THE MEETING)
+------------------------------------------------------------------------
+You are my practical meeting prep assistant. I have an upcoming [20-minute / 30-minute] [appointment / meeting] with [Who] about [Topic].
+
+Here is my rough context:
+[Paste Scenario A or B context here]
+
+Please build a crisp, realistic agenda with:
+1. One-sentence Success Outcome (what "a great meeting" looks like when it ends).
+2. A timed 3-item agenda that fits comfortably inside [20 / 30] minutes, leaving the last 3 minutes for next steps.
+3. One thing I should bring or check before walking in.
+Keep it under 180 words so I can glance at it on my phone.
+
+------------------------------------------------------------------------
+STEP 2: SMART QUESTIONS-TO-ASK GENERATOR
+------------------------------------------------------------------------
+Based on the same [appointment / meeting] context above, give me 5 sharp, polite questions I should ask in the room:
+- 3 core questions that get clear answers on my top priorities.
+- 1 clarifying question that prevents hidden costs, delays, or surprises.
+- 1 closing question that locks down exact next steps before we wrap up.
+Write each question in natural everyday English (under 20 words each) so I can read it straight off my notes.
+
+------------------------------------------------------------------------
+STEP 3: MESSY NOTES -> CLEAN ACTION SUMMARY (WITH VAGUE-COMMITMENT CHECK)
+------------------------------------------------------------------------
+Turn these raw, messy meeting notes into a clean Action Summary.
+Do NOT invent owners, dates, or facts that are not in my notes.
+
+Raw notes:
+[Paste messy post-meeting notes here]
+
+Output exactly 3 sections:
+1. Decisions Made (bullet list, plain English).
+2. Action Items Table with columns: Task | Owner | Due Date.
+   - IMPORTANT: If an item has a vague owner (like "someone") or vague timing (like "soon"), mark it explicitly as "[NEEDS OWNER]" or "[NEEDS DATE]".
+3. Open Questions & Vague Commitments to Clarify Before Sending the Recap.
+
+------------------------------------------------------------------------
+STEP 4: 60-SECOND POLITE FOLLOW-UP RECAP EMAIL + CALENDAR CHECK
+------------------------------------------------------------------------
+Using my verified Action Summary below (where I have filled in any missing owners and dates), write:
+1. A warm, polite, scannable follow-up recap email under 150 words with:
+   - Clear subject line
+   - 2-line summary of decisions
+   - Bullet list of Action Items (Owner + Due Date in bold)
+   - Next meeting date/time
+2. A 3-line Calendar Follow-Up Check listing which reminders I should add to my own calendar today.
+
+Verified Action Summary:
+[Paste verified summary here]
+
+------------------------------------------------------------------------
+BONUS: 3-MINUTE WALK-IN PREP PROMPT (FOR UNEXPECTED CALLS / MEETINGS)
+------------------------------------------------------------------------
+I have an unexpected 15-minute [call / meeting / appointment] starting in 3 minutes with [Who] about [Topic]. Give me a rapid 3-part pocket card:
+1. My 1-sentence goal for this conversation.
+2. Three short, calm questions to ask first so I listen before committing.
+3. One polite boundary phrase I can use if I need time to think before saying yes.
+Keep the entire response under 100 words.

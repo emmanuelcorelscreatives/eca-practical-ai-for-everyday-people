@@ -1,0 +1,19 @@
+PRACTICAL AI FOR EVERYDAY PEOPLE (2027 EDITION) — LESSON 18 CHECKLIST
+=====================================================================
+File: post-meeting-action-checklist.txt
+
+[ BEFORE THE MEETING — 2 MINUTES ]
+[ ] Redact private details before pasting into AI (no SSN, member IDs, passwords, or confidential HR/medical record numbers).
+[ ] Run Step 1 (2-Minute Agenda) and note your 1-sentence Success Outcome.
+[ ] Run Step 2 (Smart Questions) and highlight your top 3 must-ask questions.
+
+[ DURING THE MEETING — STAY PRESENT ]
+[ ] Capture short raw bullets only (decisions, numbers, promises, open questions).
+[ ] Never try to format or polish notes while people are talking.
+[ ] In the final 3 minutes, ask: "Just to be sure, who owns this and by what date?"
+
+[ AFTER THE MEETING — 3 MINUTES ]
+[ ] Run Step 3 (Messy Notes -> Action Summary) and inspect every [NEEDS OWNER] or [NEEDS DATE] flag.
+[ ] Human Accuracy Check: verify every name spelling, date, dollar amount, and medication/dosage by eye.
+[ ] Run Step 4 (60-Second Follow-Up Recap) — confirm it stays under 150 words so everyone actually reads it.
+[ ] Add your own action items and follow-up check-in date directly to your calendar.

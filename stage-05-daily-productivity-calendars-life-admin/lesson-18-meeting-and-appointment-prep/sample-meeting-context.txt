@@ -1,0 +1,40 @@
+PRACTICAL AI FOR EVERYDAY PEOPLE (2027 EDITION) — LESSON 18 PRACTICE FILE
+========================================================================
+File: sample-meeting-context.txt
+Use this file with the prompts in meeting-prep-prompts-pack.txt!
+(All names and details are realistic, privacy-safe examples.)
+
+------------------------------------------------------------------------
+SCENARIO A: PERSONAL APPOINTMENT (20-MINUTE DOCTOR FOLLOW-UP)
+------------------------------------------------------------------------
+Appointment: Tuesday, 10:30 AM (20 minutes) with Dr. Priya Patel (Primary Care)
+Purpose: Follow-up on right knee stiffness after morning walks (last 6 weeks) + annual bloodwork review.
+What I want to cover:
+- Knee feels tight going down stairs for about 6 weeks; mild swelling after 30-min walk.
+- Currently taking [Daily Blood Pressure Med - 10mg] and occasional over-the-counter ibuprofen.
+- Last month's cholesterol was slightly elevated (want to ask if diet changes are enough before medication).
+- Need to ask whether I need a physical therapy referral and if insurance requires pre-approval.
+- Need to know what warning signs mean I should come back sooner.
+Note: Keep personal ID numbers, SSN, and insurance member IDs OUT of AI chat!
+
+------------------------------------------------------------------------
+SCENARIO B: WORK / LIFE-ADMIN MEETING (30-MINUTE QUARTERLY CHECK-IN)
+------------------------------------------------------------------------
+Meeting: Tuesday, 2:00 PM (30 minutes) with Dana (Manager) and Marcus (Operations Lead)
+Purpose: Decide Q2 team software renewal, clarify hybrid Tuesday/Thursday office schedule, and confirm Q2 freelance design budget ($4,500 cap).
+Context:
+- Current design tool subscription renews May 15 at $240/month; cheaper tier is $150/month if we drop 3 unused seats.
+- Two team members asked if we can swap Thursday in-office day to Wednesday during school exam week.
+- We need sign-off on $4,500 Q2 freelance budget before Friday so onboarding isn't delayed.
+
+------------------------------------------------------------------------
+SCENARIO B — MESSY POST-MEETING NOTES (RAW SCRATCHPAD TO CLEAN UP)
+------------------------------------------------------------------------
+- Dana ok with dropping 3 unused seats on design tool -> saves $90/mo!!
+- Marcus said he'll look into the vendor downgrade link soon
+- Hybrid schedule: OK to swap Thu -> Wed ONLY for the 2 exam weeks in May, Dana needs team email sent out by Thu 5pm (Jordan to draft?)
+- Budget: $4,500 approved for Q2 freelance design, finance form needs signed PDF
+- Wait - nobody confirmed who emails the freelancer the new start date (May 4)
+- Marcus asked if we still need the extra storage add-on ($35/mo) - check usage first
+- Next check-in: May 12 at 2pm
+- Remember to ask HR about parking pass adjustment for Wednesday swap
