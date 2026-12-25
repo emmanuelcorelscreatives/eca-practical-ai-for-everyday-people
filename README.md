@@ -32,3 +32,6 @@ See [`CURRICULUM.md`](./CURRICULUM.md) for the complete 12-stage, 48-lesson road
 
 ---
 © Emmanuel Corels Academy
+
+### Stage 4: Document AI — Reading PDFs, Contracts & Manuals with NotebookLM
+- **Lesson 13:** [Uploading Long PDFs, Leases & Insurance Policies to NotebookLM](stage-04-document-ai-notebooklm/lesson-13-uploading-pdfs-leases-notebooklm/) — 1-page Privacy & NotebookLM Quick-Start Cheat Sheet PDF, text-selectable Sample Apartment Lease PDF (4 pages), Sample Renters Insurance Policy Summary PDF (2 pages), and Copy-and-Paste Document Upload Prompts Pack.

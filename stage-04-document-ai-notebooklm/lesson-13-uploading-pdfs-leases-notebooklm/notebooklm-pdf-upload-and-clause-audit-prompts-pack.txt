@@ -1,0 +1,70 @@
+================================================================================
+PRACTICAL AI FOR EVERYDAY PEOPLE (2027 EDITION) — STAGE 4, LESSON 13
+Uploading Long PDFs, Leases & Insurance Policies to NotebookLM
+Copy-and-Paste Document Upload Prompts & Privacy Checklist Pack
+Instructor: Emmanuel Corels (Emmanuel Corels Academy)
+================================================================================
+
+INCLUDED PRACTICE FILES IN THIS LESSON 13 FOLDER:
+1. Sample-Residential-Apartment-Lease-Agreement.pdf (6 pages — fictional apartment lease)
+2. Sample-Home-and-Renters-Insurance-Policy-Summary.pdf (2 pages — fictional renters policy)
+3. PDF-Lease-Upload-Privacy-and-NotebookLM-Quick-Start-Cheat-Sheet.pdf (1-page printable guide)
+
+--------------------------------------------------------------------------------
+PART 1: 60-SECOND PRE-UPLOAD PRIVACY CHECKLIST (RUN BEFORE EVERY UPLOAD)
+--------------------------------------------------------------------------------
+Before uploading ANY personal PDF into NotebookLM or any AI tool:
+[ ] Remove or black out Social Security Numbers / National ID numbers
+[ ] Remove bank account numbers, routing numbers, and credit card numbers
+[ ] Remove driver's license / passport numbers and full dates of birth
+[ ] Remove private policy account numbers or portal passwords
+[ ] Check if the PDF text is selectable (try highlighting one sentence with your mouse)
+[ ] Keep the original unedited PDF safe for final Ctrl+F verification
+
+--------------------------------------------------------------------------------
+PART 2: COPY-AND-PASTE PROMPTS FOR RESIDENTIAL LEASES & CONTRACTS
+--------------------------------------------------------------------------------
+PROMPT 1 — PLAIN-ENGLISH LEASE BREAKDOWN & HIDDEN FEES:
+"Act as a careful everyday document reader. Based ONLY on the uploaded residential lease PDF, extract every monthly cost, one-time fee, penalty, repair threshold, and renewal notice deadline into a clear plain-English table. Cite the exact Section number for every single item. If something is not stated in the document, say 'Not stated in document.'"
+
+PROMPT 2 — TOP 5 FINANCIAL RED FLAGS & GOTCHAS:
+"Identify the top 5 clauses in this lease that could unexpectedly cost me money, trigger an automatic rent increase, or restrict how I live in the apartment. For each red flag, explain it in one plain-English sentence, quote the exact dollar amount or deadline, and cite the Section number."
+
+PROMPT 3 — MOVE-OUT & RENEWAL CALENDAR CHECKLIST:
+"Create a chronological checklist of every deadline in this lease (rent due dates, grace period, insurance proof deadline, non-renewal notice cutoff, and security deposit refund window) so I can put them on my calendar."
+
+--------------------------------------------------------------------------------
+PART 3: COPY-AND-PASTE PROMPTS FOR INSURANCE POLICIES & WARRANTIES
+--------------------------------------------------------------------------------
+PROMPT 4 — COVERAGE LIMITS, SUB-LIMITS & MAJOR EXCLUSIONS:
+"Based ONLY on the uploaded insurance policy summary, list:
+1) My main coverage limits and deductibles
+2) Every special category sub-limit (such as jewelry, electronics/work laptops, cash, or bicycles)
+3) Every major exclusion (what is NOT covered, such as flood or sewer backup)
+4) Every claim reporting and cancellation deadline
+Cite the exact Section number for each point."
+
+PROMPT 5 — CROSS-DOCUMENT CHECK (LEASE + INSURANCE TOGETHER IN NOTEBOOKLM):
+"Compare the uploaded Apartment Lease Agreement against the uploaded Renters Insurance Policy Summary. Does the insurance policy satisfy every insurance requirement in Section 7 of the lease? Highlight any gaps, missing riders, or actions I need to take before move-in."
+
+--------------------------------------------------------------------------------
+PART 4: COPY-AND-PASTE PROMPTS FOR LONG APPLIANCE MANUALS & HANDBOOKS
+--------------------------------------------------------------------------------
+PROMPT 6 — QUICK-START & TROUBLESHOOTING EXTRACTOR:
+"Based ONLY on this uploaded user manual, give me: (1) the exact steps for first-time setup, (2) routine maintenance intervals (filters, descaling, cleaning), (3) the top 5 error codes and what they mean, and (4) what actions would void the manufacturer's warranty. Cite the exact page or section for each."
+
+--------------------------------------------------------------------------------
+PART 5: 5-MINUTE PRACTICE LAB ANSWER KEY (VERIFY WITH CTRL+F!)
+--------------------------------------------------------------------------------
+When you upload both sample PDFs and test Prompts 1, 2, and 4, verify these exact facts:
+- Base Monthly Rent: $1,850/mo + $35 valet trash + $20 pest/lighting (Section 2.1, 2.3)
+- Late Fee: $125 flat on day 6 + $15/day (Section 2.2)
+- Non-Renewal Notice Deadline: 60 calendar days (Dec 2, 2027), NOT 30 days — otherwise auto-converts to $2,150/mo (Section 4.1, 4.2)
+- Early Lease Break Penalty: 60 days' notice + $3,700 buyout = 2 months' base rent (Section 8.1)
+- Minor Repair Threshold: Tenant pays repairs $100 or less per incident (Section 6.2)
+- Insurance Jewelry Sub-Limit: $1,500 total theft cap ($1,000 single-item cap) (Policy Section 2.1)
+- Business Laptop Cap: $2,500 on-premises / $500 off-premises (Policy Section 2.2)
+- Major Exclusions: Flood & Water/Sewer Backup excluded unless rider ($38/yr) added (Policy Section 3.1, 3.2)
+- Claim Notice Window: 30 calendar days to report loss; 48 hours police report for theft (Policy Section 4.1)
+
+Reminder: AI is your fast reading assistant, NOT a licensed attorney or insurance broker. Always Ctrl+F and verify critical clauses directly in the original PDF before signing!
