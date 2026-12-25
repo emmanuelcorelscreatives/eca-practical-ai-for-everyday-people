@@ -1,0 +1,28 @@
+================================================================================
+PRACTICAL AI FOR EVERYDAY PEOPLE (2027 EDITION) — STAGE 4, LESSON 14
+Citation Verification Worksheet
+Instructor: Emmanuel Corels (Emmanuel Corels Academy)
+================================================================================
+
+Use one row per claim. Fill it in while you check the original PDF.
+
+Claim # | AI claim (short) | Quoted sentence given? (Y/N) | Cited page | Cited section | Found on that page with Ctrl+F? (Y/N) | Same meaning? (Y/N) | Verdict (KEEP / REJECT)
+--------|------------------|------------------------------|------------|---------------|----------------------------------------|---------------------|------------------------
+1       |                  |                              |            |               |                                        |                     |
+2       |                  |                              |            |               |                                        |                     |
+3       |                  |                              |            |               |                                        |                     |
+4       |                  |                              |            |               |                                        |                     |
+5       |                  |                              |            |               |                                        |                     |
+
+REJECT the claim if ANY of these are true:
+- No page or section citation is given for an important claim.
+- The quoted words are not on the cited page.
+- The quote changes the meaning (for example, "refundable" becomes "non-refundable").
+- The answer invents a fee, deadline, or permission that Ctrl+F cannot find.
+
+Practice rows (answers on the back of the prompts pack answer key):
+A. "You must give notice by December 2, 2027." 
+B. "The security deposit is non-refundable."
+C. "You can break the lease early for a flat $500 fee."
+D. "An approved pet costs $350 once, plus $45 per month."
+E. "Sewer backup is covered automatically."

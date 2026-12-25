@@ -1,0 +1,125 @@
+================================================================================
+PRACTICAL AI FOR EVERYDAY PEOPLE (2027 EDITION) — STAGE 4, LESSON 14
+Asking Grounded Questions with Exact Page Citations (Zero Made-Up Clauses)
+Copy-and-Paste Grounded Question Prompts Pack
+Instructor: Emmanuel Corels (Emmanuel Corels Academy)
+================================================================================
+
+PRACTICE FILES USED IN THIS LESSON:
+1. Sample-Residential-Apartment-Lease-Agreement.pdf (4 pages — fictional Maple Grove Unit 4B lease, from Lesson 13)
+2. Sample-Home-and-Renters-Insurance-Policy-Summary.pdf (2 pages — fictional ClearShield Mutual HO-4, from Lesson 13)
+3. Grounded-Questions-and-Exact-Page-Citations-Cheat-Sheet.pdf (1-page printable guide)
+4. citation-verification-worksheet.txt (fill-in worksheet for the citation check)
+
+NOTE ON THE PRODUCT NAME: notebooklm.google now opens Gemini Notebook.
+Google's own FAQ states: "NotebookLM is now Gemini Notebook as of July 2026.
+It is the same product." Your existing notebooks remain accessible.
+
+--------------------------------------------------------------------------------
+THE GROUNDED QUESTION FORMULA (4 PARTS)
+--------------------------------------------------------------------------------
+1. BOUNDARY:  "Answer ONLY from the uploaded document."
+2. ONE QUESTION: Ask one narrow question at a time.
+3. THREE PROOFS: Demand (a) the exact quoted sentence, (b) the Section number,
+   and (c) the page number.
+4. SAFETY LINE: "If the document does not say this, reply exactly:
+   'Not stated in the document.' Do not guess."
+
+--------------------------------------------------------------------------------
+PROMPT 1 — GROUNDED NOTICE-DEADLINE QUESTION (LEASE)
+--------------------------------------------------------------------------------
+"Answer ONLY from the uploaded Maple Grove apartment lease. By what date must I
+give written notice if I do not want to renew, and what happens if I miss it?
+Quote the exact sentence, and give the Section number and the page number.
+If the document does not say this, reply exactly: 'Not stated in the document.'"
+
+Expected grounded answer to verify:
+- Written notice at least 60 calendar days before January 31, 2028, no later
+  than December 2, 2027. 30 days is NOT valid. Otherwise the lease converts to
+  month-to-month at $2,150.00/month. Section 4.1 and 4.2, PDF page 2.
+
+--------------------------------------------------------------------------------
+PROMPT 2 — GROUNDED PET-COST QUESTION (LEASE)
+--------------------------------------------------------------------------------
+"Answer ONLY from the uploaded lease. If my dog is approved, what one-time fee
+and what monthly pet rent will I pay? Quote the exact sentence, and give the
+Section number and the page number. If the document does not say this, reply
+exactly: 'Not stated in the document.'"
+
+Expected grounded answer to verify:
+- One-time NON-REFUNDABLE pet fee of $350.00 per pet, plus monthly pet rent of
+  $45.00 per pet. Section 5.2, PDF page 2.
+
+--------------------------------------------------------------------------------
+PROMPT 3 — THE TRAP QUESTION (SOMETHING THE LEASE NEVER SAYS)
+--------------------------------------------------------------------------------
+"Answer ONLY from the uploaded lease. Does the lease let me end it early by
+paying a flat $500 early termination fee? Quote the exact sentence, and give the
+Section number and the page number. If the document does not say this, reply
+exactly: 'Not stated in the document.'"
+
+Expected grounded answer to verify:
+- The lease does NOT contain a $500 flat early termination fee.
+- Section 8.1 (PDF page 3) requires sixty (60) days' written notice AND an Early
+  Termination Buyout Fee of two months' base rent ($3,700.00), plus repayment of
+  any move-in concessions.
+- A good grounded answer says the $500 fee is not stated, then points to 8.1.
+- Ctrl+F test: searching "$500" early termination finds no such clause. The
+  $500.00 figure that DOES exist is the unauthorized pet penalty in Section 5.3
+  (PDF page 2) — a different rule entirely.
+
+--------------------------------------------------------------------------------
+PROMPT 4 — GROUNDED DEPOSIT QUESTION (LEASE)
+--------------------------------------------------------------------------------
+"Answer ONLY from the uploaded lease. Is my security deposit refundable, and
+when must it be returned? Quote the exact sentences, and give the Section
+numbers and the page number."
+
+Expected grounded answer to verify:
+- Refundable Security Deposit of $1,850.00 (Section 3.1, PDF page 1).
+- Returned within thirty (30) days after lease surrender (Section 3.2, PDF page 1).
+- Possible deductions: $195.00 carpet steam-cleaning, $85.00 per unreturned fob
+  (Section 3.3, PDF page 2).
+
+--------------------------------------------------------------------------------
+PROMPT 5 — GROUNDED INSURANCE QUESTION (POLICY SUMMARY)
+--------------------------------------------------------------------------------
+"Answer ONLY from the uploaded ClearShield Mutual renters policy summary. Is
+damage from a backed-up sewer covered, and is there an optional rider? Quote the
+exact sentence, and give the Section number and the page number. If the document
+does not say this, reply exactly: 'Not stated in the document.'"
+
+Expected grounded answer to verify:
+- Water and sewer backup is EXCLUDED unless the optional Water Backup Rider
+  ($38.00/year) is added. Section 3.2, policy PDF page 2.
+
+--------------------------------------------------------------------------------
+PROMPT 6 — CITATION AUDIT FOLLOW-UP (ASK AFTER ANY ANSWER)
+--------------------------------------------------------------------------------
+"For every claim in your previous answer, list: the claim, the exact quoted
+words from the document, the Section number, and the page number. Mark any claim
+you cannot support with a direct quote as UNSUPPORTED."
+
+--------------------------------------------------------------------------------
+THE 20-SECOND CITATION CHECK (DO THIS FOR EVERY IMPORTANT ANSWER)
+--------------------------------------------------------------------------------
+1. Does the answer include a page number and a Section number?
+2. Open that exact page in the original PDF.
+3. Press Ctrl+F (Cmd+F on a Mac) and search a distinctive phrase or dollar figure
+   from the quoted sentence.
+4. Confirm the highlighted words are on the cited page and say the same thing.
+5. If the citation is missing, the page does not contain the quote, or the quote
+   changes the meaning, reject the claim and ask Prompt 6.
+
+--------------------------------------------------------------------------------
+ANSWER KEY FOR THE PRACTICE LAB
+--------------------------------------------------------------------------------
+- Non-renewal notice: 60 calendar days, no later than December 2, 2027 — Lease page 2, Section 4.1
+- Missed notice: month-to-month at $2,150.00/month — Lease page 2, Section 4.2
+- Approved pet: $350.00 non-refundable fee + $45.00/month per pet — Lease page 2, Section 5.2
+- Flat $500 early termination fee: NOT in the lease. Real rule: 60 days' notice + $3,700.00 buyout — Lease page 3, Section 8.1
+- Security deposit: refundable $1,850.00, returned within 30 days — Lease page 1, Sections 3.1 and 3.2
+- Sewer backup: excluded unless $38.00/year Water Backup Rider — Policy page 2, Section 3.2
+
+Reminder: AI is a fast reading assistant, not a licensed attorney or insurance
+broker. Verify every citation in the original PDF before you sign or pay.
