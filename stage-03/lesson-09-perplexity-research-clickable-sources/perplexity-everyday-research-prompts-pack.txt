@@ -1,0 +1,73 @@
+PRACTICAL AI FOR EVERYDAY PEOPLE (2027 EDITION)
+LESSON 9 — STAGE 3 OPENER
+Using Perplexity to Research Current Facts with Clickable Sources
+Taught by Emmanuel Corels — Emmanuel Corels Academy
+
+HOW TO USE THIS PACK
+1. Copy one prompt below.
+2. Paste it into Perplexity (https://www.perplexity.ai/) or another live search AI that shows clickable sources.
+3. Read the answer, then CLICK the source link beside each important number, date, or rule.
+4. Confirm the same fact on the original page before you act on it.
+5. Ask a follow-up in the SAME thread instead of starting over.
+
+GOLDEN RULE
+An answer without a source you can open is only a starting point. Trust the fact after you have checked the page it came from.
+
+------------------------------------------------------------
+1) TRAVEL RULES AND FEES
+------------------------------------------------------------
+How long does it currently take to renew a US passport by routine mail, and what does it cost? Please cite the official government source and show the date of that information.
+
+What is the current checked bag fee on [AIRLINE] for a domestic flight? Show the airline's own baggage page as a source, and tell me who gets a free first checked bag.
+
+What documents do I currently need to board a domestic flight in the United States if I do not have a REAL ID? Cite the official TSA page.
+
+------------------------------------------------------------
+2) LOCAL SERVICES
+------------------------------------------------------------
+What are the current hours, fees, and appointment rules for [SERVICE] at [CITY OR COUNTY] office? Prefer the official city, county, or state website and link it.
+
+How do I renew my [DRIVER'S LICENSE / VEHICLE REGISTRATION] in [STATE] right now? List the steps, the fee, and the official source for each step.
+
+------------------------------------------------------------
+3) RECALLS AND WARRANTIES
+------------------------------------------------------------
+Is there a current recall on [BRAND] [APPLIANCE]? Tell me how to check my model and serial number, and cite the official Consumer Product Safety Commission notice or the manufacturer's recall page.
+
+What does the warranty on [BRAND] [PRODUCT] currently cover, and for how long? Cite the manufacturer's warranty page, and list anything that voids the warranty.
+
+------------------------------------------------------------
+4) MEDICAL AND FINANCE — OFFICIAL SOURCES ONLY
+------------------------------------------------------------
+What does [OFFICIAL AGENCY, such as CDC, FDA, NIH, IRS, or SSA] currently say about [TOPIC]? Use only official government or the organization's own pages, quote the key sentence, and link the page.
+
+What is the current [TAX DEADLINE / BENEFIT RULE / CONTRIBUTION LIMIT] for [YEAR]? Cite the official IRS, SSA, or agency page and tell me the date that page was updated.
+
+Safety note: Use AI research to find and check official pages. Do not treat an AI answer as medical, legal, or financial advice, and do not paste private account numbers, Social Security numbers, or medical ID numbers into the chat.
+
+------------------------------------------------------------
+5) FOLLOW-UP VERIFICATION PROMPTS (SAME THREAD)
+------------------------------------------------------------
+Which source on this page is the official one, and does that page say the same number you just gave me?
+
+Please open the primary source and quote the exact sentence that supports your answer.
+
+Is this information current for 2027, or is it from an older year? Show me the date on the source.
+
+What would change this answer? For example, expedited service, a different fare type, a different state, or a membership.
+
+Give me a 3-bullet summary I can save, and put the source link next to each bullet.
+
+I saw a claim that says: "[PASTE THE CLAIM]". Is it accurate right now? Show the sources that confirm it and any source that disagrees.
+
+------------------------------------------------------------
+6) QUICK 60-SECOND CHECK BEFORE YOU RELY ON AN ANSWER
+------------------------------------------------------------
+[ ] Did the answer include clickable sources?
+[ ] Did I click the source beside the number or rule I care about?
+[ ] Is that source the official page, or at least a reputable one?
+[ ] Does the source page say the same thing as the AI answer?
+[ ] Is the source current, not an old year?
+[ ] Did I ask one follow-up if anything was unclear?
+
+If any box is unchecked, do not act on the answer yet.
