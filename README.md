@@ -22,7 +22,13 @@ See [`CURRICULUM.md`](./CURRICULUM.md) for the complete 12-stage, 48-lesson road
   - [`stage-03-research-fact-checking/lesson-11-spotting-ai-hallucinations/60-Second-AI-Hallucination-Verification-Cheat-Sheet.pdf`](./stage-03-research-fact-checking/lesson-11-spotting-ai-hallucinations/60-Second-AI-Hallucination-Verification-Cheat-Sheet.pdf)
   - [`stage-03-research-fact-checking/lesson-11-spotting-ai-hallucinations/ai-hallucination-verification-prompts-and-red-flags-pack.txt`](./stage-03-research-fact-checking/lesson-11-spotting-ai-hallucinations/ai-hallucination-verification-prompts-and-red-flags-pack.txt)
 
-*(Lessons 3–48 are added here continuously as each lesson publishes.)*
+- **Lesson 12 — Stage 3 Finale: Live Consumer Comparison & Fact-Check Audit**
+  - [`stage-03-research-fact-checking/lesson-12-stage-3-finale-consumer-audit/Stage-3-Research-Comparison-and-Fact-Check-Audit-Cheat-Sheet.pdf`](./stage-03-research-fact-checking/lesson-12-stage-3-finale-consumer-audit/Stage-3-Research-Comparison-and-Fact-Check-Audit-Cheat-Sheet.pdf)
+  - [`stage-03-research-fact-checking/lesson-12-stage-3-finale-consumer-audit/consumer-audit-prompts-and-stage-3-challenge-pack.txt`](./stage-03-research-fact-checking/lesson-12-stage-3-finale-consumer-audit/consumer-audit-prompts-and-stage-3-challenge-pack.txt)
+  - [`stage-03-research-fact-checking/lesson-12-stage-3-finale-consumer-audit/challenge/stage-3-consumer-audit-challenge.txt`](./stage-03-research-fact-checking/lesson-12-stage-3-finale-consumer-audit/challenge/stage-3-consumer-audit-challenge.txt)
+  - [`stage-03-research-fact-checking/lesson-12-stage-3-finale-consumer-audit/solution/stage-3-consumer-audit-worked-solution.txt`](./stage-03-research-fact-checking/lesson-12-stage-3-finale-consumer-audit/solution/stage-3-consumer-audit-worked-solution.txt)
+
+*(Remaining lessons are added here continuously as each lesson publishes.)*
 
 ---
 © Emmanuel Corels Academy

@@ -1,0 +1,34 @@
+STAGE 3 FINALE MINI-CHALLENGE — 5-MINUTE CONSUMER AUDIT
+Practical AI for Everyday People (2027) — Emmanuel Corels Academy
+==================================================================
+
+YOUR MISSION (5 MINUTES):
+Before buying your next $100+ item (headphones, air fryer, vacuum,
+laptop, running shoes, or travel booking), run the complete 5-step
+Stage 3 Consumer Audit:
+
+1. SOURCE-FIRST SEARCH (1 min):
+   Search 3 competing models in Bing AI Mode or Perplexity with citations.
+   Write down the top 2 exact numbers that matter most to you.
+
+2. COMPARISON MATRIX + COMPLAINT FILTER (1 min):
+   Build a side-by-side table in ChatGPT highlighting recurring
+   6-to-12-month owner complaints instead of 5-star hype.
+
+3. OFFICIAL PRIMARY SOURCE (1 min):
+   Open the manufacturer's official spec/warranty page OR
+   consumer.ftc.gov/articles/warranties and confirm warranty & return terms.
+
+4. TWO-WITNESS CROSS-CHECK (1 min):
+   Ask a second AI (Google Gemini) to verify your top 2 exact numbers
+   and catch any model-generation differences.
+
+5. UNCERTAINTY-FORCING SCORECARD (1 min):
+   Generate a Buy / Wait / Skip scorecard where every claim is tagged
+   [Verified Fact], [Needs Live Check], or [Unknown], plus a 3-item
+   pre-checkout checklist.
+
+DELIVERABLE:
+Save your completed 3-row Buy / Wait / Skip scorecard and 3-item
+pre-checkout checklist, then compare it to the worked solution in
+solution/stage-3-consumer-audit-worked-solution.txt.

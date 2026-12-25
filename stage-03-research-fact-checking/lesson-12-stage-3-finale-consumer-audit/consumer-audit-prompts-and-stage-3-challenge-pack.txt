@@ -1,0 +1,67 @@
+PRACTICAL AI FOR EVERYDAY PEOPLE (2027 EDITION)
+Stage 3 Finale — Lesson 12: Live Consumer Comparison & Fact-Check Audit
+By Emmanuel Corels — Emmanuel Corels Academy
+========================================================================
+
+HOW TO USE THIS PACK
+Copy and paste any prompt below into Bing AI Mode / Perplexity, ChatGPT,
+or Google Gemini. Replace the [BRACKETED] details with your own product
+or purchase decision. Never paste credit card numbers, home addresses,
+or personal order receipts into any AI chat.
+
+------------------------------------------------------------------------
+STEP 1 — SOURCE-FIRST COMPARISON SEARCH (Bing AI Mode / Perplexity)
+------------------------------------------------------------------------
+Compare [PRODUCT A], [PRODUCT B], and [PRODUCT C] for [MY MAIN USE CASE]:
+official key specs (battery life / capacity / dimensions), manufacturer
+warranty length, weight, and the top recurring long-term owner complaint
+for each. Cite official manufacturer pages and independent reviews.
+
+------------------------------------------------------------------------
+STEP 2 — STRUCTURED COMPARISON MATRIX & FAKE-REVIEW FILTER (ChatGPT)
+------------------------------------------------------------------------
+I am choosing between [PRODUCT A], [PRODUCT B], and [PRODUCT C] for
+[MY MAIN USE CASE], and I want to avoid falling for fake 5-star reviews.
+Build a clear side-by-side comparison table covering: key specs, real-world
+comfort/usability, recurring 6-to-12-month owner complaints, and warranty
+length. Flag any detail that varies by region, generation, or mode as
+"Needs Live Check" so I know what to verify on the official site.
+
+------------------------------------------------------------------------
+STEP 3 — 15-SECOND OFFICIAL PRIMARY SOURCE CHECK
+------------------------------------------------------------------------
+Open ONE official manufacturer spec/warranty page OR an official consumer
+protection page directly (for example: consumer.ftc.gov/articles/warranties).
+Confirm:
+  [ ] Exact model generation / SKU code
+  [ ] Written warranty length and excluded parts
+  [ ] Return window and restocking fee policy
+
+------------------------------------------------------------------------
+STEP 4 — TWO-WITNESS CROSS-CHECK (Google Gemini or Second AI)
+------------------------------------------------------------------------
+Run a second-opinion consumer fact-check on [PRODUCT A], [PRODUCT B],
+and [PRODUCT C]. Which one actually leads on [KEY SPEC], which one ranks
+lowest, and what is the single most common durability or usability
+complaint buyers report after 6 to 12 months? Label any uncertain detail
+as "Needs Live Check."
+
+------------------------------------------------------------------------
+STEP 5 — UNCERTAINTY-FORCING FINAL BUYING SCORECARD (ChatGPT)
+------------------------------------------------------------------------
+Act as my unbiased consumer buying auditor. My real constraints are:
+[CONSTRAINT 1], [CONSTRAINT 2], and [CONSTRAINT 3]. Using [PRODUCT A],
+[PRODUCT B], and [PRODUCT C], build a concise Buy / Wait / Skip decision
+scorecard. Tag EVERY claim strictly as [Verified Fact], [Needs Live Check],
+or [Unknown], and finish with a 3-item pre-checkout checklist to verify on
+the official store page before paying.
+
+------------------------------------------------------------------------
+STAGE 3 FINALE 5-MINUTE CHALLENGE
+------------------------------------------------------------------------
+1. Pick one real $100+ item you plan to buy this month.
+2. Set a 5-minute timer and run Steps 1 through 5 above.
+3. Verify at least one exact spec or warranty detail on an official
+   manufacturer or .gov primary source page.
+4. Check your finished scorecard against the worked solution in
+   solution/stage-3-consumer-audit-worked-solution.txt!

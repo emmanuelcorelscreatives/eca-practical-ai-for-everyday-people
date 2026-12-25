@@ -1,0 +1,45 @@
+STAGE 3 FINALE WORKED SOLUTION — HEADPHONES CONSUMER AUDIT
+Practical AI for Everyday People (2027) — Emmanuel Corels Academy
+==================================================================
+
+SCENARIO:
+Choosing travel & work noise-cancelling headphones for 6-hour flights,
+wearing glasses at a desk, targeting 3+ years of ownership.
+Shortlist: Sony WH-1000XM5, Bose QuietComfort Ultra, Sennheiser Momentum 4.
+
+STEP 1 (Bing AI Mode — Source-First Search):
+- Sony WH-1000XM5: 30 hrs ANC on, 250g, 1-yr warranty; hinge cracking noted.
+- Sennheiser Momentum 4: 60 hrs ANC on; touch control / mic complaints noted.
+- Bose QuietComfort Ultra: Bing listed 30 hrs -> flagged to double-check!
+
+STEP 2 (ChatGPT — Structured Matrix & Complaint Filter):
+- Isolated recurring long-term complaints instead of generic 5-star ratings:
+  * Sony XM5: structural hinge cracking reported by long-term owners.
+  * Bose QC Ultra: top comfort/isolation, occasional Bluetooth/creak quirks.
+  * Sennheiser M4: longest battery, occasional touch-control/noisy-mic quirks.
+
+STEP 3 (Official Primary Source — consumer.ftc.gov/articles/warranties):
+- Confirmed FTC legal rule: whenever a warranty exists, the law says it
+  must be available for you to read in writing BEFORE you buy (online or
+  in store). Check duration, excluded parts, and save receipt + warranty.
+
+STEP 4 (Google Gemini — Two-Witness Cross-Check):
+- CAUGHT THE GENERATION SPLIT:
+  * Original 1st-Gen Bose QuietComfort Ultra = up to 24 hours ANC on.
+  * 2nd-Gen Bose QuietComfort Ultra = up to 30 hours (23h Immersive Audio).
+  * Marked exact store-listing generation as [Needs Live Check].
+
+STEP 5 (ChatGPT — Uncertainty-Forcing Buying Scorecard):
+- Sennheiser Momentum 4: BUY (if comfortable with glasses) — [Verified Fact]
+  60h battery & replaceable ear pads; [Unknown] 3-yr battery retention.
+- Bose QuietComfort Ultra: WAIT (verify 1st-Gen vs 2nd-Gen & try with glasses)
+  — [Verified Fact] plush glasses-friendly pads; [Needs Live Check] generation.
+- Sony WH-1000XM5: WAIT (lightweight 250g, check hinge durability & price).
+
+3-ITEM PRE-CHECKOUT CHECKLIST:
+1. [Needs Live Check] Confirm exact model generation (1st vs 2nd Gen),
+   new vs refurbished status, and local authorized warranty coverage.
+2. [Needs Live Check] Confirm genuine replacement ear-pad availability
+   and repair/battery service costs in your country.
+3. [Needs Live Check] Confirm a return window that lets you test fit
+   with your own glasses during an extended session.
