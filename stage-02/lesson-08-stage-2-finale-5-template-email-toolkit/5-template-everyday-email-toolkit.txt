@@ -1,0 +1,108 @@
+================================================================================
+PRACTICAL AI FOR EVERYDAY PEOPLE (2027 EDITION)
+STAGE 2 FINALE (LESSON 8): YOUR PERSONAL 5-TEMPLATE EVERYDAY EMAIL TOOLKIT
+By Emmanuel Corels — Emmanuel Corels Academy
+================================================================================
+
+HOW TO USE THIS TOOLKIT (30-SECOND SETUP — ZERO CODING, ZERO JARGON):
+1. Copy these 5 templates into ONE pinned note in Apple Notes, Google Keep,
+   Google Docs, or Microsoft OneNote titled: 'My 5 Everyday Email Templates'.
+2. Whenever an everyday email pops up, copy the matching template, paste it
+   into ChatGPT or Google Gemini, and replace ONLY the [BRACKETED] parts.
+3. Safety Rule: Never paste passwords, bank numbers, SSNs, or private account
+   logins into any public AI chat — use placeholders like [ORDER #] or [NAME].
+
+================================================================================
+TEMPLATE 1: POLITE & FIRM FOLLOW-UP (NO REPLY AFTER 3–7 DAYS)
+================================================================================
+Use when: A contractor, landlord, school office, or coworker has not replied
+and you want a clear answer without sounding pushy or passive-aggressive.
+
+COPY & PASTE PROMPT:
+Write a polite, calm, and firm follow-up email.
+- Who I am writing to: [e.g., my apartment property manager / contractor]
+- What I am following up on: [e.g., the leaking kitchen sink repair I requested last Tuesday]
+- Exact next step I need: [e.g., a confirmed day and time window for the plumber]
+- Helpful deadline: [e.g., by Thursday at 3 PM]
+- Tone: Warm, respectful, and direct — zero guilt-tripping and zero passive-aggressive lines.
+- Length: Under 95 words so it reads cleanly on a phone screen.
+- Keep my natural contractions (I'm, we'll, don't) and ban stiff clichés like 'per my last email' or 'I hope this email finds you well'.
+
+================================================================================
+TEMPLATE 2: CUSTOMER SUPPORT & BILLING FIX (GET REAL HELP FAST)
+================================================================================
+Use when: You were double-charged, hit with an unfair fee, received a damaged
+order, or need a refund/credit resolved on the first reply.
+
+COPY & PASTE PROMPT:
+Write a clear, polite, and firm customer support email that gets resolved fast.
+- Company / service: [e.g., Home Internet Provider / Online Store]
+- Order or reference placeholder: [ORDER #12345] on [DATE]
+- What happened (facts only): [e.g., I was billed $68.50 twice on March 14 after canceling the add-on]
+- Exact resolution I am asking for: [e.g., refund the duplicate $68.50 charge to my original card within 5 business days]
+- Tone: Calm, factual, and respectful — never angry, never apologetic for asking.
+- Format: Short 3-sentence summary at the top, followed by 3 clean bullet facts, and 1 clear closing question.
+- Length: Under 120 words. Keep all numbers and dates 100% exact.
+
+================================================================================
+TEMPLATE 3: 30-SECOND THREAD DIGEST + QUICK REPLY
+================================================================================
+Use when: You open a 15-message email chain, HOA thread, or parent group
+newsletter and just need the key facts, deadlines, and a quick reply.
+
+COPY & PASTE PROMPT:
+Read the long thread pasted below and help me catch up in 30 seconds.
+1. Give me a 3-bullet 'What Actually Matters' summary in plain everyday English.
+2. Pull out EVERY date, time, dollar amount, and action item with my name on it (or say 'None' if there are none).
+3. Draft a friendly, 3-sentence reply confirming [e.g., that I can bring snacks on Saturday at 9 AM].
+- Rules: Do NOT guess missing details. If something is unclear in the thread, flag it under 'Questions to Double-Check'.
+
+[PASTE THE THREAD OR NEWSLETTER HERE]
+
+================================================================================
+TEMPLATE 4: LIGHT-TOUCH VOICE-LOCKED POLISH (KEEP YOUR REAL VOICE)
+================================================================================
+Use when: You already wrote a rough draft in your own words and want clean
+grammar and clarity without turning into a stiff corporate robot.
+
+COPY & PASTE PROMPT:
+Polish my rough draft below with a light touch so it still sounds 100% like me.
+- First, study this 2-sentence sample of how I naturally write:
+  "[Paste 2 sentences from an email or text you wrote and liked]"
+- Fix ONLY grammar, spelling, punctuation, and clunky phrasing.
+- Trim unnecessary filler by about 20% so it reads easily on a phone.
+- Keep my contractions, warmth, and everyday words. NEVER use robotic clichés ('delve', 'synergy', 'at your earliest convenience', 'I hope this email finds you well').
+- Never change any dates, times, names, or dollar amounts.
+- At the bottom, list the top 3 small edits you made in 3 short bullets.
+
+[PASTE YOUR ROUGH DRAFT HERE]
+
+================================================================================
+TEMPLATE 5: CALM BOUNDARY / DIFFICULT CONVERSATION (KIND & CLEAR)
+================================================================================
+Use when: You need to say no to an extra commitment, push back on an unfair
+request, or set a clear personal or family boundary without burning bridges.
+
+COPY & PASTE PROMPT:
+Help me write a kind, calm, and clear email setting a firm boundary.
+- Who I am writing to: [e.g., a close friend / volunteer committee / coworker]
+- What they asked for: [e.g., taking over the weekend fundraiser coordination]
+- My honest boundary (no over-explaining): [e.g., I cannot take on weekend coordination this month because my family schedule is full]
+- Optional small alternative I CAN offer (or write 'None'): [e.g., I can drop off supplies on Friday afternoon]
+- Tone: Warm, appreciative, and steady — no guilt, no long excuses, no leaving the door half-open.
+- Give me TWO short options (under 90 words each): Option A (Warm & Personal) and Option B (Brief & Direct).
+
+================================================================================
+5 QUICK-TWEAK FOLLOW-UP LINES (STAY IN THE SAME CHAT!)
+================================================================================
+Never start a brand-new chat when a draft is 85% right. Just paste one of these:
+
+1. "Shorten this to under 65 words so it reads comfortably on a phone screen."
+2. "Make the opening line warmer — closer to how I'd greet a friend in person."
+3. "Keep the exact same message, but turn it into a 2-sentence text message."
+4. "Remove every stiff phrase and keep my natural contractions like I'm and don't."
+5. "Keep it polite, but make the deadline and next step unmistakably clear."
+
+================================================================================
+Emmanuel Corels Academy  •  Practical AI for Everyday People (2027 Edition)
+================================================================================
