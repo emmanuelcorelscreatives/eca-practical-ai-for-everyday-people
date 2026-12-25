@@ -1,0 +1,79 @@
+PRACTICAL AI FOR EVERYDAY PEOPLE (2027 EDITION)
+LESSON 10 — STAGE 3
+Comparing Products, Appliances & Services Without Falling for Fake Reviews
+Taught by Emmanuel Corels — Emmanuel Corels Academy
+
+HOW TO USE THIS PACK
+1. Copy one prompt below.
+2. Replace the words in [BRACKETS] with your own product, service, budget, or quotes.
+3. Paste it into ChatGPT (https://chatgpt.com/), Google Gemini (https://gemini.google.com/), or Bing AI Mode.
+4. Read the table, then double-check prices, warranty terms, and fees on the official page before you buy.
+5. Never paste passwords, account numbers, or payment details into any AI chat.
+
+GOLDEN RULE
+A glowing 5-star average is a starting point, not a decision. Compare on your own priorities, read the 3-star and 1-star reviews, and check the total cost over time.
+
+------------------------------------------------------------
+1) SIDE-BY-SIDE APPLIANCE COMPARISON TABLE
+------------------------------------------------------------
+I am shopping for a [APPLIANCE, e.g. cordless stick vacuum] and I am comparing three models: [MODEL A], [MODEL B], and [MODEL C].
+Build one clean side-by-side comparison table with these columns: Model, Typical Price, Noise Level, Replacement Filter or Part Cost, Warranty, and Common 1-Year Reliability Complaints.
+My priorities are [PRIORITY 1, e.g. a budget under 400 dollars], [PRIORITY 2, e.g. quiet operation], and [PRIORITY 3, e.g. low long-term filter cost].
+After the table, name which model best fits my priorities and why, and tell me which cells I should double-check on the manufacturer page.
+
+Air fryer version:
+Compare three popular air fryers for a family of [NUMBER] in one side-by-side table: purchase price, capacity, replacement basket cost, warranty length, and common reliability complaints after one year. Tell me which one fits a family that cooks [TYPE OF MEALS] most often.
+
+------------------------------------------------------------
+2) 3-STAR AND 1-STAR PATTERN AUDIT
+------------------------------------------------------------
+Run a 3-star and 1-star pattern audit on these customer reviews of a [PRODUCT]. Ignore the vague 5-star praise.
+Group the recurring complaints from the 3-star and 1-star reviews into a short list, say how often each complaint appears, and tell me which complaints would matter most after one year of ownership.
+Here are the reviews: [PASTE YOUR MIXED REVIEWS HERE]
+
+If you cannot paste reviews:
+Find the recurring long-term complaints about [BRAND AND MODEL] from independent testers and owner forums, not from generic 5-star praise. List each complaint, how often it comes up, and whether it tends to appear after months of use. Cite your sources.
+
+------------------------------------------------------------
+3) FAKE-REVIEW RED-FLAG CHECK
+------------------------------------------------------------
+Check these customer reviews for red flags of fake or incentivized reviews. For each review, say whether it looks trustworthy or suspicious and name the red flag, such as vague identical praise, no mention of any real flaw, mismatched product photos, or generic phrasing. Then tell me which reviews are the most useful for a buying decision.
+Reviews: [PASTE REVIEWS HERE]
+
+Buying-guide check:
+Look at this "Top 10" or "Best [PRODUCT] in 2027" buying guide: [PASTE THE TEXT OR LIST]. Tell me whether it looks like a paid-placement affiliate list or an independent test. Point out signs such as no testing method, only positives, and heavy sales language.
+
+------------------------------------------------------------
+4) TOTAL COST OF OWNERSHIP CHECK
+------------------------------------------------------------
+Compare [PRODUCT A], [PRODUCT B], and [PRODUCT C] by total cost of ownership over [3] years.
+Include the purchase price, replacement filter, basket, battery, or part costs, warranty length and exclusions, and common reliability complaints after one year.
+Put it in a side-by-side table, show the estimated total for each, and tell me which hidden costs could change the winner.
+
+------------------------------------------------------------
+5) APPLES-TO-APPLES SERVICE QUOTE COMPARISON
+------------------------------------------------------------
+I have three [HOME INTERNET / CAR INSURANCE / HVAC REPAIR] quotes and they are confusing. Turn them into an apples-to-apples checklist table.
+Quote 1: [PASTE QUOTE 1]
+Quote 2: [PASTE QUOTE 2]
+Quote 3: [PASTE QUOTE 3]
+Use the same columns for every quote: price now, price after any promo, speed or scope of service, equipment or parts cost, contract and cancellation fee, installation or call-out fee, and estimated total cost over [24 MONTHS].
+Then give me 3 sharp questions to ask each provider before I pay.
+
+Home internet example used in this lesson:
+Quote 1: 50 dollars a month for the first 12 months, then 80 dollars, 300 Mbps, equipment fee 12 dollars a month, no contract.
+Quote 2: 65 dollars a month locked for 24 months, 500 Mbps, free modem, 1-year contract with a 150 dollar early cancellation fee.
+Quote 3: 70 dollars a month, 1 Gbps, equipment included, price guaranteed for 2 years, installation fee 99 dollars.
+
+------------------------------------------------------------
+6) SAME-THREAD FOLLOW-UPS
+------------------------------------------------------------
+Which cells in this table are most likely to be out of date, and where should I verify them?
+Which option has the lowest total cost over two years if I include replacement parts and fees?
+What is the biggest complaint in the 3-star reviews that the 5-star reviews never mention?
+Give me 3 questions to ask the seller or provider before I pay.
+
+------------------------------------------------------------
+PRIVACY REMINDER
+------------------------------------------------------------
+Share product names, prices, and quote details only. Leave out your account numbers, passwords, policy numbers, home address, and payment details.
