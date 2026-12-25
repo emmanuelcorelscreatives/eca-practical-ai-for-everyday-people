@@ -1,0 +1,178 @@
+================================================================================
+PRACTICAL AI FOR EVERYDAY PEOPLE (2027 EDITION)
+Stage 2, Lesson 7: Fixing Grammar, Clarity & Tone Without Losing Your Personal Voice
+12 Copy-and-Paste Everyday Editing Prompts Pack (Zero Coding • Zero Jargon)
+Taught by Emmanuel Corels — Emmanuel Corels Academy
+================================================================================
+
+HOW TO USE THIS PACK:
+1. Copy any prompt below into ChatGPT, Google Gemini, or Claude.
+2. Replace the text inside [BRACKETS] with your own rough draft.
+3. Keep the "NEVER CHANGE" rules at the bottom of the prompt so AI cleans up
+   your writing without turning you into a corporate robot.
+
+--------------------------------------------------------------------------------
+PROMPT 1: THE LIGHT-TOUCH GRAMMAR POLISH (PRESERVE MY EXACT VOICE)
+--------------------------------------------------------------------------------
+Please act as a gentle, light-touch copy editor. Fix ONLY grammar, spelling,
+punctuation, and obvious typos in my draft below.
+
+STRICT RULES:
+- Keep my exact sentence rhythm, casual contractions (like "I'm" and "don't"),
+  and everyday word choices.
+- Do NOT make it sound formal, stiff, or corporate.
+- Do NOT use buzzwords like "delve," "synergy," "leverage," "tapestry," or
+  "I hope this email finds you well."
+- Keep every name, date, dollar amount, and fact unchanged.
+- At the end, list the exact fixes you made in 3 short bullet points.
+
+Here is my draft:
+[PASTE YOUR ROUGH DRAFT HERE]
+
+--------------------------------------------------------------------------------
+PROMPT 2: THE CLARITY & CUT-THE-FLUFF PASS (30% SHORTER, SAME WARMTH)
+--------------------------------------------------------------------------------
+Please tighten my draft below so it is about 30% shorter and easier to read on
+a phone screen, while keeping my warm, everyday personal voice.
+
+STRICT RULES:
+- Break long paragraphs into short 2-sentence blocks.
+- Put my main point or question in the first two sentences.
+- Use plain everyday English — never swap simple words for fancy jargon.
+- Do NOT invent new details or change any dates, times, or promises.
+- At the bottom, list the top 3 edits you made so I can review them quickly.
+
+Here is my draft:
+[PASTE YOUR WORDY DRAFT HERE]
+
+--------------------------------------------------------------------------------
+PROMPT 3: THE VOICE-LOCK PROMPT (MATCH A 2-SENTENCE SAMPLE OF ME)
+--------------------------------------------------------------------------------
+Before you edit my draft, study this short 2-sentence sample of how I naturally
+write so you match my exact warmth, pacing, and vocabulary:
+
+MY VOICE SAMPLE:
+"[PASTE 2 SENTENCES FROM AN EMAIL OR TEXT YOU ALREADY WROTE AND LIKED]"
+
+Now polish the rough draft below for grammar and clarity while matching the
+exact tone and rhythm of my voice sample above. Keep all facts unchanged and
+avoid robotic corporate phrases.
+
+ROUGH DRAFT TO POLISH:
+[PASTE YOUR ROUGH DRAFT HERE]
+
+--------------------------------------------------------------------------------
+PROMPT 4: DE-ROBOTIZE AN AI-SOUNDING DRAFT
+--------------------------------------------------------------------------------
+The message below sounds too stiff, generic, and obviously written by AI.
+Rewrite it so it sounds like a real, friendly human wrote it in 2 minutes.
+
+STRICT RULES:
+- Remove filler openings ("I hope this message finds you well", "I wanted to
+  reach out regarding") and dramatic buzzwords ("thrilled", "paramount",
+  "delve", "seamless").
+- Use natural contractions and short, conversational sentences.
+- Keep the exact core message and all factual details intact.
+
+DRAFT TO HUMANIZE:
+[PASTE STIFF OR AI-SOUNDING DRAFT HERE]
+
+--------------------------------------------------------------------------------
+PROMPT 5: COOL DOWN A FRUSTRATED MESSAGE (STAY FIRM, NEVER RUDE)
+--------------------------------------------------------------------------------
+I wrote the rough draft below while I was frustrated. Please calm down the
+sharp edges so it sounds polite, respectful, and calm — while staying 100% firm
+about what I need and keeping my personal voice (not stiff legal language).
+
+Keep all dates, order numbers, and facts unchanged. Keep it under 120 words.
+
+MY FRUSTRATED DRAFT:
+[PASTE YOUR VENTING DRAFT HERE]
+
+--------------------------------------------------------------------------------
+PROMPT 6: MAKE A CASUAL TEXT MESSAGE WORK-READY
+--------------------------------------------------------------------------------
+Turn my casual voice-to-text note below into a clean, friendly work email to
+[MY MANAGER / A CLIENT / A COWORKER]. Keep it approachable and human — like a
+helpful teammate, not a corporate press release. Include a clear 5-word subject
+line.
+
+MY CASUAL NOTE:
+[PASTE YOUR QUICK NOTE OR VOICE TRANSCRIPT HERE]
+
+--------------------------------------------------------------------------------
+PROMPT 7: THE TONE-DIAL COMPARISON (3 VERSIONS SIDE BY SIDE)
+--------------------------------------------------------------------------------
+Please polish my rough draft below for grammar and clarity, and give me THREE
+short versions so I can pick the one that sounds most like me:
+1. Warm & Neighborly (casual, friendly, contractions)
+2. Clear & Direct (polite, crisp, gets straight to the point)
+3. Respectful & Polished (slightly more formal, still 100% human)
+
+Do NOT add made-up details or robotic clichés.
+
+MY ROUGH DRAFT:
+[PASTE YOUR DRAFT HERE]
+
+--------------------------------------------------------------------------------
+PROMPT 8: POLISH A HEARTFELT THANK-YOU OR RECOMMENDATION NOTE
+--------------------------------------------------------------------------------
+Please lightly polish my thank-you note / recommendation below so it flows
+smoothly and has zero typos, while keeping every personal story, specific
+compliment, and genuine emotion completely intact. Do NOT make it sound like a
+generic greeting card.
+
+MY DRAFT:
+[PASTE YOUR NOTE HERE]
+
+--------------------------------------------------------------------------------
+PROMPT 9: SIMPLIFY A DENSE OR TECHNICAL EXPLANATION FOR FAMILY
+--------------------------------------------------------------------------------
+I need to explain the information below to [MY PARENTS / MY FAMILY GROUP CHAT /
+A NEIGHBOR]. Rewrite it in warm, reassuring, plain everyday English (6th-grade
+reading level) with short bullet points, without talking down to them and
+without changing any numbers, dates, or instructions.
+
+INFORMATION TO SIMPLIFY:
+[PASTE TECHNICAL OR DENSE MESSAGE HERE]
+
+--------------------------------------------------------------------------------
+PROMPT 10: TIGHTEN A BIO, PROFILE, OR COVER LETTER WITHOUT SOUNDING FAKE
+--------------------------------------------------------------------------------
+Polish my short bio / cover letter paragraph below so it reads confidently and
+clearly, without sounding braggy, cheesy, or AI-generated. Keep my real
+background and phrasing; just remove repetition and awkward phrasing.
+
+MY DRAFT:
+[PASTE YOUR BIO OR PARAGRAPH HERE]
+
+--------------------------------------------------------------------------------
+PROMPT 11: NATURAL FLOW POLISH FOR SECOND-LANGUAGE (ESL) WRITERS
+--------------------------------------------------------------------------------
+English is my second language. Please polish my draft below so the grammar and
+phrasing sound completely natural to a native everyday reader, while keeping my
+original meaning, warmth, and personality. After the polished version, explain
+the 3 most helpful phrasing improvements in simple terms so I can learn from
+them.
+
+MY DRAFT:
+[PASTE YOUR DRAFT HERE]
+
+--------------------------------------------------------------------------------
+PROMPT 12: THE 15-SECOND PRE-SEND RED-FLAG CHECK
+--------------------------------------------------------------------------------
+Before I hit Send on the message below, do NOT rewrite it yet. Instead, act as
+a thoughtful friend and tell me in 3 quick bullet points:
+1. Could any sentence be accidentally misread as harsh, vague, or confusing?
+2. Is my main ask or deadline crystal clear?
+3. Are there any grammar or typo slips I should fix?
+
+MESSAGE TO CHECK:
+[PASTE YOUR MESSAGE BEFORE SENDING]
+
+================================================================================
+TIP: Stay in the SAME chat for 5-second follow-ups! Try:
+- "Great, now dial the warmth up 20% and shorten the last paragraph."
+- "Bring back my original opening line — it sounds more like me."
+- "Show me ONLY the words you changed so I can double-check."
+================================================================================
