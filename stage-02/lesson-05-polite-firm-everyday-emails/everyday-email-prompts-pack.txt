@@ -1,0 +1,84 @@
+===============================================================================
+PRACTICAL AI FOR EVERYDAY PEOPLE — LESSON 5 (STAGE 2)
+EVERYDAY EMAIL PROMPTS PACK (12 COPY-AND-PASTE TEMPLATES)
+Taught by Emmanuel Corels — Emmanuel Corels Academy
+===============================================================================
+
+HOW TO USE THIS PACK:
+1. Pick the scenario below that matches your real-life situation.
+2. Replace the [bracketed details] with your own facts (never paste passwords,
+   bank account numbers, or credit card digits into public AI chats!).
+3. Paste into ChatGPT or Google Gemini, then use 1 quick follow-up in the same
+   chat to adjust length or tone.
+
+-------------------------------------------------------------------------------
+SECTION 1: LANDLORDS, REPAIRS & HOUSING (3 PROMPTS)
+-------------------------------------------------------------------------------
+
+1. Polite, Firm Maintenance Follow-Up (No Reply Yet)
+Prompt:
+"Act as a calm, diplomatic tenant advisor. My [appliance/AC/heating] stopped working [number] days ago, I submitted a maintenance request on [day/date], and I have not received a reply yet. Write a polite, firm email to my landlord asking for a repair update and a confirmed technician visit within 48 hours. Keep it under 120 words, respectful, clear, and ready to send."
+
+2. Security Deposit Return Follow-Up
+Prompt:
+"Act as a calm, fair tenant communicator. I moved out of my apartment on [date], left the unit clean with photos documented, and it has now been [number] days without my security deposit or an itemized statement. Write a polite, firm email to my former landlord asking for an update on when the refund will be sent. Keep it factual, courteous, and under 110 words."
+
+3. Lease Renewal & Rent Increase Negotiation
+Prompt:
+"Act as a respectful negotiation coach. I have been a reliable, on-time tenant for [number] years and just received a renewal notice raising my rent by [amount or %]. Write a polite, warm email to my landlord expressing that I would love to stay and asking if we can meet in the middle at [proposed amount] for a 12-month renewal. Keep it appreciative, grounded, and under 130 words."
+
+-------------------------------------------------------------------------------
+SECTION 2: CUSTOMER SUPPORT, REFUNDS & BILLING (3 PROMPTS)
+-------------------------------------------------------------------------------
+
+4. Duplicate Charge / Billing Error Refund
+Prompt:
+"Act as a helpful consumer advocate. I was accidentally charged twice for my [amount] [service/subscription] on [day/date], and I have both transaction dates ready. Write a polite, firm email to customer support requesting a refund of the duplicate charge to my original payment method within 5 business days. Keep it concise, factual, and polite."
+
+5. Delayed or Damaged Online Order Replacement
+Prompt:
+"Act as a calm customer advocate. My order for [item] was scheduled to arrive on [date] and either arrived damaged or still has not moved in tracking for [number] days. Write a polite, firm email to customer support requesting either a free replacement shipped promptly or a full refund, and ask for a confirmation number. Keep it under 110 words."
+
+6. Canceling a Subscription or Asking for a Loyalty Discount
+Prompt:
+"Act as a friendly, clear consumer advocate. My monthly [internet/phone/streaming] bill just increased from [old price] to [new price]. Write a short, polite message to customer support stating that I have been a loyal customer for [number] years and asking whether a promotional or loyalty rate is available before I switch providers. Keep it under 90 words."
+
+-------------------------------------------------------------------------------
+SECTION 3: SCHOOLS, TEACHERS & FAMILY ACTIVITIES (3 PROMPTS)
+-------------------------------------------------------------------------------
+
+7. Early Pickup / Medical or Dentist Appointment
+Prompt:
+"Act as a warm, clear communicator. My child has a [dentist/doctor] appointment this [day] at [time] and will need to leave school [minutes] early. Write a friendly, concise email to their teacher letting them know and asking if there is any homework or classwork to pick up ahead of time. Keep it under 90 words."
+
+8. Checking In About a Struggling Subject (Collaborative Tone)
+Prompt:
+"Act as a supportive parent communicator. My child has been finding [subject] challenging over the past few weeks and feels discouraged. Write a warm, collaborative email to their teacher asking for a brief 10-minute chat or two simple tips we can practice together at home. Keep it appreciative and under 110 words."
+
+9. Polite Boundary with a Coach or Activity Organizer
+Prompt:
+"Act as a warm, organized parent. Our family has a prior commitment on [day/date], so my child will need to miss [practice/game/event]. Write a brief, appreciative email to the coach letting them know early, thanking them for their time, and confirming we will be back for the next session. Keep it under 80 words."
+
+-------------------------------------------------------------------------------
+SECTION 4: WORKPLACE, MANAGERS & COWORKERS (3 PROMPTS)
+-------------------------------------------------------------------------------
+
+10. Schedule Adjustment / Stepping Away Early
+Prompt:
+"Act as a clear, professional workplace communicator. I have a personal appointment this [day] at [time] and need to step away for [duration]. Write a polite, concise email to my manager letting them know I will wrap up my priority tasks beforehand and will be back online by [return time]. Keep it under 85 words."
+
+11. Saying "No" or Pushing Back on an Unrealistic Deadline
+Prompt:
+"Act as a calm, solution-focused teammate. I was asked to finish [new task] by [deadline], while I am already focused on [current priority]. Write a polite, firm email to my manager showing both priorities and asking which one they would like completed first, or proposing [realistic new date]. Keep it collaborative, confident, and under 110 words."
+
+12. Polite Nudge When Someone Hasn't Replied
+Prompt:
+"Act as a friendly, professional communicator. I sent [colleague/client] an email on [day] regarding [topic] and still need their decision so we stay on schedule for [target date]. Write a warm, zero-guilt follow-up email bumping the thread to the top of their inbox and making it easy to reply with a quick yes or no. Keep it under 75 words."
+
+-------------------------------------------------------------------------------
+BONUS SAME-CHAT FOLLOW-UPS (USE AFTER ANY PROMPT ABOVE):
+- "Shorten this to under 60 words for a live support chat box."
+- "Keep the respectful tone, but make the deadline slightly firmer."
+- "Make this warmer and less formal so it sounds like a friendly human."
+- "Turn my messy frustrated notes below into a calm, polite, firm email:"
+===============================================================================
