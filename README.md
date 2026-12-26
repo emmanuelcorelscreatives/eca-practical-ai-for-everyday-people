@@ -17,7 +17,19 @@ See [`CURRICULUM.md`](./CURRICULUM.md) for the complete 12-stage, 48-lesson road
   - [`stage-01/lesson-02/4-Part-Prompt-Formula-Cheat-Sheet.pdf`](./stage-01/lesson-02/4-Part-Prompt-Formula-Cheat-Sheet.pdf)
   - [`stage-01/lesson-02/everyday-prompt-templates.txt`](./stage-01/lesson-02/everyday-prompt-templates.txt)
 
+- **Lesson 3:** [How to Have a Back-and-Forth Conversation with AI](stage-01/lesson-03-back-and-forth-conversation/) — Back-and-Forth Follow-Up Cheat Sheet PDF and everyday follow-up prompts.
+- **Lesson 4:** [The 5-Minute Everyday AI Challenge — Put It All Together! (Stage 1 Finale)](stage-01/lesson-04-five-minute-ai-workflow-challenge/) — Stage 1 5-Minute Workflow Cheat Sheet PDF and Stage 1 finale challenge pack.
+
+### Stage 2: Everyday Writing, Emails & Difficult Conversations
+- **Lesson 5:** [Drafting Polite, Firm Everyday Emails with AI (Landlords, Support, Schools & Work)](stage-02/lesson-05-polite-firm-everyday-emails/) — Polite, Firm Everyday Emails Cheat Sheet PDF and everyday email prompts pack.
+- **Lesson 6:** [Summarizing Long Threads, Newsletters & Group Messages in 30 Seconds](stage-02/lesson-06-summarizing-threads-newsletters-group-chats/) — 30-Second Summary Cheat Sheet PDF and everyday summary prompts pack.
+- **Lesson 7:** [Fixing Grammar, Clarity & Tone Without Losing Your Personal Voice](stage-02/lesson-07-fixing-grammar-clarity-tone-personal-voice/) — Keep Your Voice Editing Cheat Sheet PDF and personal voice editing prompts pack.
+- **Lesson 8:** [Stage 2 Finale: Your Personal 5-Template Everyday Email Toolkit](stage-02/lesson-08-stage-2-finale-5-template-email-toolkit/) — 5-template everyday email toolkit and Stage 2 cheat sheet PDF.
+
 ### Stage 3: Research, Fact-Checking & Comparing Options with Search AI
+- **Lesson 9:** [Using Perplexity to Research Current Facts with Clickable Sources](stage-03/lesson-09-perplexity-research-clickable-sources/) — Perplexity Source-First Research Cheat Sheet PDF and everyday research prompts pack.
+- **Lesson 10:** [Comparing Products, Appliances & Services Without Falling for Fake Reviews](stage-03/lesson-10-comparing-products-without-fake-reviews/) — Smart Buyer AI Comparison Cheat Sheet PDF and product and service comparison prompts pack.
+
 - **Lesson 11 — Spotting AI Hallucinations: A 60-Second Verification Routine Anyone Can Use**
   - [`stage-03-research-fact-checking/lesson-11-spotting-ai-hallucinations/60-Second-AI-Hallucination-Verification-Cheat-Sheet.pdf`](./stage-03-research-fact-checking/lesson-11-spotting-ai-hallucinations/60-Second-AI-Hallucination-Verification-Cheat-Sheet.pdf)
   - [`stage-03-research-fact-checking/lesson-11-spotting-ai-hallucinations/ai-hallucination-verification-prompts-and-red-flags-pack.txt`](./stage-03-research-fact-checking/lesson-11-spotting-ai-hallucinations/ai-hallucination-verification-prompts-and-red-flags-pack.txt)
@@ -80,3 +92,4 @@ See [`CURRICULUM.md`](./CURRICULUM.md) for the complete 12-stage, 48-lesson road
 - **Lesson 42:** [Spotting AI-Powered Scams, Phishing Emails, Deepfake Voices & Fake Listings](stage-11-privacy-ai-safety-scam-defense-playbook/lesson-42-spotting-ai-scams-phishing-deepfakes-fake-listings/) — practice brief for fictional learner Rosalind Mercer, fictional scam scenarios and answer key, interactive offline Everyday Scam & Red-Flag Inspector Lab, recorded AI analysis, family safe-word card template, practice pack, printable one-page PDF cheat sheet, and lesson-42-resources.zip.
 - **Lesson 43:** [Managing Free vs. Paid AI Plans: When $0 Is Plenty and When Upgrading Pays Off](stage-11-privacy-ai-safety-scam-defense-playbook/lesson-43-managing-free-vs-paid-ai-plans/) — practice brief for fictional learners Amara Bennett and Colin Briggs, offline Monthly AI Budget & Upgrade Decision Calculator, Free vs. Paid Upgrade Checklist, Monthly Subscription Audit worksheet, recorded AI budget advice, practice pack, answer key, printable one-page PDF cheat sheet, and lesson-43-resources.zip.
 
+- **Lesson 44:** [Capstone Finale: Assembling Your Personal Everyday AI Playbook & Next Steps](stage-11-privacy-ai-safety-scam-defense-playbook/lesson-44-capstone-everyday-ai-playbook-next-steps/) — practice brief for fictional learner Priya Shah, offline Personal Everyday AI Playbook Builder, printable Personal Everyday AI Playbook template (MD + PDF), 30-Day Habit & Review Tracker, Full 11-Stage Course Quick-Reference Map, recorded AI playbook review outputs, practice pack, answer key, printable one-page PDF cheat sheet, and lesson-44-resources.zip.

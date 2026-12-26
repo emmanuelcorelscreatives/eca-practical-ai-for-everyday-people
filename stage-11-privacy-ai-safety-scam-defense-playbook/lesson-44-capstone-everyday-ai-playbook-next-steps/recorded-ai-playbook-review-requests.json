@@ -1,0 +1,12 @@
+[
+  {
+    "id": "priya",
+    "title": "Priya's draft playbook",
+    "prompt": "Fictional learner Priya Shah's draft Personal Everyday AI Playbook.\n1. Top 5 Weekly Workflows: Sunday weekly plan from a brain dump; polite, firm everyday emails; budget meal plan and grocery list; questions about a PDF or letter, checked by page; hands-free voice brainstorm, then clean the notes.\n2. Privacy & Redaction Boundaries: never paste passwords, one-time codes, bank or account numbers, ID numbers, or private family details; replace names with [NAME] or [CHILD]; replace addresses and account numbers with placeholders.\n3. Scam Verification Habit: stop when a message creates urgency; check the full sender address; verify through the official app or a known phone number; never share a one-time code; use a private family safe word.\n4. Tool & Budget Cap: main tool is a free AI chat app, backup is a free document AI tool, monthly AI budget cap $0, no paid plans.\n5. 30-Day Review Routine: Sunday evening 10-minute check-in; Day 30 review on 25 January 2027.\nPlease review this playbook and suggest practical improvements.",
+    "answer": "What works: Clear weekly workflows, strong privacy rules, scam habits, strict $0 budget, and a timed review routine all fit everyday use well.\nImprove: Add one-sentence success measures for each workflow so Priya can quickly see what is working.\nMissing: A short list of three safe example prompts she can copy for her top workflows.\nNext step: On Sunday add the success measures and three starter prompts, then test one workflow this week.",
+    "model": "grok-4.20-0309-non-reasoning",
+    "system_prompt": "You are a calm, practical coach helping an everyday learner finish a Personal Everyday AI Playbook. Review ONLY the draft provided. Do not invent tools, prices, or features. Encourage a $0-first budget and never suggest sharing private details. Write plain text without Markdown, in at most 110 words, using exactly four lines that start with 'What works:', 'Improve:', 'Missing:', and 'Next step:'.",
+    "recorded_at_utc": "2026-12-26T19:28:40.916535+00:00",
+    "response_id": "bed13347-e871-9fbb-af04-92e484b5bb52"
+  }
+]

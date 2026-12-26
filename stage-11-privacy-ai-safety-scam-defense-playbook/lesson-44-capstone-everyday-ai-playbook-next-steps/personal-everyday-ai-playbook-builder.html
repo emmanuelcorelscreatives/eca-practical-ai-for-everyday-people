@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>Personal Everyday AI Playbook Builder — Lesson 44 Capstone (2027)</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#edf1f4;color:#17283b;font-family:Arial,Helvetica,sans-serif;font-size:18px}
+header{background:#10263c;color:#fff;padding:14px 28px;display:flex;justify-content:space-between;align-items:center;gap:20px}
+h1{font-size:29px;margin:0}header span{font-size:16px;color:#c7efe3}
+nav{display:flex;gap:6px;padding:8px 28px;background:#fff;border-bottom:1px solid #d5dee5;align-items:center;flex-wrap:wrap}
+button,select,input,textarea{font-family:inherit}
+button,select,input[type=text],input[type=number],textarea{border:1px solid #b7c5d1;background:#fff;color:#17324b;border-radius:7px;padding:8px 12px;font-size:17px}
+textarea{width:100%;min-height:58px;resize:vertical}
+button{cursor:pointer;font-weight:650}
+button:hover{background:#e5eef3}
+button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #d28b00;outline-offset:2px}
+nav button{border-color:transparent;font-size:16px;padding:8px 10px}
+nav button.active,.primary{background:#126b70;color:#fff;border-color:#126b70}
+.preset.active{background:#1d4e89;color:#fff;border-color:#1d4e89}
+.spacer{flex:1}
+main{padding:12px 28px 10px;max-width:1800px;margin:auto}
+.note{background:#fff7df;border:1px solid #e2c36a;border-radius:8px;padding:10px 14px;font-size:17px;line-height:1.35;margin:0 0 12px}
+h2{font-size:25px;margin:0 0 10px}h3{font-size:20px;margin:12px 0 8px}
+.panel{background:#fff;border:1px solid #d2dde5;border-radius:10px;padding:12px 18px;min-width:0}
+.layout{display:grid;grid-template-columns:1.05fr .95fr;gap:18px;align-items:start}
+table{width:100%;border-collapse:collapse;font-size:17px;background:#fff}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid #d9e2e8;vertical-align:top}
+th{background:#d7efea;color:#102d32}
+td input,td select{width:100%}
+.toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+label.f{display:block;font-weight:700;margin:10px 0 4px;font-size:17px}
+.checks label{display:flex;gap:10px;align-items:flex-start;margin:7px 0;font-size:18px;line-height:1.3}
+.checks input{width:21px;height:21px;flex:none;margin-top:2px}
+.small{font-size:16px;color:#40546a;line-height:1.35}
+.cards{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:6px}
+.pcard{background:#fff;border:2px solid #c9d6df;border-radius:10px;padding:14px 16px;min-height:190px}
+.pcard b.n{display:inline-block;background:#126b70;color:#fff;border-radius:50%;width:36px;height:36px;line-height:36px;text-align:center;font-size:20px;margin-bottom:8px}
+.pcard h3{margin:0 0 6px;font-size:21px;color:#0f4c5c}
+.pcard p{margin:0;font-size:17px;line-height:1.35}
+.stages{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.stage{background:#f4f7f9;border:1px solid #d2dde5;border-left:6px solid #126b70;border-radius:8px;padding:8px 12px;font-size:16px;line-height:1.3}
+.stage b{display:block;font-size:17px;color:#0f4c5c}
+.progress{display:flex;gap:8px;align-items:center;font-size:16px;color:#d7e6f0}
+.progress i{display:inline-block;width:26px;height:10px;border-radius:5px;background:#3b5570}
+.progress i.on{background:#5fd3a5}
+#budget-verdict,#privacy-warn{border-radius:10px;padding:12px 16px;border:2px solid #9fb3c2;background:#f4f7f9;font-size:18px;line-height:1.4;margin-top:10px}
+.ok{background:#e7f7ef!important;border-color:#2f9e6b!important}
+.warn{background:#fff0ee!important;border-color:#d96b60!important}
+pre{white-space:pre-wrap;font-family:Arial,Helvetica,sans-serif;font-size:18px;line-height:1.4;margin:0;background:#f7f9fb;border:1px solid #d9e2e8;border-radius:8px;padding:12px 14px}
+.sheet{background:#fff;border:1px solid #c9d6df;border-radius:10px;padding:18px 26px;box-shadow:0 6px 20px #0001}
+.sheet h2{font-size:30px;color:#0f4c5c;margin-bottom:2px}
+.sheet .who{font-size:18px;color:#40546a;margin-bottom:10px}
+.sheet h3{font-size:21px;color:#126b70;border-bottom:2px solid #d7efea;padding-bottom:4px;margin:14px 0 6px}
+.sheet ol,.sheet ul{margin:4px 0 4px 22px;padding:0}
+.sheet li{font-size:18px;line-height:1.38;margin:3px 0}
+.sheet .cols{display:grid;grid-template-columns:1fr 1fr;gap:8px 30px}
+.badge{display:inline-block;background:#fff4dc;border:1px solid #e2c36a;border-radius:6px;padding:2px 8px;font-size:16px;margin-left:6px}
+#status{font-size:17px;color:#0f4c5c;font-weight:700}
+@media print{
+ body{background:#fff}
+ header,nav,.note,.toolbar,#status,.noprint{display:none!important}
+ main{padding:0}
+ .sheet{border:0;box-shadow:none;padding:0}
+ section{display:none!important}
+ #tab-playbook{display:block!important}
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>Personal Everyday AI Playbook Builder</h1>
+  <span>Lesson 44 · Capstone Finale · Works offline · Nothing you type leaves this page</span>
+</header>
+<nav>
+  <button id="nav-start" class="active">Start</button>
+  <button id="nav-weekly">1. Top 5 Weekly Workflows</button>
+  <button id="nav-privacy">2. Privacy &amp; Redaction</button>
+  <button id="nav-scam">3. Scam Verification Habit</button>
+  <button id="nav-budget">4. Tool &amp; Budget Cap</button>
+  <button id="nav-review">5. 30-Day Review Routine</button>
+  <button id="nav-playbook">My Playbook</button>
+  <button id="nav-ai">Recorded AI review</button>
+  <span class="spacer"></span>
+  <button id="reset" style="margin-left:auto">Reset</button>
+</nav>
+<main>
+  <p class="note">All practice people and notes are fictional. This builder runs offline in your browser, sends no data, and clears what you type when you close the page. Never type passwords, card numbers, ID numbers, or one-time codes here or into any AI chat.</p>
+
+  <section id="tab-start">
+    <div class="panel">
+      <h2>Congratulations on finishing all 44 core lessons</h2>
+      <p>Across 11 stages you built real everyday skills. This capstone turns them into one Personal Everyday AI Playbook you can use every week.</p>
+      <div class="stages" id="stage-map">
+        <div class="stage"><b>Stage 1 · Lessons 1–4</b>AI foundations and picking the right tool</div>
+        <div class="stage"><b>Stage 2 · Lessons 5–8</b>Everyday emails, summaries, and your own voice</div>
+        <div class="stage"><b>Stage 3 · Lessons 9–12</b>Research, comparisons, and fact-checking</div>
+        <div class="stage"><b>Stage 4 · Lessons 13–16</b>Documents and PDFs with page citations</div>
+        <div class="stage"><b>Stage 5 · Lessons 17–20</b>Weekly planning and life admin</div>
+        <div class="stage"><b>Stage 6 · Lessons 21–24</b>Budgets, bills, and meal planning</div>
+        <div class="stage"><b>Stage 7 · Lessons 25–28</b>Learning, resume, and interview practice</div>
+        <div class="stage"><b>Stage 8 · Lessons 29–32</b>Slides, images, and camera helpers</div>
+        <div class="stage"><b>Stage 9 · Lessons 33–36</b>Trips, health-visit prep, and home projects</div>
+        <div class="stage"><b>Stage 10 · Lessons 37–40</b>Voice mode, saved spaces, and templates</div>
+        <div class="stage"><b>Stage 11 · Lessons 41–44</b>Privacy, scam defense, budget, and this playbook</div>
+        <div class="stage"><b>Your playbook</b>Five parts, one page, reviewed every 30 days</div>
+      </div>
+      <h3>The five parts of your playbook</h3>
+      <div class="cards">
+        <div class="pcard"><b class="n">1</b><h3>Top 5 Weekly Workflows</h3><p>The five AI tasks you will actually repeat each week, with the tool and a saved prompt for each.</p></div>
+        <div class="pcard"><b class="n">2</b><h3>Privacy &amp; Redaction Boundaries</h3><p>What you never paste, and how you redact personal details first.</p></div>
+        <div class="pcard"><b class="n">3</b><h3>Scam Verification Habit</h3><p>Stop, check the channel, and verify through an official app or a known number.</p></div>
+        <div class="pcard"><b class="n">4</b><h3>Tool &amp; Budget Cap</h3><p>Start at $0, and pay for one plan only if it clearly helps.</p></div>
+        <div class="pcard"><b class="n">5</b><h3>30-Day Review Routine</h3><p>A short weekly check-in and a 30-day review to keep, improve, or drop workflows.</p></div>
+      </div>
+      <div class="toolbar" style="margin-top:14px">
+        <button id="preset-priya" class="preset primary">Load Priya's example</button>
+        <button id="start-blank">Start my own blank playbook</button>
+        <span class="small">Fictional learner: Priya Shah, a part-time school office assistant and parent.</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="tab-weekly" hidden>
+    <div class="panel">
+      <h2>1. Top 5 Weekly Workflows</h2>
+      <div class="toolbar">
+        <label for="owner"><b>Playbook owner:</b></label> <input type="text" id="owner" placeholder="Your first name or initials">
+        <button id="preset-priya-weekly" class="preset">Load Priya's example</button>
+        <span class="small">Pick up to five tasks you repeat most weeks. Fewer is fine.</span>
+      </div>
+      <table id="weekly-table">
+        <thead><tr><th style="width:4%">#</th><th style="width:25%">Weekly workflow</th><th style="width:13%">Day</th><th style="width:22%">Tool</th><th>Saved prompt or habit</th></tr></thead>
+        <tbody id="weekly-rows"></tbody>
+      </table>
+      <p class="small" id="weekly-count" style="margin-top:8px"></p>
+    </div>
+  </section>
+
+  <section id="tab-privacy" hidden>
+    <div class="layout">
+      <div class="panel">
+        <h2>2. Privacy &amp; Redaction Boundaries</h2>
+        <div class="toolbar"><button id="preset-priya-privacy" class="preset">Load Priya's boundaries</button></div>
+        <h3>I will never paste into AI</h3>
+        <div class="checks" id="never-list"></div>
+        <h3>Before I share, I will</h3>
+        <div class="checks" id="redact-list"></div>
+      </div>
+      <div class="panel">
+        <h2>Redaction practice</h2>
+        <p class="small">Fictional example text. Replace private details with placeholders such as [NAME], [CHILD], [ACCOUNT], or [ADDRESS].</p>
+        <label class="f" for="redact-before">Original note (fictional)</label>
+        <textarea id="redact-before" readonly>Please help me write to the school about my daughter Amara Shah, born 14 March 2017, at 18 Willow Court. My account number is 0044 1182 9930.</textarea>
+        <div class="toolbar" style="margin-top:10px"><button id="redact-apply" class="primary">Redact private details</button><button id="redact-undo">Show original</button></div>
+        <label class="f">Safe version to share with AI</label>
+        <pre id="redact-after">Please help me write to the school about my daughter Amara Shah, born 14 March 2017, at 18 Willow Court. My account number is 0044 1182 9930.</pre>
+        <div id="privacy-warn">The original note contains a child's name, birth date, home address, and an account number.</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="tab-scam" hidden>
+    <div class="layout">
+      <div class="panel">
+        <h2>3. Scam Verification Habit</h2>
+        <div class="toolbar"><button id="preset-priya-scam" class="preset">Load Priya's habit</button></div>
+        <div class="checks" id="scam-list"></div>
+        <label class="f" for="safeword">Family safe word (kept private, never posted online)</label>
+        <input type="text" id="safeword" placeholder="Agree on a word with your family">
+      </div>
+      <div class="panel">
+        <h2>Practice message (fictional)</h2>
+        <pre id="scam-message">From: school-fees-office@example-secure-pay.com
+"URGENT: Your child's school fees are overdue. Pay within 30 minutes using this link or your child's place will be cancelled."</pre>
+        <h3>What should Priya do first?</h3>
+        <div class="toolbar">
+          <button id="scam-click">Click the link and pay quickly</button>
+          <button id="scam-verify" class="primary">Stop and call the school on its known number</button>
+        </div>
+        <div id="scam-verdict" class="small">Choose an action to see the result.</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="tab-budget" hidden>
+    <div class="layout">
+      <div class="panel">
+        <h2>4. Tool &amp; Budget Cap</h2>
+        <div class="toolbar"><button id="preset-priya-budget" class="preset">Load Priya's budget</button></div>
+        <label class="f" for="main-tool">My main everyday AI tool</label>
+        <select id="main-tool"><option>Free AI chat app</option><option>Free search AI</option><option>Free document AI</option><option>One paid AI plan</option><option>Local AI on my own computer</option></select>
+        <label class="f" for="second-tool">My backup tool (optional)</label>
+        <select id="second-tool"><option>None</option><option>A second free AI chat app</option><option>Free search AI</option><option>Free document AI</option><option>Local AI on my own computer</option></select>
+        <label class="f" for="cap">My monthly AI budget cap (US dollars)</label>
+        <input type="number" id="cap" min="0" step="1" value="0" style="width:160px">
+        <label class="f" for="paid">Paid AI plans I currently pay for</label>
+        <input type="number" id="paid" min="0" step="1" value="0" style="width:160px">
+        <div class="checks"><label><input type="checkbox" id="limits"> I often hit free-plan limits before my weekly workflows are finished</label></div>
+      </div>
+      <div class="panel">
+        <h2>Budget guidance</h2>
+        <div id="budget-verdict">Set your cap to see guidance.</div>
+        <h3>$0-first rules</h3>
+        <ul class="small" style="font-size:18px">
+          <li>Start with free plans and free tools.</li>
+          <li>Upgrade only if a free limit blocks a workflow you actually use.</li>
+          <li>Pay for one plan first, and cancel extras after checking renewal dates.</li>
+          <li>Pay only on the official website or official app.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="tab-review" hidden>
+    <div class="layout">
+      <div class="panel">
+        <h2>5. 30-Day Review Routine</h2>
+        <div class="toolbar"><button id="preset-priya-review" class="preset">Load Priya's routine</button></div>
+        <label class="f" for="review-day">My weekly check-in</label>
+        <select id="review-day"><option>Sunday evening, 10 minutes</option><option>Friday afternoon, 10 minutes</option><option>Monday morning, 10 minutes</option></select>
+        <h3>Each weekly check-in, I will</h3>
+        <div class="checks" id="weekly-review-list"></div>
+        <label class="f" for="review-date">Day 30 review date</label>
+        <input type="text" id="review-date" placeholder="For example, 25 January 2027">
+      </div>
+      <div class="panel">
+        <h2>At the Day 30 review</h2>
+        <div class="checks" id="day30-list"></div>
+        <p class="small">Keep what helped, improve what felt clumsy, and drop what you did not use. Then choose your next 30 days.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="tab-playbook" hidden>
+    <div class="toolbar noprint">
+      <button id="build-playbook" class="primary">Build my playbook</button>
+      <button id="download-playbook">Download printable playbook</button>
+      <button id="print-playbook">Print / Save as PDF</button>
+      <span id="status"></span>
+    </div>
+    <div class="sheet" id="sheet"><p>Fill in the five parts, then choose Build my playbook.</p></div>
+  </section>
+
+  <section id="tab-ai" hidden>
+    <div class="layout">
+      <div class="panel"><h2>Priya's draft playbook sent for review</h2><pre id="ai-prompt"></pre></div>
+      <div class="panel">
+        <h2>Recorded AI review</h2>
+        <div class="toolbar"><button id="ai-draft" class="preset">Show recorded review</button><button id="ai-final" class="preset">Show Priya's final choices</button></div>
+        <pre id="ai-answer">Choose a button to view the recorded review.</pre>
+      </div>
+    </div>
+    <p class="small" style="margin-top:10px">This review was recorded earlier through the xAI API and saved in recorded-ai-playbook-review-outputs.md. This page does not contact an AI service. Treat AI feedback as a second opinion, and never paste private details into an AI chat.</p>
+  </section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const TABS=["start","weekly","privacy","scam","budget","review","playbook","ai"];
+const WORKFLOWS=["","Sunday brain-dump weekly plan","Polite, firm everyday emails","Budget meals and grocery list","PDF or letter questions, by page","Voice brainstorm, then clean notes","Summarize long group messages","Compare products with sources","Prepare questions for an appointment","Practice interview answers","Plan a family trip and packing list"];
+const DAYS=["","Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Any day"];
+const TOOLS=["","Free AI chat app","Free search AI","Free document AI","Voice mode in a free AI app","Saved assistant space","One paid AI plan"];
+const NEVER=["Passwords or one-time codes","Bank, card, or account numbers","Government ID numbers or ID photos","Private family details, such as children's school or health information","Confidential work documents"];
+const REDACT=["Replace names with [NAME] or [CHILD]","Replace addresses, phone numbers, and account numbers with placeholders","Remove photos or screenshots that show private details","Check the AI tool's privacy and data settings"];
+const SCAM=["Stop before I click, pay, or reply when a message creates urgency","Check who contacted me and how, including the full sender address","Verify through the official app, website, or a phone number I already know","Never share a one-time code with anyone who contacts me","Use our private family safe word if a caller claims to be a relative in trouble"];
+const WEEKLY_REVIEW=["Tick which of my Top 5 workflows I actually used","Note one thing that saved time and one thing to improve","Check that I kept my privacy and scam habits"];
+const DAY30=["Keep the workflows that helped","Improve or rewrite a saved prompt that felt clumsy","Drop a workflow I did not use, and try one new one if useful","Review my AI budget cap and cancel any plan I do not use","Set the next 30-day review date"];
+const PRIYA={owner:"Priya Shah (fictional)",
+ rows:[["Sunday brain-dump weekly plan","Sunday","Free AI chat app","Turn my messy brain dump into a realistic weekly plan with three priorities."],
+  ["Polite, firm everyday emails","Any day","Saved assistant space","Draft a polite, firm email in my own voice. Ask me for missing details."],
+  ["Budget meals and grocery list","Saturday","Free AI chat app","Plan five family dinners under my weekly grocery budget and make one grocery list."],
+  ["PDF or letter questions, by page","Any day","Free document AI","Answer only from this document and cite the page. Say if it is not stated."],
+  ["Voice brainstorm, then clean notes","Wednesday","Voice mode in a free AI app","Help me brainstorm ideas, then list the action items."]],
+ never:[1,1,1,1,0],redact:[1,1,1,1],scam:[1,1,1,1,1],safeword:"(kept private)",
+ main:"Free AI chat app",second:"Free document AI",cap:0,paid:0,limits:false,
+ reviewDay:"Sunday evening, 10 minutes",reviewDate:"25 January 2027",weeklyReview:[1,1,1],day30:[1,1,1,1,1]};
+let S=blank();
+function blank(){return {owner:"",rows:[0,1,2,3,4].map(()=>["","","",""]),never:[0,0,0,0,0],redact:[0,0,0,0],scam:[0,0,0,0,0],safeword:"",main:"Free AI chat app",second:"None",cap:0,paid:0,limits:false,reviewDay:"Sunday evening, 10 minutes",reviewDate:"",weeklyReview:[0,0,0],day30:[0,0,0,0,0]};}
+function opts(list,v){return list.map(x=>'<option'+(x===v?' selected':'')+'>'+x+'</option>').join('');}
+function checks(id,list,key){$(id).innerHTML=list.map((t,i)=>'<label><input type="checkbox" data-key="'+key+'" data-i="'+i+'"> '+t+'</label>').join('');}
+checks("never-list",NEVER,"never");checks("redact-list",REDACT,"redact");checks("scam-list",SCAM,"scam");checks("weekly-review-list",WEEKLY_REVIEW,"weeklyReview");checks("day30-list",DAY30,"day30");
+function renderRows(){
+ $("weekly-rows").innerHTML=S.rows.map((r,i)=>'<tr><td>'+(i+1)+'</td><td><select data-r="'+i+'" data-c="0">'+opts(WORKFLOWS,r[0])+'</select></td><td><select data-r="'+i+'" data-c="1">'+opts(DAYS,r[1])+'</select></td><td><select data-r="'+i+'" data-c="2">'+opts(TOOLS,r[2])+'</select></td><td><textarea rows="2" data-r="'+i+'" data-c="3" placeholder="Saved prompt or habit" style="min-height:62px;font-size:16px">'+r[3].replace(/</g,'&lt;')+'</textarea></td></tr>').join('');
+}
+function syncFromForm(){
+ document.querySelectorAll('#weekly-rows [data-r]').forEach(e=>{S.rows[+e.dataset.r][+e.dataset.c]=e.value;});
+ document.querySelectorAll('input[data-key]').forEach(e=>{S[e.dataset.key][+e.dataset.i]=e.checked?1:0;});
+ S.owner=$("owner").value;S.safeword=$("safeword").value;S.main=$("main-tool").value;S.second=$("second-tool").value;
+ S.cap=Math.max(0,Number($("cap").value)||0);S.paid=Math.max(0,Number($("paid").value)||0);S.limits=$("limits").checked;
+ S.reviewDay=$("review-day").value;S.reviewDate=$("review-date").value;
+}
+function renderForm(){
+ renderRows();$("owner").value=S.owner;
+ document.querySelectorAll('input[data-key]').forEach(e=>{e.checked=!!S[e.dataset.key][+e.dataset.i];});
+ $("safeword").value=S.safeword;$("main-tool").value=S.main;$("second-tool").value=S.second;$("cap").value=S.cap;$("paid").value=S.paid;$("limits").checked=S.limits;
+ $("review-day").value=S.reviewDay;$("review-date").value=S.reviewDate;
+ updateCounts();updateBudget();
+}
+function updateCounts(){const n=S.rows.filter(r=>r[0]).length;$("weekly-count").textContent=n+" of 5 weekly workflows chosen.";}
+function updateBudget(){
+ const v=$("budget-verdict");
+ if(S.cap===0&&S.paid===0&&!S.limits){v.className="ok";v.textContent="Your cap is $0. Free plans and free tools cover your weekly workflows, so $0 is plenty. Review this again in 30 days.";}
+ else if(S.paid>1){v.className="warn";v.textContent="You pay for "+S.paid+" AI plans. Check which ones you actually used, keep one if it helps, and cancel extras after checking renewal dates.";}
+ else if(S.limits&&S.cap>0){v.className="";v.textContent="You often hit free limits and your cap allows a paid plan. Test one plan for a month, within your $"+S.cap+" cap, and keep it only if it clearly helps.";}
+ else if(S.cap===0&&S.limits){v.className="";v.textContent="You hit free limits, but your cap is $0. Try waiting for the limit to reset, or use a second free tool.";}
+ else {v.className="ok";v.textContent="Your monthly AI budget cap is $"+S.cap+". Stay within it, and pay for one plan first.";}
+}
+function show(tab){
+ TABS.forEach(t=>{$("tab-"+t).hidden=(t!==tab);$("nav-"+t).classList.toggle("active",t===tab);});
+ window.scrollTo(0,0);
+ if(tab==="playbook")buildSheet();
+}
+TABS.forEach(t=>{$("nav-"+t).onclick=()=>{syncFromForm();show(t);};});
+document.addEventListener("input",e=>{if(e.target.closest("main")){syncFromForm();updateCounts();updateBudget();}});
+document.addEventListener("change",e=>{if(e.target.closest("main")){syncFromForm();updateCounts();updateBudget();}});
+function loadPriya(part){
+ const P=JSON.parse(JSON.stringify(PRIYA));
+ if(!part){S=P;}
+ else{syncFromForm();
+  if(part==="weekly"){S.owner=P.owner;S.rows=P.rows;}
+  if(part==="privacy"){S.never=P.never;S.redact=P.redact;}
+  if(part==="scam"){S.scam=P.scam;S.safeword=P.safeword;}
+  if(part==="budget"){S.main=P.main;S.second=P.second;S.cap=P.cap;S.paid=P.paid;S.limits=P.limits;}
+  if(part==="review"){S.reviewDay=P.reviewDay;S.reviewDate=P.reviewDate;S.weeklyReview=P.weeklyReview;S.day30=P.day30;}
+ }
+ document.querySelectorAll(".preset").forEach(b=>b.classList.remove("active"));
+ renderForm();
+}
+$("preset-priya").onclick=()=>{loadPriya();$("preset-priya").classList.add("active");show("weekly");};
+$("start-blank").onclick=()=>{S=blank();renderForm();show("weekly");};
+$("preset-priya-weekly").onclick=()=>{loadPriya("weekly");$("preset-priya-weekly").classList.add("active");};
+$("preset-priya-privacy").onclick=()=>{loadPriya("privacy");$("preset-priya-privacy").classList.add("active");};
+$("preset-priya-scam").onclick=()=>{loadPriya("scam");$("preset-priya-scam").classList.add("active");};
+$("preset-priya-budget").onclick=()=>{loadPriya("budget");$("preset-priya-budget").classList.add("active");};
+$("preset-priya-review").onclick=()=>{loadPriya("review");$("preset-priya-review").classList.add("active");};
+$("reset").onclick=()=>{S=blank();renderForm();resetRedact();$("scam-verdict").className="small";$("scam-verdict").textContent="Choose an action to see the result.";show("start");};
+const ORIG=$("redact-before").value;
+function resetRedact(){$("redact-after").textContent=ORIG;const w=$("privacy-warn");w.className="";w.textContent="The original note contains a child's name, birth date, home address, and an account number.";}
+$("redact-apply").onclick=()=>{$("redact-after").textContent="Please help me write to the school about my daughter [CHILD], born [DATE], at [ADDRESS]. My account number is [ACCOUNT].";const w=$("privacy-warn");w.className="ok";w.textContent="Redacted. The safe version keeps the task, but removes the child's name, birth date, home address, and account number.";};
+$("redact-undo").onclick=resetRedact;
+$("scam-click").onclick=()=>{const v=$("scam-verdict");v.className="warn";v.style.padding="12px 16px";v.textContent="Unsafe. The sender address is unfamiliar, and the 30-minute deadline is pressure to stop you checking. The link could lead to a fake payment page.";};
+$("scam-verify").onclick=()=>{const v=$("scam-verdict");v.className="ok";v.style.padding="12px 16px";v.textContent="Safe habit. Priya stops, does not click, and calls the school on the number she already knows or checks the official school portal herself.";};
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
+function list(items,flags){const out=items.filter((t,i)=>flags[i]);return out.length?'<ul>'+out.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul>':'<p><i>Not filled in yet.</i></p>';}
+function buildSheet(){
+ syncFromForm();
+ const rows=S.rows.filter(r=>r[0]);
+ const wf=rows.length?'<ol>'+rows.map(r=>'<li><b>'+esc(r[0])+'</b>'+(r[1]?' · '+esc(r[1]):'')+(r[2]?' · '+esc(r[2]):'')+(r[3]?'<br>Saved prompt: “'+esc(r[3])+'”':'')+'</li>').join('')+'</ol>':'<p><i>No weekly workflows chosen yet.</i></p>';
+ const budget='<ul><li>Main tool: '+esc(S.main)+(S.second&&S.second!=="None"?'. Backup: '+esc(S.second):'')+'</li><li>Monthly AI budget cap: $'+S.cap+(S.cap===0?' (start with free plans)':'')+'</li><li>Paid AI plans: '+S.paid+'. Pay for one plan first.</li></ul>';
+ const review='<ul><li>Weekly check-in: '+esc(S.reviewDay)+'</li></ul>'+list(WEEKLY_REVIEW,S.weeklyReview)+'<p><b>Day 30 review'+(S.reviewDate?': '+esc(S.reviewDate):'')+'</b></p>'+list(DAY30,S.day30);
+ $("sheet").innerHTML='<h2>My Personal Everyday AI Playbook</h2><div class="who">'+(S.owner?'Owner: '+esc(S.owner):'Owner: ____________')+' · Practical AI for Everyday People (2027 Edition) · Capstone</div>'+
+  '<h3>1. My Top 5 Weekly Workflows</h3>'+wf+
+  '<div class="cols"><div><h3>2. My Privacy &amp; Redaction Boundaries</h3><p><b>I never paste:</b></p>'+list(NEVER,S.never)+'<p><b>Before I share:</b></p>'+list(REDACT,S.redact)+'</div>'+
+  '<div><h3>3. My Scam Verification Habit</h3>'+list(SCAM,S.scam)+(S.safeword?'<p>Family safe word: '+esc(S.safeword)+'</p>':'')+'</div></div>'+
+  '<div class="cols"><div><h3>4. My Tool &amp; Budget Cap</h3>'+budget+'</div><div><h3>5. My 30-Day Review Routine</h3>'+review+'</div></div>'+
+  '<p style="margin-top:12px"><b>Remember:</b> Ask clearly. Share safely. Verify before you act. Start at $0. Review every 30 days.</p>';
+}
+$("build-playbook").onclick=()=>{buildSheet();$("status").textContent="Playbook built from your five parts.";};
+function playbookText(){return $("sheet").innerText;}
+$("download-playbook").onclick=()=>{
+ buildSheet();
+ const doc='<!DOCTYPE html><html><head><meta charset="utf-8"><title>My Personal Everyday AI Playbook</title><style>body{font-family:Arial,sans-serif;max-width:850px;margin:30px auto;color:#17283b;line-height:1.45}h3{color:#126b70;border-bottom:2px solid #d7efea}</style></head><body>'+$("sheet").innerHTML+'</body></html>';
+ const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([doc],{type:"text/html"}));a.download="my-personal-everyday-ai-playbook.html";a.click();
+ $("status").textContent="Downloaded my-personal-everyday-ai-playbook.html. Open it and print it.";
+};
+$("print-playbook").onclick=()=>{buildSheet();window.print();};
+const AI_REVIEW={"prompt": "Fictional learner Priya Shah's draft Personal Everyday AI Playbook.\n1. Top 5 Weekly Workflows: Sunday weekly plan from a brain dump; polite, firm everyday emails; budget meal plan and grocery list; questions about a PDF or letter, checked by page; hands-free voice brainstorm, then clean the notes.\n2. Privacy & Redaction Boundaries: never paste passwords, one-time codes, bank or account numbers, ID numbers, or private family details; replace names with [NAME] or [CHILD]; replace addresses and account numbers with placeholders.\n3. Scam Verification Habit: stop when a message creates urgency; check the full sender address; verify through the official app or a known phone number; never share a one-time code; use a private family safe word.\n4. Tool & Budget Cap: main tool is a free AI chat app, backup is a free document AI tool, monthly AI budget cap $0, no paid plans.\n5. 30-Day Review Routine: Sunday evening 10-minute check-in; Day 30 review on 25 January 2027.\nPlease review this playbook and suggest practical improvements.", "answer": "What works: Clear weekly workflows, strong privacy rules, scam habits, strict $0 budget, and a timed review routine all fit everyday use well.\nImprove: Add one-sentence success measures for each workflow so Priya can quickly see what is working.\nMissing: A short list of three safe example prompts she can copy for her top workflows.\nNext step: On Sunday add the success measures and three starter prompts, then test one workflow this week."};
+$("ai-prompt").textContent=AI_REVIEW.prompt;
+$("ai-draft").onclick=()=>{$("ai-answer").textContent=AI_REVIEW.answer;$("ai-draft").classList.add("active");$("ai-final").classList.remove("active");};
+$("ai-final").onclick=()=>{$("ai-answer").textContent="Priya's final choices after reading the review:\n- Keep her Top 5 weekly workflows, and add a 20-minute time limit to Sunday planning.\n- Keep her privacy boundaries, and redact children's details before using document AI.\n- Keep the scam habit: stop, check the sender, and verify through a known number.\n- Keep her $0 budget cap and review it on Day 30.\n- Keep the Sunday 10-minute check-in and the Day 30 review on 25 January 2027.";$("ai-final").classList.add("active");$("ai-draft").classList.remove("active");};
+renderForm();
+window.playbookState=()=>{syncFromForm();return {tab:TABS.find(t=>!$("tab-"+t).hidden),owner:S.owner,workflows:S.rows.filter(r=>r[0]).map(r=>r[0]),never:S.never.reduce((a,b)=>a+b,0),scam:S.scam.reduce((a,b)=>a+b,0),cap:S.cap,paid:S.paid,reviewDate:S.reviewDate,status:$("status").textContent};};
+</script>
+</body>
+</html>
