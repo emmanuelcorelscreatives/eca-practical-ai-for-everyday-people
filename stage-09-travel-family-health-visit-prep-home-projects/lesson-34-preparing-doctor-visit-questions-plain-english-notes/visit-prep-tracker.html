@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesson 34 — Visit-Prep Question Builder &amp; Medication/Follow-Up Tracker</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eef2f4;color:#172b3d;font-family:Arial,Helvetica,sans-serif;font-size:18px}
+header{background:#123e4b;color:#fff;padding:22px 36px}h1{margin:0 0 8px;font-size:32px}header p{margin:0;font-size:17px;line-height:1.4}
+main{max-width:1500px;margin:auto;padding:22px 30px 40px}
+nav{display:flex;gap:10px;margin-bottom:18px;flex-wrap:wrap}
+button{font:inherit;cursor:pointer;border:1px solid #176070;background:#176070;color:#fff;padding:10px 16px;border-radius:6px}
+button.secondary{background:#fff;color:#164e63;border-color:#9bb5bb}
+nav button.active{background:#123e4b;box-shadow:inset 0 -4px 0 #f5c442}
+section{background:#fff;border:1px solid #cfdae0;border-radius:10px;padding:24px;margin-bottom:18px}
+h2{margin:0 0 16px;font-size:26px;color:#123e4b}h3{margin:0 0 12px;font-size:21px}
+.two{display:grid;grid-template-columns:1fr 1.15fr;gap:20px}
+label{display:block;font-weight:700;margin:12px 0 6px;font-size:17px}
+input,textarea,select{font:inherit;width:100%;padding:10px;border:1px solid #aabbc4;border-radius:5px;background:#fff;color:#172b3d}
+textarea{min-height:76px;resize:vertical}.inline{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+ol{padding-left:30px;margin:0}li{padding:12px 8px;border-bottom:1px solid #dce4e8;line-height:1.35}
+li .qtext{font-size:21px}.meta{display:flex;gap:8px;align-items:center;margin-top:8px;flex-wrap:wrap}
+.tag{font-size:14px;font-weight:700;padding:3px 8px;border:1px solid #b8c8ce;border-radius:3px;background:#edf4f4}
+.top{background:#fff1bf;border-color:#d5b75c}.backup{background:#e8eef5}
+.meta button{padding:4px 10px;font-size:14px}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:12px 10px;border-bottom:1px solid #d5dfe3;vertical-align:top}
+th{background:#dcefeb;color:#123e4b}td input[type=checkbox]{width:24px;height:24px;accent-color:#176070}
+tr.done td{background:#f0f5f2;color:#52636b}tr.done .item{text-decoration:line-through}
+.notice{background:#fff5d9;border:1px solid #e3c77d;padding:13px 16px;border-radius:6px;margin-bottom:18px;line-height:1.4}
+.safety{font-size:16px;line-height:1.5;color:#334b59}.status{margin-top:12px;font-weight:700;color:#164e63;min-height:22px}
+.hidden{display:none!important}.small{font-size:15px;color:#42586a;line-height:1.4}
+@media(max-width:850px){.two,.inline{grid-template-columns:1fr}main{padding:12px}table{font-size:14px}}
+@media print{nav,.no-print,header p{display:none!important}body{background:#fff}section{border:0;padding:8px}.tab{display:block!important}main{padding:0}li button{display:none}}
+</style></head><body>
+<header><h1>Visit-Prep Questions &amp; Follow-Up Tracker</h1><p>Offline practice tool · No account needed · Nothing is sent over the internet</p></header>
+<main>
+<div class="notice" id="modeNotice"></div>
+<nav class="no-print" aria-label="Sections">
+<button id="tabQ" class="active" data-tab="questions">1. Prepare questions</button>
+<button id="tabT" data-tab="tracker">2. Medicines &amp; follow-up</button>
+<button class="secondary" onclick="window.print()">Print</button>
+<button class="secondary" onclick="downloadNotes()">Download my notes</button>
+</nav>
+
+<div id="questions" class="tab">
+<div class="two">
+<section class="no-print"><h2>Build a clear question</h2>
+<label for="topic">What do you want to discuss?</label>
+<input id="topic" value="my afternoon tiredness" placeholder="For example: my afternoon tiredness">
+<label for="detail">When did it start, and what have you noticed?</label>
+<textarea id="detail">It started about three weeks ago and mostly happens in the afternoon.</textarea>
+<label for="kind">What kind of answer do you need?</label>
+<select id="kind">
+<option value="explain">An explanation</option>
+<option value="check">What should be checked</option>
+<option value="next">What to do next</option>
+<option value="contact">When to contact the clinic</option>
+</select>
+<div class="actions"><button id="previewBtn" onclick="previewQuestion()">Build question</button></div>
+<label for="newQuestion">Question to add (you can edit it)</label>
+<textarea id="newQuestion"></textarea>
+<div class="actions"><button id="addBtn" onclick="addQuestion()">Add to my list</button></div>
+<div class="status" id="qStatus" role="status"></div>
+</section>
+<section><h2>My prioritized questions</h2>
+<p class="small">Use the arrows to reorder. The first three are your top questions; the rest are backups.</p>
+<ol id="qList"></ol><div class="status" id="qCount"></div>
+</section>
+</div>
+</div>
+
+<div id="tracker" class="tab hidden">
+<section><h2>Medicines and supplements</h2>
+<p class="small">Copy instructions exactly from the original label or your clinician. Check with your doctor or pharmacist before making any change.</p>
+<table><thead><tr><th>Name</th><th>Instructions as written</th><th>Question to confirm</th><th class="no-print"></th></tr></thead><tbody id="medList"></tbody></table>
+<div class="no-print inline" style="grid-template-columns:1fr 1.4fr 1.2fr">
+<div><label for="medName">Name</label><input id="medName"></div>
+<div><label for="medInst">Instructions as written</label><input id="medInst"></div>
+<div><label for="medQ">Question to confirm</label><input id="medQ"></div>
+</div>
+<div class="actions no-print"><button onclick="addMed()">Add medicine or supplement</button></div>
+</section>
+<section><h2>Follow-up tasks</h2>
+<table><thead><tr><th style="width:70px">Done</th><th>Task</th><th>When</th><th class="no-print" style="width:110px"></th></tr></thead><tbody id="taskList"></tbody></table>
+<div class="status" id="taskCount"></div>
+<div class="no-print inline"><div><label for="taskName">New follow-up task</label><input id="taskName"></div><div><label for="taskWhen">When</label><input id="taskWhen"></div></div>
+<div class="actions no-print"><button onclick="addTask()">Add follow-up task</button></div>
+</section>
+</div>
+
+<section class="no-print"><h3>Your information</h3>
+<p class="safety">This page saves changes only in this browser on this device. Use a private device and clear the saved data when finished on a shared computer. AI and this tracker help you organize information; they never diagnose, prescribe, or replace a licensed clinician. For urgent or red-flag symptoms, contact emergency services or a doctor immediately.</p>
+<div class="actions"><button class="secondary" onclick="startBlank()">Clear and start my own list</button><button class="secondary" onclick="resetSample()">Restore fictional practice example</button></div>
+<div class="status" id="saveStatus" role="status"></div>
+</section>
+</main>
+<script>
+const KEY="eca-lesson-34-visit-prep";
+function sample(){return {fictional:true,questions:[
+"What do my lab results mean?",
+"What could be causing my afternoon tiredness?",
+"What could explain the lightheadedness I felt last Tuesday?",
+"How should I record my home blood pressure?",
+"Is there anything I should know before walking more?"
+],meds:[
+{name:"Sample Medicine A",inst:"Continue as previously prescribed; dose not stated in the visit note",q:"Confirm dose and schedule from the original label"},
+{name:"Over-the-counter vitamin",inst:"Most mornings; start date not recorded",q:"Should I continue taking this vitamin?"}
+],tasks:[
+{name:"Record home blood pressure in the morning",when:"For 7 days",done:false},
+{name:"Call the clinic to schedule follow-up",when:"Follow-up in 4 weeks",done:false},
+{name:"Ask when to repeat fasting glucose",when:"When calling the clinic",done:false},
+{name:"Bring the blood-pressure log",when:"To the follow-up appointment",done:false}
+]};}
+let state;
+try{state=JSON.parse(localStorage.getItem(KEY));}catch(e){state=null;}
+if(!state||!Array.isArray(state.questions))state=sample();
+const $=id=>document.getElementById(id);
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state));$("saveStatus").textContent="Saved in this browser.";}catch(e){$("saveStatus").textContent="This browser could not save changes. Use Download my notes to keep a copy.";}render();}
+function el(tag,text,cls){const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e;}
+function btn(text,fn,label){const b=el("button",text,"secondary");b.type="button";b.onclick=fn;if(label)b.setAttribute("aria-label",label);return b;}
+function render(){
+$("modeNotice").textContent=state.fictional?"FICTIONAL PRACTICE PATIENT — Morgan Ellis. All details are invented for practice.":"MY PERSONAL VISIT NOTES — Stored only in this browser.";
+const q=$("qList");q.replaceChildren();
+state.questions.forEach((text,i)=>{const li=el("li");li.append(el("div",text,"qtext"));const m=el("div",undefined,"meta");m.append(el("span",i<3?"Top question":"Backup question","tag "+(i<3?"top":"backup")));
+const up=btn("Move up",()=>move(i,-1),"Move question "+(i+1)+" up");up.disabled=i===0;
+const down=btn("Move down",()=>move(i,1),"Move question "+(i+1)+" down");down.disabled=i===state.questions.length-1;
+for(const b of [up,down,btn("Remove",()=>{state.questions.splice(i,1);save();})]){b.classList.add("no-print");m.append(b);}li.append(m);q.append(li);});
+$("qCount").textContent=state.questions.length+" questions · "+Math.min(3,state.questions.length)+" top · "+Math.max(0,state.questions.length-3)+" backup";
+const med=$("medList");med.replaceChildren();
+state.meds.forEach((m,i)=>{const tr=el("tr");for(const v of [m.name,m.inst,m.q])tr.append(el("td",v));const td=el("td",undefined,"no-print");td.append(btn("Remove",()=>{state.meds.splice(i,1);save();}));tr.append(td);med.append(tr);});
+const tasks=$("taskList");tasks.replaceChildren();
+state.tasks.forEach((t,i)=>{const tr=el("tr",undefined,t.done?"done":"");const c=el("input");c.type="checkbox";c.checked=t.done;c.id="task-"+i;c.setAttribute("aria-label","Done: "+t.name);c.onchange=()=>{t.done=c.checked;save();};const a=el("td");a.append(c);tr.append(a,el("td",t.name,"item"),el("td",t.when));const d=el("td",undefined,"no-print");d.append(btn("Remove",()=>{state.tasks.splice(i,1);save();}));tr.append(d);tasks.append(tr);});
+const done=state.tasks.filter(t=>t.done).length;
+$("taskCount").textContent=done+" of "+state.tasks.length+" follow-up tasks completed";
+}
+function move(i,d){const j=i+d;if(j<0||j>=state.questions.length)return;[state.questions[i],state.questions[j]]=[state.questions[j],state.questions[i]];save();}
+function previewQuestion(){const topic=$("topic").value.trim(),detail=$("detail").value.trim();if(!topic){$("qStatus").textContent="Enter a topic first.";return;}
+const forms={explain:"What could explain "+topic+"?",check:"What would you like to check about "+topic+"?",next:"What should I do next about "+topic+"?",contact:"When should I contact you about "+topic+"?"};
+$("newQuestion").value=(detail?detail.replace(/[.!?]*$/,".")+" ":"")+forms[$("kind").value];$("qStatus").textContent="Review the question, then add it to your list.";}
+function addQuestion(){const v=$("newQuestion").value.trim();if(!v){$("qStatus").textContent="Build or type a question first.";return;}state.questions.push(v);$("newQuestion").value="";$("qStatus").textContent="Question added.";save();}
+function addMed(){const name=$("medName").value.trim();if(!name)return;state.meds.push({name,inst:$("medInst").value.trim()||"Not stated",q:$("medQ").value.trim()||"None recorded"});for(const id of ["medName","medInst","medQ"])$(id).value="";save();}
+function addTask(){const name=$("taskName").value.trim();if(!name)return;state.tasks.push({name,when:$("taskWhen").value.trim()||"Not stated",done:false});$("taskName").value="";$("taskWhen").value="";save();}
+function showTab(name){for(const s of document.querySelectorAll(".tab"))s.classList.toggle("hidden",s.id!==name);for(const b of document.querySelectorAll("nav [data-tab]"))b.classList.toggle("active",b.dataset.tab===name);}
+for(const b of document.querySelectorAll("nav [data-tab]"))b.onclick=()=>showTab(b.dataset.tab);
+function startBlank(){if(!confirm("Clear the saved practice or personal notes and start a blank list?"))return;state={fictional:false,questions:[],meds:[],tasks:[]};for(const id of ["topic","detail","newQuestion"])$(id).value="";save();}
+function resetSample(){if(!confirm("Replace the current list with the fictional practice example?"))return;state=sample();save();}
+function downloadNotes(){let s=(state.fictional?"FICTIONAL PRACTICE PATIENT\n\n":"MY PERSONAL VISIT NOTES\n\n")+"QUESTIONS\n"+state.questions.map((q,i)=>(i+1)+". "+q).join("\n");
+s+="\n\nMEDICINES AND SUPPLEMENTS\n"+state.meds.map(m=>"- "+m.name+" | "+m.inst+" | "+m.q).join("\n");
+s+="\n\nFOLLOW-UP\n"+state.tasks.map(t=>"- ["+(t.done?"x":" ")+"] "+t.name+" | "+t.when).join("\n");
+const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([s],{type:"text/plain"}));a.download="my-visit-notes.txt";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);}
+render();
+</script></body></html>
