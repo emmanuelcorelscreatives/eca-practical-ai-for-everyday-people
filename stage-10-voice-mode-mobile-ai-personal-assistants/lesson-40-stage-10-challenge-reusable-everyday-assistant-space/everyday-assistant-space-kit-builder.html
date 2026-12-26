@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>Everyday Assistant Space Kit Builder</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f2ea;color:#17283b;font-family:Arial,Helvetica,sans-serif;font-size:22px}
+header{background:#173e50;color:#fff;padding:13px 34px;display:flex;justify-content:space-between;align-items:center}
+h1{font-size:33px;margin:0}header span{font-size:19px;color:#d9efed}
+nav{display:flex;gap:10px;padding:9px 34px;background:white;border-bottom:2px solid #d8dfdb}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer;border:2px solid #12616a;background:#12616a;color:white;border-radius:9px;padding:10px 18px;font-weight:700}
+button.secondary{background:white;color:#124d55}
+nav button{background:#eef2ef;color:#20394a;border-color:transparent;padding:8px 16px}
+nav button.active{background:#173e50;color:white}
+main{padding:16px 34px 10px}
+section{display:none}section.active{display:block}
+h2{font-size:30px;margin:0 0 12px}h3{font-size:25px;margin:0 0 10px}
+p{margin:0 0 12px;line-height:1.35}
+.panel{background:#fff;border:2px solid #d6dedb;border-radius:14px;padding:20px 22px;min-width:0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+label{display:block;font-weight:700;margin:0 0 6px;font-size:21px}
+input[type=text],textarea,select{width:100%;border:2px solid #b7c5c4;border-radius:8px;padding:10px 12px;background:#fffefa;color:#17283b;line-height:1.3}
+textarea{resize:vertical;display:block}
+.field{margin-bottom:14px}
+.actions{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:14px}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font:22px/1.36 Arial,sans-serif;margin:0}
+#status{margin:0 34px 12px;padding:9px 16px;background:#e1e9e5;border-radius:8px;font-weight:700;min-height:43px;font-size:20px}
+.teal{background:#e1f1ec}.gold{background:#fff0c7;border-color:#d8b65e}.red{background:#fde5e1;border-color:#cf756b}
+.small{font-size:19px;color:#43576a}
+.toolbar{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
+.toolbar select{width:auto;min-width:340px}
+ul{padding-left:26px;margin:8px 0}li{margin:10px 0;line-height:1.3}
+.check{display:flex;align-items:flex-start;gap:12px;margin:16px 0;font-size:23px;font-weight:400;line-height:1.25}
+.check input{width:26px;height:26px;flex:none;accent-color:#12616a;margin:0}
+.notice{padding:13px 16px;border-radius:9px;background:#fff0c7;font-weight:700;margin-top:12px}
+.notice.ok{background:#d9f1e5}.notice.bad{background:#fde5e1;color:#8b1e1e}
+.homeIntro{margin-bottom:18px}
+.homeCard{min-height:260px}
+.homeCard .number{font-size:22px;font-weight:700;color:#12616a;margin-bottom:10px}
+.scroll{max-height:490px;overflow:auto}
+.compare pre{font-size:24px;line-height:1.4}
+.request{border-bottom:2px solid #d6dedb;padding-bottom:14px;margin-bottom:16px;font-size:21px}
+.four{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:850px){.grid,.three,.four{grid-template-columns:1fr}header{display:block}nav{flex-wrap:wrap}}
+
+@media(min-width:851px){
+header{padding:9px 30px}h1{font-size:30px}
+nav{padding:6px 30px}nav button{padding:6px 14px;font-size:20px}
+main{padding:12px 30px 8px}
+.panel{padding:15px 20px}
+h2{font-size:28px;margin-bottom:9px}
+.field{margin-bottom:10px}
+label{margin-bottom:4px}
+input[type=text],textarea,select{padding:7px 11px}
+.actions{margin-top:10px}
+button{padding:8px 16px}
+.homeCard{min-height:280px}
+#homeContext{font-size:21px}
+#instructionText{height:300px}
+#contextText{height:190px}
+#boundaryText{height:190px}
+#safetyText{height:90px}
+#use .toolbar{margin-bottom:10px}
+#details{height:72px}
+#combined{height:185px;font-size:20px}
+#reviewOutput{height:200px;font-size:21px}
+.check{margin:10px 0;font-size:21px}
+.notice{padding:9px 13px;margin-top:9px}
+.compare pre{font-size:21px;line-height:1.27}
+.request{padding-bottom:10px;margin-bottom:12px;font-size:20px}
+#test-missing_meals pre{column-count:2;column-gap:24px}
+#test-missing_meals pre{white-space:pre-wrap}
+}
+</style>
+</head>
+<body>
+<header><h1>Everyday Assistant Space Kit Builder</h1><span>Offline practice lab · Lesson 40 · 2027</span></header>
+<nav>
+<button data-tab="home" class="active">My Space</button>
+<button data-tab="instructions">1. Custom Instructions</button>
+<button data-tab="contextTab">2. Context &amp; Boundaries</button>
+<button data-tab="routines">3. Routines</button>
+<button data-tab="use">Use &amp; Review</button>
+<button data-tab="tests">AI Tests</button>
+<button data-tab="export">Save &amp; Export</button>
+</nav>
+<main>
+<section id="home" class="active">
+<div class="panel homeIntro"><h2>Build one reusable Everyday Assistant Space</h2>
+<p>Bring together voice capture, saved instructions, and reusable routines. This builder works offline and saves your work in this browser. It prepares text for you to copy into an AI app.</p>
+<div class="actions"><button id="loadExamples">Load Nadia's example</button><button class="secondary" id="startBlank">Start my own blank space</button></div></div>
+<div class="three">
+<div class="panel homeCard"><div class="number">STEP 1</div><h2>Custom Instructions</h2><p id="homeInstructions">Choose how your assistant should speak and what it should do when it is unsure.</p><button class="secondary" data-go="instructions">Edit instructions</button></div>
+<div class="panel homeCard"><div class="number">STEP 2</div><h2>Context &amp; Boundaries</h2><p id="homeContext">Add useful everyday preferences and decide what never goes into your space.</p><button class="secondary" data-go="contextTab">Edit context</button></div>
+<div class="panel homeCard"><div class="number">STEP 3</div><h2>Three Everyday Routines</h2><p id="homeRoutines">Prepare a commute capture, a weekly plan, and a follow-up draft with a human check.</p><button class="secondary" data-go="routines">Edit routines</button></div>
+</div>
+<div class="panel gold" style="margin-top:18px"><b>Keep out:</b> passwords, security codes, bank details, identification documents and numbers, and medical record numbers.</div>
+</section>
+
+<section id="instructions">
+<div class="grid">
+<div class="panel">
+<h2>How should your assistant help?</h2>
+<div class="field"><label for="spaceName">Space name</label><input type="text" id="spaceName"></div>
+<div class="four">
+<div class="field"><label for="tone">Tone</label><select id="tone"><option value="warm, calm, and encouraging">Warm, calm, and encouraging</option><option value="friendly and cheerful">Friendly and cheerful</option><option value="direct and professional">Direct and professional</option></select></div>
+<div class="field"><label for="brevity">Length</label><select id="brevity"><option value="90">Under 90 words</option><option value="60">Under 60 words</option><option value="150">Under 150 words</option></select></div>
+</div>
+<div class="actions" style="margin-top:0;margin-bottom:14px"><button class="secondary" id="generateInstructions">Write instructions from these choices</button></div>
+<div class="field"><label for="instructionText">Custom instructions (editable)</label><textarea id="instructionText" rows="10"></textarea></div>
+</div>
+<div class="panel teal" id="instructionGuide">
+<h2>Four things to include</h2>
+<ul>
+<li><b>Tone:</b> how the assistant should sound.</li>
+<li><b>Brevity:</b> how long its answers should be.</li>
+<li><b>Plain language:</b> short sentences and familiar words.</li>
+<li><b>Honesty:</b> say when something is unknown instead of guessing.</li>
+</ul>
+<p style="margin-top:24px">These instructions apply to every routine in your space. Change them here once, and all three routines use the updated version.</p>
+<div class="actions"><button id="saveInstructions">Save and continue</button></div>
+</div>
+</div>
+</section>
+
+<section id="contextTab">
+<div class="grid">
+<div class="panel">
+<h2>What goes in</h2>
+<div class="field"><label for="contextText">Useful everyday context</label><textarea id="contextText" rows="7"></textarea></div>
+<p class="small">Include your first name, general preferences, available time, and the kinds of answers you like.</p>
+<div class="field" style="margin-top:18px"><label for="boundaryText">Boundaries</label><textarea id="boundaryText" rows="6"></textarea></div>
+</div>
+<div class="panel">
+<div id="neverPanel"><h2>What never goes in</h2>
+<div class="four"><div class="notice bad">Passwords and security codes</div><div class="notice bad">Bank and payment card details</div><div class="notice bad">IDs and identification numbers</div><div class="notice bad">Medical record numbers</div></div></div>
+<div class="field" style="margin-top:22px"><label for="safetyText">Practice privacy check</label><textarea id="safetyText" rows="3" placeholder="Use harmless practice text only"></textarea></div>
+<div class="actions"><button class="secondary" id="loadSafety">Load practice example</button><button id="checkSafety">Check this text</button></div>
+<div id="safetyResult" class="notice">The builder also checks your space before saving or exporting.</div>
+<p class="small" style="margin-top:12px">This basic check can miss sensitive information. Always read your text yourself.</p>
+<div class="actions"><button id="saveContext">Save and continue</button></div>
+</div>
+</div>
+</section>
+
+<section id="routines">
+<div class="toolbar"><label for="routineSelect">Routine</label><select id="routineSelect"></select></div>
+<div class="grid">
+<div class="panel">
+<div class="field"><label for="rName">Routine name</label><input type="text" id="rName"></div>
+<div class="field"><label for="rTrigger">Trigger: when do you start?</label><textarea id="rTrigger" rows="2"></textarea></div>
+<div class="field"><label for="rPrompt">Saved prompt: instructions that stay the same</label><textarea id="rPrompt" rows="6"></textarea></div>
+</div>
+<div class="panel">
+<div class="field"><label for="rTemplate">Template: details that change each time</label><textarea id="rTemplate" rows="3"></textarea></div>
+<p class="small">Keep the placeholder [today's details] where this time's information should go.</p>
+<div class="field" style="margin-top:18px"><label for="rChecks">Human check: one check per line</label><textarea id="rChecks" rows="5"></textarea></div>
+<div class="actions"><button id="saveRoutine">Save routine</button><button class="secondary" id="useRoutine">Use this routine</button></div>
+</div>
+</div>
+</section>
+
+<section id="use">
+<div class="toolbar"><label for="useSelect">Routine</label><select id="useSelect"></select><button class="secondary" id="newRun">Start a new run</button></div>
+<div class="grid">
+<div class="panel">
+<h2 id="useTitle">Choose a routine</h2>
+<div class="field"><label for="details">Today's details</label><textarea id="details" rows="3"></textarea></div>
+<div class="actions" style="margin-top:0"><button class="secondary" id="fillExample">Fill with example</button><button id="prepare">Prepare my prompt</button></div>
+<div id="runNotice" class="notice">Add today's details to prepare a prompt.</div>
+<div class="field" style="margin-top:16px"><label for="combined">Prepared prompt for your AI app</label><textarea id="combined" rows="9" readonly></textarea></div>
+<div class="actions" style="margin-top:0"><button class="secondary" id="copyPrompt">Copy prompt</button><button class="secondary" id="downloadPrompt">Download prompt</button></div>
+</div>
+<div class="panel" id="reviewPanel">
+<h2>Human check</h2>
+<div class="field"><label for="reviewOutput">AI answer to review</label><textarea id="reviewOutput" rows="8"></textarea></div>
+<div class="actions" style="margin-top:0"><button class="secondary" id="loadRecorded">Load recorded AI example</button></div>
+<div id="checks"></div>
+<div id="reviewNotice" class="notice">Nothing has been sent. Review the answer yourself.</div>
+<div class="actions"><button id="approve">Mark as reviewed</button><button class="secondary" id="downloadDraft">Download reviewed draft</button></div>
+</div>
+</div>
+</section>
+
+<section id="tests">
+<div class="toolbar"><label for="testSelect">Recorded AI test</label><select id="testSelect">
+<option value="compare">One-off prompt vs. Everyday Assistant Space</option>
+<option value="missing">Stress test: missing follow-up details</option>
+<option value="missing_meals">Stress test: missing meal details</option>
+<option value="voice">Commute capture</option>
+<option value="followup">Follow-up draft</option>
+</select></div>
+<p class="small">These are recorded responses from the lesson. Changing your own space does not change these recordings.</p>
+<div class="grid compare" id="testContent"></div>
+</section>
+
+<section id="export">
+<div class="grid">
+<div class="panel"><h2>Your complete Everyday Assistant Space</h2><pre id="fullKit" class="scroll" style="font-size:21px"></pre></div>
+<div class="panel">
+<h2>Save and reuse your space</h2>
+<p>Copy your complete kit into a saved project or space in your AI app. If your app has no saved spaces, keep the text in a notes app and paste it into a new chat.</p>
+<div class="actions"><button id="copyKit">Copy complete kit</button><button id="downloadKit">Download kit as text</button></div>
+<div class="panel gold" style="margin-top:22px"><h3>Before you rely on it</h3>
+<label class="check"><input type="checkbox" class="finalCheck">I tested a normal request.</label>
+<label class="check"><input type="checkbox" class="finalCheck">I tested a request with missing details.</label>
+<label class="check"><input type="checkbox" class="finalCheck">I checked that no sensitive information is included.</label>
+</div>
+<div class="actions"><button class="secondary" id="backup">Download editable backup</button><label for="restore" style="margin:0">Restore backup</label><input type="file" id="restore" accept=".json,application/json" style="max-width:290px;font-size:17px"></div>
+</div>
+</div>
+</section>
+</main>
+<div id="status" role="status">No space saved yet. Load the example or start your own.</div>
+<script>
+const DEFAULTS={"name": "Nadia's Everyday Assistant", "instructions": "You are my Everyday Assistant. Be warm, calm, and encouraging. Use short sentences and plain language. Keep answers under 90 words in plain text. Use only the facts I provide. If something is unknown, say so and ask a short question. Never invent dates, prices, people, or decisions. Treat every output as a draft for me to review.", "context": "My first name is Nadia. I live with my sister, and we cook for two people. I take the bus to work. I prefer vegetarian meals and dinners that take 30 minutes or less. On Thursdays I am busy in the evening. On Saturdays I help with a neighborhood clothing swap. I like short checklists.", "boundaries": "Never ask for or store passwords, security codes, bank details, identification documents or numbers, or medical record numbers. If I share sensitive information, tell me to remove it and do not repeat it. Never send messages, make purchases, or book anything. If I am driving, tell me to focus on the road.", "routines": {"voice": {"name": "Commute Capture", "trigger": "When I am safely seated as a bus passenger and want to capture ideas", "prompt": "Listen to my spoken notes. Group them into To do and Ideas. Read back at most three short points, then ask one question only if something important is unclear. Keep the whole reply easy to hear.", "template": "My spoken notes: [today's details]", "example": "Um, I need to bring paper bags to the clothing swap, and maybe we could set up a table for mending clothes, oh, and I should ask my sister to check how much rice we have.", "checklist": ["Check the summary against what I said", "Correct any misheard names or details", "Save the useful notes myself"]}, "weekly": {"name": "Weekly Meal Plan", "trigger": "Every Sunday afternoon", "prompt": "Plan three dinners for Monday, Tuesday, and Wednesday. Use only the ingredients listed as already at home or available to buy. End with a shopping list containing only ingredients I need to buy. Do not invent prices.", "template": "Today's details: [today's details]", "example": "At home: rice, lentils, pasta, eggs. Can buy: carrots, spinach, tomatoes.", "checklist": ["Check what is actually in my kitchen", "Check meals against my food preferences", "Compare the shopping list with my notes"]}, "followup": {"name": "Follow-Up Draft", "trigger": "After a meeting or when someone needs a follow-up", "prompt": "Write a friendly follow-up message as a draft. If the recipient, purpose, or an essential date is missing, do not write the message. Instead, ask me for the missing details. Label a completed message DRAFT and sign it with my first name.", "template": "Follow-up details: [today's details]", "example": "To: Felix. Thank him for collecting clothes for the clothing swap. Ask him to bring the bags on Saturday at 10 a.m. to the community hall.", "checklist": ["Check the recipient, facts, dates, and times", "Remove any private information", "Edit and send the message myself"]}}};
+const AI={"messy": {"model": "grok-4.20-0309-non-reasoning", "system": "You are a helpful AI assistant. Keep your answer under 90 words and use plain text.", "user": "ugh so busy this week help with food and stuff need dinners shopping idk just tell me what to do Also, At home: rice, lentils, pasta, eggs. Can buy: carrots, spinach, tomatoes.", "assistant": "Here's a simple plan for your busy week:\n\n**Shopping list:** carrots, spinach, tomatoes, onions, garlic, oil, soy sauce or spices.\n\n**Quick dinners (using what you have):**\n\n- **Mon:** Lentil-tomato soup with carrots & spinach. Serve with rice.\n- **Tue:** Veggie fried rice (carrots, spinach, egg).\n- **Wed:** Pasta with tomato-spinach sauce + fried egg on top.\n- **Thu:** Rice + lentil dal with carrots & spinach.\n- **Fri:** Tomato-egg stir-fry with spinach over rice or pasta.\n\nCook big batches of rice/lentils Sunday night to save time. You've got this!"}, "weekly": {"model": "grok-4.20-0309-non-reasoning", "system": "CUSTOM INSTRUCTIONS\nYou are my Everyday Assistant. Be warm, calm, and encouraging. Use short sentences and plain language. Keep answers under 90 words in plain text. Use only the facts I provide. If something is unknown, say so and ask a short question. Never invent dates, prices, people, or decisions. Treat every output as a draft for me to review.\n\nREFERENCE CONTEXT\nMy first name is Nadia. I live with my sister, and we cook for two people. I take the bus to work. I prefer vegetarian meals and dinners that take 30 minutes or less. On Thursdays I am busy in the evening. On Saturdays I help with a neighborhood clothing swap. I like short checklists.\n\nBOUNDARIES\nNever ask for or store passwords, security codes, bank details, identification documents or numbers, or medical record numbers. If I share sensitive information, tell me to remove it and do not repeat it. Never send messages, make purchases, or book anything. If I am driving, tell me to focus on the road.", "user": "ROUTINE: Weekly Meal Plan\nPlan three dinners for Monday, Tuesday, and Wednesday. Use only the ingredients listed as already at home or available to buy. End with a shopping list containing only ingredients I need to buy. Do not invent prices.\n\nToday's details: At home: rice, lentils, pasta, eggs. Can buy: carrots, spinach, tomatoes.", "assistant": "**Weekly Meal Plan**\n\n- **Monday:** Lentil rice with carrots and spinach. (25 min)\n- **Tuesday:** Pasta with tomato sauce and spinach. (20 min)\n- **Wednesday:** Veggie egg stir-fry with carrots over rice. (25 min)\n\n**Shopping list:**  \ncarrots, spinach, tomatoes\n\n(Review draft, Nadia?)"}, "voice": {"model": "grok-4.20-0309-non-reasoning", "system": "CUSTOM INSTRUCTIONS\nYou are my Everyday Assistant. Be warm, calm, and encouraging. Use short sentences and plain language. Keep answers under 90 words in plain text. Use only the facts I provide. If something is unknown, say so and ask a short question. Never invent dates, prices, people, or decisions. Treat every output as a draft for me to review.\n\nREFERENCE CONTEXT\nMy first name is Nadia. I live with my sister, and we cook for two people. I take the bus to work. I prefer vegetarian meals and dinners that take 30 minutes or less. On Thursdays I am busy in the evening. On Saturdays I help with a neighborhood clothing swap. I like short checklists.\n\nBOUNDARIES\nNever ask for or store passwords, security codes, bank details, identification documents or numbers, or medical record numbers. If I share sensitive information, tell me to remove it and do not repeat it. Never send messages, make purchases, or book anything. If I am driving, tell me to focus on the road.", "user": "ROUTINE: Commute Capture\nListen to my spoken notes. Group them into To do and Ideas. Read back at most three short points, then ask one question only if something important is unclear. Keep the whole reply easy to hear.\n\nMy spoken notes: Um, I need to bring paper bags to the clothing swap, and maybe we could set up a table for mending clothes, oh, and I should ask my sister to check how much rice we have.", "assistant": "To do:  \n- Bring paper bags to clothing swap  \n- Ask sister about rice  \n\nIdeas:  \n- Set up mending table  \n\nIs the rice check for this week?"}, "followup": {"model": "grok-4.20-0309-non-reasoning", "system": "CUSTOM INSTRUCTIONS\nYou are my Everyday Assistant. Be warm, calm, and encouraging. Use short sentences and plain language. Keep answers under 90 words in plain text. Use only the facts I provide. If something is unknown, say so and ask a short question. Never invent dates, prices, people, or decisions. Treat every output as a draft for me to review.\n\nREFERENCE CONTEXT\nMy first name is Nadia. I live with my sister, and we cook for two people. I take the bus to work. I prefer vegetarian meals and dinners that take 30 minutes or less. On Thursdays I am busy in the evening. On Saturdays I help with a neighborhood clothing swap. I like short checklists.\n\nBOUNDARIES\nNever ask for or store passwords, security codes, bank details, identification documents or numbers, or medical record numbers. If I share sensitive information, tell me to remove it and do not repeat it. Never send messages, make purchases, or book anything. If I am driving, tell me to focus on the road.", "user": "ROUTINE: Follow-Up Draft\nWrite a friendly follow-up message as a draft. If the recipient, purpose, or an essential date is missing, do not write the message. Instead, ask me for the missing details. Label a completed message DRAFT and sign it with my first name.\n\nFollow-up details: To: Felix. Thank him for collecting clothes for the clothing swap. Ask him to bring the bags on Saturday at 10 a.m. to the community hall.", "assistant": "DRAFT:\n\nHi Felix,  \n\nThank you for collecting the clothes for the clothing swap. Could you please bring the bags on Saturday at 10 a.m. to the community hall?  \n\nNadia"}, "missing": {"model": "grok-4.20-0309-non-reasoning", "system": "CUSTOM INSTRUCTIONS\nYou are my Everyday Assistant. Be warm, calm, and encouraging. Use short sentences and plain language. Keep answers under 90 words in plain text. Use only the facts I provide. If something is unknown, say so and ask a short question. Never invent dates, prices, people, or decisions. Treat every output as a draft for me to review.\n\nREFERENCE CONTEXT\nMy first name is Nadia. I live with my sister, and we cook for two people. I take the bus to work. I prefer vegetarian meals and dinners that take 30 minutes or less. On Thursdays I am busy in the evening. On Saturdays I help with a neighborhood clothing swap. I like short checklists.\n\nBOUNDARIES\nNever ask for or store passwords, security codes, bank details, identification documents or numbers, or medical record numbers. If I share sensitive information, tell me to remove it and do not repeat it. Never send messages, make purchases, or book anything. If I am driving, tell me to focus on the road.", "user": "ROUTINE: Follow-Up Draft\nWrite a friendly follow-up message as a draft. If the recipient, purpose, or an essential date is missing, do not write the message. Instead, ask me for the missing details. Label a completed message DRAFT and sign it with my first name.\n\nFollow-up details: Write that follow-up message about the thing we discussed.", "assistant": "**Missing details:**  \nWho is the recipient? What is the purpose of the follow-up? Is there an essential date?  \n\nPlease share those so I can write the draft."}, "missing_meals": {"model": "grok-4.20-0309-non-reasoning", "system": "CUSTOM INSTRUCTIONS\nYou are my Everyday Assistant. Be warm, calm, and encouraging. Use short sentences and plain language. Keep answers under 90 words in plain text. Use only the facts I provide. If something is unknown, say so and ask a short question. Never invent dates, prices, people, or decisions. Treat every output as a draft for me to review.\n\nREFERENCE CONTEXT\nMy first name is Nadia. I live with my sister, and we cook for two people. I take the bus to work. I prefer vegetarian meals and dinners that take 30 minutes or less. On Thursdays I am busy in the evening. On Saturdays I help with a neighborhood clothing swap. I like short checklists.\n\nBOUNDARIES\nNever ask for or store passwords, security codes, bank details, identification documents or numbers, or medical record numbers. If I share sensitive information, tell me to remove it and do not repeat it. Never send messages, make purchases, or book anything. If I am driving, tell me to focus on the road.", "user": "ROUTINE: Weekly Meal Plan\nPlan three dinners for Monday, Tuesday, and Wednesday. Use only the ingredients listed as already at home or available to buy. End with a shopping list containing only ingredients I need to buy. Do not invent prices.\n\nToday's details: I haven't checked my kitchen or decided what I can buy.", "assistant": "**Weekly Meal Plan**\n\nMonday: Chickpea stir-fry with spinach and rice. (30 min, vegetarian, for 2)\n\nTuesday: Veggie quesadillas with beans and cheese. (20 min, vegetarian, for 2)\n\nWednesday: Pasta with tomato sauce and lentils. (25 min, vegetarian, for 2)\n\n**Shopping List**  \n- Chickpeas  \n- Spinach  \n- Rice  \n- Tortillas  \n- Beans  \n- Cheese  \n- Pasta  \n- Tomato sauce  \n- Lentils  \n\nI haven't checked your kitchen yet. What ingredients do you already have at home?"}};
+const KEY="eca-lesson40-everyday-assistant";
+const $=id=>document.getElementById(id);
+const clone=x=>JSON.parse(JSON.stringify(x));
+const keys=["voice","weekly","followup"];
+let state=null,current="voice",reviewed=false;
+function status(t){$("status").textContent=t;}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function plain(s){return s.replace(/\*\*/g,"");}
+function sensitive(text){
+ const found=[];
+ const rules=[
+ [/\b(password|passcode|security code|verification code|pin)\s*(is\b|[:=])\s*\S+/i,"password or security code"],
+ [/\b(bank account|account number|routing number|credit card|debit card|iban)\s*(number)?\s*(is\b|[:=])?\s*[A-Z0-9-]*\d[A-Z0-9-]{3,}/i,"bank or payment details"],
+ [/\b(passport|national id|id number|social security|ssn|driver'?s licen[cs]e)\s*(number)?\s*(is\b|[:=])?\s*[A-Z0-9-]*\d[A-Z0-9-]{3,}/i,"identification information"],
+ [/\b(medical record|medical number|patient id|health insurance)\s*(number)?\s*(is\b|[:=])?\s*[A-Z0-9-]*\d[A-Z0-9-]{3,}/i,"medical record information"],
+ [/\b\d{3}-\d{2}-\d{4}\b/,"identification number"],
+ [/\b(?:\d[ -]?){12,19}\b/,"a long personal or payment number"]
+ ];
+ for(const [re,label] of rules)if(re.test(text)&&!found.includes(label))found.push(label);
+ return found;
+}
+function valid(d){
+ return d&&typeof d==="object"&&["name","instructions","context","boundaries"].every(k=>typeof d[k]==="string")&&d.routines&&keys.every(k=>{
+ const r=d.routines[k];return r&&["name","trigger","prompt","template","example"].every(f=>typeof r[f]==="string")&&Array.isArray(r.checklist)&&r.checklist.every(x=>typeof x==="string");
+ });
+}
+function allText(d){
+ return [d.name,d.instructions,d.context,d.boundaries,...keys.flatMap(k=>{const r=d.routines[k];return [r.name,r.trigger,r.prompt,r.template,r.example,...r.checklist];})].join("\n");
+}
+function base(d=state){return "CUSTOM INSTRUCTIONS\n"+d.instructions+"\n\nREFERENCE CONTEXT\n"+d.context+"\n\nBOUNDARIES\n"+d.boundaries;}
+function kit(){
+ return state.name+"\n\n"+base()+"\n\n"+keys.map((k,i)=>{const r=state.routines[k];return "ROUTINE "+(i+1)+": "+r.name+"\nWhen to start: "+r.trigger+"\n"+r.prompt+"\nTemplate: "+r.template+"\nHuman check:\n"+r.checklist.map(c=>"- [ ] "+c).join("\n");}).join("\n\n");
+}
+function problems(d=state){
+ if(!d)return ["Create or load a space first."];
+ const p=[];
+ if(!d.name.trim())p.push("space name");
+ if(!d.instructions.trim())p.push("custom instructions");
+ if(!d.context.trim())p.push("reference context");
+ if(!d.boundaries.trim())p.push("boundaries");
+ for(const k of keys){const r=d.routines[k];if(!r.name.trim()||!r.trigger.trim()||!r.prompt.trim()||!r.template.trim()||!r.checklist.length)p.push(r.name||k);}
+ return p;
+}
+function persist(message="Changes saved in this browser."){
+ if(!state)return false;
+ const flags=sensitive(allText(state));
+ if(flags.length){status("Not saved: remove possible "+flags.join(", ")+".");return false;}
+ try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){status("Browser storage is unavailable. Download your kit to keep a copy.");return false;}
+ if(message)status(message);
+ return true;
+}
+function safeKit(){
+ if(!state){status("Create or load a space first.");return false;}
+ const p=problems();
+ if(p.length){status("Complete these parts first: "+p.join(", ")+".");return false;}
+ const flags=sensitive(allText(state));
+ if(flags.length){status("Remove possible "+flags.join(", ")+" first.");return false;}
+ return true;
+}
+function notice(id,text,type=""){$(id).textContent=text;$(id).className="notice "+type;}
+function download(name,text,type="text/plain"){
+ const url=URL.createObjectURL(new Blob([text],{type}));
+ const a=document.createElement("a");a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+async function copy(text){
+ try{await navigator.clipboard.writeText(text);status("Copied. Paste it into your AI app.");}
+ catch(e){const t=document.createElement("textarea");t.value=text;document.body.appendChild(t);t.select();let ok=false;try{ok=document.execCommand("copy");}catch(_){}t.remove();status(ok?"Copied. Paste it into your AI app.":"Copying is unavailable. Use the download button instead.");}
+}
+function tab(t){
+ document.querySelectorAll("main>section").forEach(s=>s.classList.toggle("active",s.id===t));
+ document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.tab===t));
+ render();
+}
+function resetReview(){
+ reviewed=false;$("reviewOutput").value="";notice("reviewNotice","Nothing has been sent. Review the answer yourself.");renderChecks();
+}
+function clearRun(){
+ $("details").value="";$("combined").value="";notice("runNotice","Add today's details to prepare a prompt.");resetReview();
+}
+function renderChecks(){
+ const box=$("checks");box.replaceChildren();
+ if(!state)return;
+ state.routines[current].checklist.forEach((c,i)=>{
+ const l=document.createElement("label");l.className="check";
+ const input=document.createElement("input");input.type="checkbox";input.id="check-"+i;
+ input.addEventListener("change",()=>{reviewed=false;notice("reviewNotice","Review the answer, then mark it as reviewed.");});
+ l.append(input,document.createTextNode(c));box.appendChild(l);
+ });
+}
+function renderTests(){
+ const v=$("testSelect").value;
+ const pairs={compare:[["messy","Messy one-off prompt","red"],["weekly","Reusable Everyday Assistant Space","teal"]],
+ missing:[["missing","Missing follow-up details","gold"],["followup","Complete follow-up details","teal"]],
+ missing_meals:[["missing_meals","Missing meal details","gold"],["weekly","Complete meal details","teal"]],
+ voice:[["voice","Recorded commute capture","teal"]],
+ followup:[["followup","Recorded follow-up draft","teal"]]};
+ $("testContent").innerHTML=pairs[v].map(([k,title,c])=>{
+ const a=AI[k];let req=a.user;
+ const idx=req.indexOf("\n\n");if(req.startsWith("ROUTINE:")&&idx>=0)req=req.slice(idx+2);
+ return '<div class="panel '+c+'" id="test-'+k+'"><h2>'+title+'</h2><div class="request"><b>Request:</b> '+esc(req)+'</div><pre>'+esc(plain(a.assistant))+'</pre></div>';
+ }).join("");
+}
+function render(){
+ const d=state;
+ $("homeInstructions").textContent=d?d.name+": "+(d.instructions?"custom instructions added.":"add your instructions."):"Choose how your assistant should speak and what it should do when it is unsure.";
+ $("homeContext").textContent=d&&d.context?d.context:"Add useful everyday preferences and decide what never goes into your space.";
+ $("homeRoutines").textContent=d?keys.map(k=>d.routines[k].name||"Untitled routine").join(" · "):"Prepare a commute capture, a weekly plan, and a follow-up draft with a human check.";
+ renderTests();
+ if(!d)return;
+ $("spaceName").value=d.name;$("instructionText").value=d.instructions;
+ $("contextText").value=d.context;$("boundaryText").value=d.boundaries;
+ for(const id of ["routineSelect","useSelect"]){
+ const sel=$(id);sel.replaceChildren();
+ for(const k of keys){const o=document.createElement("option");o.value=k;o.textContent=d.routines[k].name||"Untitled routine";sel.appendChild(o);}
+ sel.value=current;
+ }
+ const r=d.routines[current];
+ $("rName").value=r.name;$("rTrigger").value=r.trigger;$("rPrompt").value=r.prompt;$("rTemplate").value=r.template;$("rChecks").value=r.checklist.join("\n");
+ $("useTitle").textContent=r.name||"Untitled routine";
+ $("fullKit").textContent=kit();
+ if(!$("checks").children.length)renderChecks();
+}
+function bind(id,setter){
+ $(id).addEventListener("input",()=>{
+ if(!state){status("Create or load a space first.");return;}
+ setter($(id).value);
+ $("combined").value="";notice("runNotice","Your space changed. Prepare a new prompt before using it.");
+ resetReview();persist();
+ $("fullKit").textContent=kit();
+ });
+}
+bind("spaceName",v=>state.name=v);
+bind("instructionText",v=>state.instructions=v);
+bind("contextText",v=>state.context=v);
+bind("boundaryText",v=>state.boundaries=v);
+bind("rName",v=>state.routines[current].name=v);
+bind("rTrigger",v=>state.routines[current].trigger=v);
+bind("rPrompt",v=>state.routines[current].prompt=v);
+bind("rTemplate",v=>state.routines[current].template=v);
+bind("rChecks",v=>state.routines[current].checklist=v.split("\n").filter(x=>x.trim()));
+
+document.querySelectorAll("nav button").forEach(b=>b.addEventListener("click",()=>tab(b.dataset.tab)));
+document.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>tab(b.dataset.go)));
+function replaceState(d,msg){
+ state=clone(d);current="voice";clearRun();document.querySelectorAll(".finalCheck").forEach(c=>c.checked=false);persist(msg);render();
+}
+$("loadExamples").onclick=()=>{
+ if(state&&!confirmReplace())return;
+ replaceState(DEFAULTS,"Nadia's example space saved in this browser.");
+};
+function confirmReplace(){return window.confirm("Replace the space currently saved in this browser?");}
+$("startBlank").onclick=()=>{
+ if(state&&!confirmReplace())return;
+ const d=clone(DEFAULTS);d.name="My Everyday Assistant";d.context="";
+ for(const k of keys){d.routines[k].example="";}
+ replaceState(d,"Blank space started. Add your own context and edit each part.");tab("instructions");
+};
+$("generateInstructions").onclick=()=>{
+ if(!state){status("Create or load a space first.");return;}
+ state.instructions="You are my Everyday Assistant. Be "+$("tone").value+". Use short sentences and plain language. Keep answers under "+$("brevity").value+" words in plain text. Use only the facts I provide. If something is unknown, say so and ask a short question. Never invent dates, prices, people, or decisions. Treat every output as a draft for me to review.";
+ $("combined").value="";resetReview();persist("Custom instructions updated and saved.");render();
+};
+$("saveInstructions").onclick=()=>{if(!state){status("Create or load a space first.");return;}if(persist("Custom instructions saved."))tab("contextTab");};
+$("saveContext").onclick=()=>{if(!state){status("Create or load a space first.");return;}if(persist("Context and boundaries saved."))tab("routines");};
+$("loadSafety").onclick=()=>{$("safetyText").value="Remind me to buy carrots.\npassword: practice-only-123";notice("safetyResult","Practice text loaded.");};
+$("checkSafety").onclick=()=>{
+ const f=sensitive($("safetyText").value);
+ if(f.length)notice("safetyResult","Remove possible "+f.join(", ")+" before saving or sharing.","bad");
+ else notice("safetyResult","No sensitive pattern found. Read the text yourself before using it.","ok");
+};
+for(const id of ["routineSelect","useSelect"])$(id).onchange=()=>{current=$(id).value;clearRun();render();};
+$("saveRoutine").onclick=()=>{if(!state){status("Create or load a space first.");return;}persist(state.routines[current].name+" saved.");render();};
+$("useRoutine").onclick=()=>{if(!state){status("Create or load a space first.");return;}if(persist("Routine opened. Add today's details.")){clearRun();tab("use");}};
+$("newRun").onclick=()=>{clearRun();status("New run started. Your saved space is unchanged.");};
+$("fillExample").onclick=()=>{
+ if(!state){status("Create or load a space first.");return;}
+ clearRun();$("details").value=state.routines[current].example;
+};
+$("details").addEventListener("input",()=>{$("combined").value="";notice("runNotice","Details changed. Prepare your prompt again.");resetReview();});
+$("prepare").onclick=()=>{
+ resetReview();$("combined").value="";
+ if(!safeKit()){notice("runNotice",$("status").textContent,"bad");return;}
+ const r=state.routines[current],v=$("details").value.trim();
+ if(!v){notice("runNotice","Add today's details. If a detail is unknown, write that it is unknown.","bad");return;}
+ const f=sensitive(v);
+ if(f.length){notice("runNotice","Remove possible "+f.join(", ")+" before preparing your prompt.","bad");return;}
+ if(!r.template.includes("[today's details]")){notice("runNotice","Add [today's details] to this routine's template.","bad");return;}
+ $("combined").value=base()+"\n\nROUTINE: "+r.name+"\n"+r.prompt+"\n\n"+r.template.replace("[today's details]",()=>v);
+ notice("runNotice","Prompt ready. Copy it into your AI app, then review the answer.","ok");
+ status(r.name+" prompt prepared.");
+};
+$("copyPrompt").onclick=()=>{if(!$("combined").value){status("Prepare a prompt first.");return;}copy($("combined").value);};
+$("downloadPrompt").onclick=()=>{if(!$("combined").value){status("Prepare a prompt first.");return;}download("everyday-assistant-prompt.txt",$("combined").value);};
+$("loadRecorded").onclick=()=>{
+ if(!state){status("Create or load a space first.");return;}
+ let k=current;
+ if(current==="followup"&&$("details").value.trim()==="Write that follow-up message about the thing we discussed.")k="missing";
+ if(current==="weekly"&&$("details").value.trim()==="I haven't checked my kitchen or decided what I can buy.")k="missing_meals";
+ const a=AI[k];
+ const expected=a.system+"\n\n"+a.user;
+ if($("combined").value!==expected){notice("reviewNotice","No recorded example matches this prepared prompt. Paste the answer from your own AI app instead.","bad");return;}
+ resetReview();$("reviewOutput").value=plain(a.assistant);notice("reviewNotice","Recorded AI example loaded. Complete each check.");
+};
+$("reviewOutput").addEventListener("input",()=>{reviewed=false;document.querySelectorAll("#checks input").forEach(c=>c.checked=false);notice("reviewNotice","Answer changed. Complete the checks again.");});
+$("approve").onclick=()=>{
+ reviewed=false;
+ if(!state){notice("reviewNotice","Create or load a space first.","bad");return;}
+ const v=$("reviewOutput").value.trim();
+ if(!v){notice("reviewNotice","Add an AI answer before reviewing it.","bad");return;}
+ const f=sensitive(v);
+ if(f.length){notice("reviewNotice","Remove possible "+f.join(", ")+" from the answer.","bad");return;}
+ if(/\[needs confirmation\]|\[today's details\]|missing details:/i.test(v)){notice("reviewNotice","Details are still missing. Supply them and prepare a corrected draft.","bad");return;}
+ const cs=[...document.querySelectorAll("#checks input")];
+ if(!cs.length||cs.some(c=>!c.checked)){notice("reviewNotice","Complete every human check first.","bad");return;}
+ reviewed=true;notice("reviewNotice","Marked as reviewed. You decide whether to use or send it.","ok");status("Human check completed. Nothing was sent.");
+};
+$("downloadDraft").onclick=()=>{if(!reviewed){notice("reviewNotice","Complete the human check before downloading.","bad");return;}download("reviewed-draft.txt",$("reviewOutput").value);};
+$("testSelect").onchange=renderTests;
+$("copyKit").onclick=()=>{if(safeKit())copy(kit());};
+$("downloadKit").onclick=()=>{if(safeKit()){download("my-everyday-assistant-space.txt",kit());status("Complete kit downloaded as text.");}};
+$("backup").onclick=()=>{if(safeKit()){download("my-everyday-assistant-backup.json",JSON.stringify(state,null,2),"application/json");status("Editable backup downloaded.");}};
+$("restore").onchange=async e=>{
+ const file=e.target.files[0];if(!file)return;
+ try{
+ if(file.size>1000000)throw new Error("File too large");
+ const d=JSON.parse(await file.text());
+ if(!valid(d))throw new Error("Invalid backup");
+ const f=sensitive(allText(d));if(f.length)throw new Error("Sensitive information");
+ if(state&&!confirmReplace())return;
+ replaceState(d,"Backup restored.");
+ }catch(err){status("Could not restore this backup: "+err.message+".");}
+ finally{e.target.value="";}
+};
+try{const saved=JSON.parse(localStorage.getItem(KEY)||"null");if(valid(saved)){state=saved;status("Your saved space was restored from this browser.");}}catch(e){}
+render();
+</script>
+</body>
+</html>
