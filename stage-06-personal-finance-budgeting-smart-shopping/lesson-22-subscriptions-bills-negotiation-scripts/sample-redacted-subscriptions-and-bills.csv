@@ -1,0 +1,15 @@
+Section,Service,Monthly_Cost_USD,Last_Used,Renewal_or_Contract,Notes
+Subscription,StreamPlus,15.99,2 days ago,Monthly - renews 2027-01-04,Used regularly
+Subscription,StreamPlus Family,15.99,Never,Monthly - renews 2027-01-19,Second StreamPlus plan on same household
+Subscription,CloudBox Storage 2TB,9.99,11 months ago,Annual - auto-renews 2027-02-01,119.88 charged once per year
+Subscription,FitTrack Premium,12.99,6 months ago,Monthly - cancel anytime,Fitness app
+Subscription,NewsDaily Digital,8.00,Yesterday,Intro price ends 2027-01-15 then 16.00/month,Introductory rate
+Subscription,MusicWave Family,16.99,3 days ago,Monthly - renews 2027-01-08,Used regularly
+Subscription,PhotoVault Plus,4.99,9 months ago,Monthly - renews 2027-01-11,Photo backup app
+Subscription,LanguageLab,19.99,4 months ago,12-month contract - early cancellation fee 49.00,Contract ends 2027-06-30
+Utility,FiberHome Internet 300 Mbps,49.99,Daily,Promo rate ends 2027-02-28 then 79.99/month,Separate equipment fee 12.00/month not in Monthly_Cost
+Utility,TalkMore Mobile Unlimited,65.00,Daily,Monthly - no contract,Separate line access fee 10.00 + admin fee 5.00 per month
+Utility,CityPower Electric,173.38,Daily,Variable rate 18.4 cents per kWh,820 kWh used; includes delivery fee 22.50
+Competitor Offer,CityLink Internet 300 Mbps,54.99,n/a,Price locked 24 months,Equipment included; installation waived
+Competitor Offer,MetroMobile Unlimited,45.00,n/a,Monthly - no contract,All-in price; no line or admin fee
+Competitor Offer,CityPower Fixed Rate Plan,144.68,n/a,Fixed 14.9 cents per kWh for 12 months,Same 820 kWh usage; includes same delivery fee 22.50
