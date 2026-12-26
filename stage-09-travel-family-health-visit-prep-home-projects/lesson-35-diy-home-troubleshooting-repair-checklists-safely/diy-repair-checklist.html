@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DIY Repair Checklist & Tool/Parts Estimator — Lesson 35</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#eef2f3;color:#172b3d;font:20px/1.4 Arial,sans-serif}
+header{background:#123b46;color:white;padding:22px 42px 18px}
+h1{margin:0 0 6px;font-size:36px}h2{margin:0 0 14px;font-size:28px}h3{margin:0 0 10px;font-size:23px}
+header p{margin:0;color:#dcebed;font-size:18px}
+nav{display:flex;gap:10px;padding:14px 42px;background:#dce5e7;flex-wrap:wrap}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer;border:1px solid #17606b;background:#17606b;color:#fff;padding:10px 16px;border-radius:6px;font-weight:700}
+button.secondary{background:#fff;color:#164e59;border-color:#8ba5aa}
+nav button.active{background:#123b46;color:#fff;border-color:#123b46}
+main{padding:24px 42px 40px;max-width:1600px;margin:auto}
+section.panel{display:none}section.panel.active{display:block}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}
+.box{background:#fff;border:1px solid #cbd7da;border-radius:8px;padding:22px 24px;margin-bottom:18px}
+label{display:block;font-weight:700;margin:10px 0 6px}
+input[type=text],input[type=number],select,textarea{width:100%;padding:10px 12px;border:1px solid #9aadb2;border-radius:5px;background:#fff;color:#172b3d}
+textarea{min-height:100px;resize:vertical}
+.task{display:flex;gap:14px;align-items:flex-start;padding:13px 4px;border-bottom:1px solid #e0e7e8;font-weight:400;margin:0}
+.task input{width:25px;height:25px;flex:none;margin-top:2px;accent-color:#17606b}
+.task.done span{text-decoration:line-through;color:#526572}
+.zone{padding:15px 18px;border-left:7px solid;margin:14px 0;border-radius:4px}
+.green{background:#dcf4e7;border-color:#16845b}.yellow{background:#fff1c7;border-color:#c58b00}.red{background:#fde0e0;border-color:#c73535}
+table{width:100%;border-collapse:collapse;background:#fff}
+th,td{text-align:left;padding:13px 12px;border-bottom:1px solid #d7e1e3;vertical-align:middle}
+th{background:#dce9e8}
+td input{padding:8px}
+.total{font-size:30px;font-weight:800;color:#123b46}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.muted{color:#425866;font-size:18px}
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+pre{white-space:pre-wrap;font:19px/1.5 Arial,sans-serif;margin:0}
+footer{color:#425866;font-size:16px;margin-top:10px}
+#status{margin-left:auto;align-self:center;font-size:17px}
+@media(max-width:850px){.cols,.formgrid{grid-template-columns:1fr}main,header,nav{padding-left:16px;padding-right:16px}}
+@media print{nav,footer,.actions,.noprint{display:none!important}section.panel{display:block!important}body{background:#fff}.box{break-inside:avoid}}
+#parts .cols .box{padding:12px 22px;margin-bottom:14px}
+#parts .cols h2{font-size:23px;margin-bottom:5px}
+#parts .total{font-size:30px;display:inline-block;margin-right:20px}
+#parts #costDetail{display:inline}
+#parts td,#parts th{padding:8px 12px}
+@media(min-width:1200px){body{font-size:21px}}
+#parts .cols .box{padding:10px 22px;margin-bottom:12px}
+#parts .cols h2{display:none}
+#parts > .box{padding:16px 24px}
+#parts > .box h2{margin-bottom:6px}
+#parts > .box > p{margin:0 0 10px}
+#parts td,#parts th{padding:5px 12px}
+#parts td input[type=text],#parts td input[type=number]{padding:5px 10px}
+#parts th:nth-child(3){white-space:nowrap}
+</style>
+</head>
+<body>
+<header><h1>DIY Repair Checklist &amp; Tool/Parts Estimator</h1><p id="scenario">Fictional practice scenario — SampleHome fixtures and practice prices. Works offline; no account required.</p></header>
+<nav aria-label="Tool sections">
+<button id="tabCheck" class="active" data-tab="check">Repair checklist</button>
+<button id="tabParts" class="secondary" data-tab="parts">Tools &amp; parts</button>
+<button id="tabPro" class="secondary" data-tab="pro">Call-a-pro summary</button>
+<button id="download" class="secondary">Download notes</button>
+<button id="print" class="secondary">Print</button>
+<span id="status" role="status"></span>
+</nav>
+<main>
+<section id="check" class="panel active">
+<div class="cols">
+<div class="box">
+<h2>1. Choose the issue and safety zone</h2>
+<label for="issue">Home issue</label>
+<select id="issue">
+<option value="sink">Bathroom sink — slow draining</option>
+<option value="faucet">Kitchen faucet — dripping from spout</option>
+<option value="washer">Washing machine — thumping during spin</option>
+<option value="gfci">Bathroom GFCI outlet — no power</option>
+<option value="gas">Laundry area — possible gas smell</option>
+</select>
+<div id="zone" class="zone" aria-live="polite"></div>
+<label for="hazard">Does this issue involve any of these hazards?</label>
+<select id="hazard">
+<option value="none">No additional hazard observed</option>
+<option value="gas">Gas smell or gas lines</option>
+<option value="electric">Main electrical panel, bare wiring, wet or damaged outlet</option>
+<option value="other">Roof/structural work, sewage, asbestos/mold, or refrigerant</option>
+</select>
+<label for="notes">Observations and results</label>
+<textarea id="notes" placeholder="Write what you checked and what happened."></textarea>
+<p class="muted">Change one thing at a time. Stop if the problem gets worse or you are unsure.</p>
+</div>
+<div class="box">
+<h2>2. Work through the checklist</h2>
+<p id="progress" class="total" aria-live="polite"></p>
+<div id="tasks"></div>
+<div id="gate"></div>
+<label for="newTask">Add a checklist item</label>
+<div style="display:flex;gap:10px"><input id="newTask" type="text" placeholder="Example: Record whether the sink drains faster"><button id="addTask">Add</button></div>
+</div>
+</div>
+</section>
+
+<section id="parts" class="panel">
+<div class="cols">
+<div class="box"><h2>Estimated shopping cost</h2><div id="total" class="total"></div><p id="costDetail" class="muted"></p></div>
+<div class="box"><h2>Before you buy</h2><p style="margin:0">Check your toolbox first. Match replacement parts to the exact model. Don't buy optional parts until a safe check shows they are needed.</p></div>
+</div>
+<div class="box">
+<h2>Tools &amp; parts estimator</h2>
+<p class="muted">Fictional practice prices in US dollars. Confirm the need and compatibility in the model-specific manual before buying. Items already owned are excluded from the total.</p>
+<table>
+<thead><tr><th>Item</th><th style="width:110px">Quantity</th><th style="width:180px">Unit price ($)</th><th style="width:150px">Already own</th><th style="width:150px">Include</th><th style="width:150px">Cost</th><th style="width:110px"></th></tr></thead>
+<tbody id="partRows"></tbody>
+</table>
+<div class="actions"><button id="addPart" class="secondary">Add item</button></div>
+</div>
+
+</section>
+
+<section id="pro" class="panel">
+<div class="cols">
+<div class="box">
+<h2>Prepare a summary for a professional</h2>
+<label for="proType">Type of professional</label>
+<select id="proType"><option>Plumber</option><option>Electrician</option><option>Appliance technician</option><option>Gas utility or emergency services</option><option>Other licensed professional</option></select>
+<label for="model">Brand and model</label><input id="model" type="text">
+<label for="symptoms">Symptoms and when they started</label><textarea id="symptoms"></textarea>
+<label for="checked">Checks completed and results</label><textarea id="checked"></textarea>
+<div class="actions"><button id="buildPro">Build summary</button></div>
+</div>
+<div class="box"><h2>Your handoff summary</h2><pre id="proOut"></pre>
+<p class="muted">Leave out personal details if you use AI to edit this summary. Share your address directly with the professional.</p></div>
+</div>
+</section>
+<footer><button id="reset" class="secondary">Restore fictional practice data</button> <button id="clear" class="secondary">Clear and start my own list</button><p>Changes are saved only in this browser. Clear your data when using a shared computer.</p></footer>
+</main>
+<script>
+const KEY="eca-lesson35-diy-checklist";
+const issues={
+sink:{name:"Bathroom sink — slow draining",zone:"green",pro:"Plumber",model:"SampleHome BS-20",symptoms:"Bathroom sink has drained slowly for four days. Hair is visible around the removable stopper.",tasks:["Check that the cabinet underneath is dry and no other drain is slow","Read the manual for removing and cleaning the stopper","Wear gloves and remove visible hair from the accessible stopper","Run water and record whether the sink drains faster"]},
+faucet:{name:"Kitchen faucet — dripping from spout",zone:"yellow",pro:"Plumber",model:"SampleHome KF-10",symptoms:"Kitchen faucet has dripped from the spout after being turned off, starting two days ago.",tasks:["Read the official manual for this faucet model","Shut off the water supply valves","Open the faucet and verify that water flow and pressure are gone","Replace only the compatible part described in the manual","Restore water and check for leaks"]},
+washer:{name:"Washing machine — thumping during spin",zone:"green",pro:"Appliance technician",model:"SampleHome WM-30",symptoms:"Washing machine made a loud thumping noise during the spin cycle yesterday.",tasks:["Stop the washing machine and unplug it","Read the official manual for load and leveling guidance","Redistribute or remove some of the laundry","Check whether the machine is level as the manual describes","Record whether the noise returns; stop if it does"]},
+gfci:{name:"Bathroom GFCI outlet — no power",zone:"green",pro:"Electrician",model:"SampleHome GF-15",symptoms:"Bathroom GFCI outlet stopped supplying power this morning after a hair dryer was plugged in.",tasks:["Look for water, scorch marks, or a burning smell without touching a damaged outlet","Unplug the hair dryer only if the outlet and hands are dry","Press RESET once according to the manufacturer's instructions","If it will not reset or trips again, stop and call a licensed electrician"]},
+gas:{name:"Laundry area — possible gas smell",zone:"red",pro:"Gas utility or emergency services",model:"Not recorded",symptoms:"A faint rotten-egg smell was noticed near the gas dryer this morning.",tasks:[]}
+};
+function defaults(){
+ const data={};
+ for(const [k,v] of Object.entries(issues))data[k]={hazard:"none",notes:"",tasks:v.tasks.map(text=>({text,done:false})),pro:{type:v.pro,model:v.model,symptoms:v.symptoms,checked:"",summary:""}};
+ return {current:"sink",data,parts:[
+ {name:"Flashlight",qty:1,price:10,own:true,include:true},
+ {name:"Protective gloves",qty:1,price:4,own:true,include:true},
+ {name:"Drain-cleaning hair remover",qty:1,price:6,own:false,include:true},
+ {name:"Replacement faucet aerator",qty:1,price:8,own:false,include:true},
+ {name:"Washing machine leveling pads",qty:4,price:5,own:false,include:true}
+ ]};
+}
+let state;
+try{state=JSON.parse(localStorage.getItem(KEY))||defaults();}catch(e){state=defaults();}
+const $=s=>document.querySelector(s);
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state));$("#status").textContent="Saved in this browser";}catch(e){$("#status").textContent="Saving unavailable; download your notes";}}
+function cur(){return state.data[state.current];}
+function zone(){return cur().hazard!=="none"?"red":issues[state.current].zone;}
+function show(tab){document.querySelectorAll("section.panel").forEach(p=>p.classList.toggle("active",p.id===tab));document.querySelectorAll("[data-tab]").forEach(b=>{b.classList.toggle("active",b.dataset.tab===tab);b.classList.toggle("secondary",b.dataset.tab!==tab);});}
+document.querySelectorAll("[data-tab]").forEach(b=>b.addEventListener("click",()=>show(b.dataset.tab)));
+function renderCheck(){
+ const c=cur(),z=zone();
+ $("#issue").value=state.current;$("#hazard").value=c.hazard;$("#notes").value=c.notes;
+ const gas=state.current==="gas"||c.hazard==="gas";
+ const messages={
+ green:["Green Zone — Safe DIY","Start with simple checks and follow the model-specific manual."],
+ yellow:["Yellow Zone — Shut off first","Read the manual. Shut off the water supply or power and verify zero pressure or zero voltage before starting."],
+ red:["Red Zone — Stop and call a professional",gas?"Leave the home immediately. Do not operate switches, lights, or phones inside. Call the gas utility or emergency services from outside.":"Do not attempt this repair. Stay away from the hazard and contact a licensed professional."]
+ };
+ $("#zone").className="zone "+z;$("#zone").replaceChildren();
+ const strong=document.createElement("strong");strong.textContent=messages[z][0];
+ const p=document.createElement("div");p.textContent=messages[z][1];$("#zone").append(strong,p);
+ const list=$("#tasks");list.replaceChildren();
+ const done=c.tasks.filter(t=>t.done).length;
+ $("#progress").textContent=z==="red"?"No DIY tasks":done+" of "+c.tasks.length+" completed";
+ $("#gate").textContent="";
+ if(z==="red"){$("#gate").textContent=gas?"Leave now. Make your call from outside.":"Use the Call-a-pro summary tab to organize the details.";}
+ else c.tasks.forEach((t,i)=>{
+ const locked=z==="yellow"&&i>=3&&!c.tasks.slice(0,3).every(x=>x.done);
+ const l=document.createElement("label");l.className="task"+(t.done?" done":"");
+ const cb=document.createElement("input");cb.type="checkbox";cb.id="task-"+i;cb.checked=t.done;cb.disabled=locked;
+ cb.addEventListener("change",()=>{t.done=cb.checked;if(z==="yellow"&&i<3&&!t.done)c.tasks.slice(3).forEach(x=>x.done=false);save();renderCheck();});
+ const sp=document.createElement("span");sp.textContent=t.text;l.append(cb,sp);list.append(l);
+ });
+ $("#addTask").disabled=z==="red";$("#newTask").disabled=z==="red";
+}
+function money(n){return "$"+n.toFixed(2);}
+function calc(){return state.parts.reduce((s,p)=>s+(!p.own&&p.include?p.qty*p.price:0),0);}
+function renderParts(){
+ const body=$("#partRows");body.replaceChildren();
+ state.parts.forEach((p,i)=>{
+ const tr=document.createElement("tr");
+ function cell(el){const td=document.createElement("td");if(el)td.append(el);tr.append(td);return td;}
+ for(const [key,type] of [["name","text"],["qty","number"],["price","number"],["own","checkbox"],["include","checkbox"]]){
+ const el=document.createElement("input");el.type=type;el.id="part-"+i+"-"+key;el.setAttribute("aria-label",p.name+" "+key);
+ if(type==="checkbox"){el.checked=p[key];el.style.width="25px";el.style.height="25px";}else el.value=p[key];
+ if(type==="number"){el.min=key==="qty"?"1":"0";el.step=key==="qty"?"1":"0.01";}
+ el.addEventListener("change",()=>{
+ if(type==="checkbox")p[key]=el.checked;
+ else if(type==="number"){let n=Number(el.value);if(!Number.isFinite(n))n=0;p[key]=key==="qty"?Math.max(1,Math.floor(n)):Math.max(0,n);}
+ else p[key]=el.value;
+ save();renderParts();
+ });cell(el);
+ }
+ cell().textContent=money(!p.own&&p.include?p.qty*p.price:0);
+ const rm=document.createElement("button");rm.textContent="Remove";rm.className="secondary";rm.style.padding="6px 10px";rm.addEventListener("click",()=>{state.parts.splice(i,1);save();renderParts();});cell(rm);
+ body.append(tr);
+ });
+ $("#total").textContent=money(calc());
+ const buying=state.parts.filter(p=>!p.own&&p.include);
+ $("#costDetail").textContent=buying.length?buying.map(p=>p.qty+" × "+money(p.price)).join(" + "):"No items selected for purchase.";
+}
+function renderPro(){
+ const p=cur().pro;$("#proType").value=p.type;$("#model").value=p.model;$("#symptoms").value=p.symptoms;$("#checked").value=p.checked;
+ $("#proOut").textContent=p.summary||"Fill in the details, then select Build summary.";
+}
+function renderAll(){renderCheck();renderParts();renderPro();}
+$("#issue").addEventListener("change",e=>{state.current=e.target.value;save();renderAll();});
+$("#hazard").addEventListener("change",e=>{cur().hazard=e.target.value;save();renderCheck();});
+$("#notes").addEventListener("input",e=>{cur().notes=e.target.value;save();});
+$("#addTask").addEventListener("click",()=>{const v=$("#newTask").value.trim();if(!v||zone()==="red")return;cur().tasks.push({text:v,done:false});$("#newTask").value="";save();renderCheck();});
+$("#addPart").addEventListener("click",()=>{state.parts.push({name:"New item",qty:1,price:0,own:false,include:true});save();renderParts();});
+for(const [id,key] of [["proType","type"],["model","model"],["symptoms","symptoms"],["checked","checked"]])$("#"+id).addEventListener("input",e=>{cur().pro[key]=e.target.value;save();});
+$("#buildPro").addEventListener("click",()=>{
+ const p=cur().pro;
+ p.summary=["To: "+p.type,"Issue: "+issues[state.current].name,"Safety: "+({green:"Green Zone",yellow:"Yellow Zone",red:"Red Zone"})[zone()],"Brand and model: "+(p.model||"Not recorded"),"Symptoms: "+(p.symptoms||"Not recorded"),"Checks completed: "+(p.checked||"Not recorded"),"Observations: "+(cur().notes||"Not recorded"),"","Questions:","1. Is there a call-out or diagnostic fee?","2. Will you provide a written estimate before starting work?"].join("\n");
+ save();renderPro();
+});
+$("#download").addEventListener("click",()=>{
+ let out="DIY Repair Checklist & Tool/Parts Estimator\n\n";
+ for(const [k,c] of Object.entries(state.data)){
+ const z=c.hazard!=="none"?"red":issues[k].zone;
+ out+=issues[k].name+" ["+z+"]\n";
+ if(z!=="red")c.tasks.forEach(t=>out+=(t.done?"[x] ":"[ ] ")+t.text+"\n");
+ else out+="Stop. Contact a licensed professional or emergency service.\n";
+ out+="Observations: "+(c.notes||"Not recorded")+"\n";
+ if(c.pro.summary)out+=c.pro.summary+"\n";
+ out+="\n";
+ }
+ out+="Tools and parts\n";
+ state.parts.forEach(p=>out+=p.name+" | quantity "+p.qty+" | "+money(p.price)+" | "+(p.own?"already owned":p.include?"to buy":"excluded")+"\n");
+ out+="Estimated shopping cost: "+money(calc())+"\n";
+ const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([out],{type:"text/plain"}));a.download="diy-repair-notes.txt";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+});
+$("#print").addEventListener("click",()=>window.print());
+$("#reset").addEventListener("click",()=>{if(confirm("Restore the fictional practice data?")){state=defaults();save();renderAll();}});
+$("#clear").addEventListener("click",()=>{if(confirm("Clear all saved data and start your own list?")){state=defaults();for(const c of Object.values(state.data)){c.notes="";c.tasks=[];c.pro.model="";c.pro.symptoms="";c.pro.checked="";c.pro.summary="";}state.parts=[];save();renderAll();}});
+renderAll();
+</script>
+</body>
+</html>
