@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Calm Digital Safety at Home — Clean 6-Slide Deck (Lesson 29)</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #070B14; color: #F8FAFC; height: 100vh; overflow: hidden; display: flex; flex-direction: column; }
+  .slide { display: none; flex: 1; padding: 72px 96px; background: linear-gradient(135deg, #070B14 0%, #0F1B33 100%); flex-direction: column; justify-content: center; gap: 36px; }
+  .slide.active { display: flex; }
+  .kicker { font-size: 18px; letter-spacing: 0.14em; text-transform: uppercase; color: #38BDF8; font-weight: 700; }
+  h1 { font-size: 64px; line-height: 1.12; color: #F8FAFC; max-width: 1000px; }
+  .sub { font-size: 28px; color: #CBD5E1; max-width: 880px; line-height: 1.4; }
+  ul { list-style: none; display: flex; flex-direction: column; gap: 22px; margin-top: 12px; }
+  li { font-size: 34px; color: #E2E8F0; padding: 20px 28px; background: rgba(19, 31, 54, 0.88); border-left: 6px solid #38BDF8; border-radius: 14px; max-width: 960px; }
+  li.gold { border-left-color: #F5C442; }
+  li.green { border-left-color: #34D399; }
+  .bar { height: 58px; background: #0B1222; border-top: 1px solid rgba(56,189,248,0.2); display: flex; align-items: center; justify-content: space-between; padding: 0 36px; font-size: 16px; color: #94A3B8; }
+  .btn { background: #13203A; color: #F8FAFC; border: 1px solid rgba(56,189,248,0.4); padding: 8px 18px; border-radius: 8px; cursor: pointer; font-size: 15px; }
+</style>
+</head>
+<body>
+  <section class="slide active">
+    <div class="kicker">Community Parent, Teacher &amp; Youth-Leader Evening</div>
+    <h1>Calm Digital Safety at Home</h1>
+    <p class="sub">Three practical habits for parents, teachers, and youth leaders — 10-Minute Talk</p>
+  </section>
+  <section class="slide">
+    <div class="kicker">Opening Story • 1:00</div>
+    <h1>Four Phones Before the First Bite</h1>
+    <ul>
+      <li class="gold">No fear. No total tech bans.</li>
+      <li class="gold">Just three calm habits you can start tonight.</li>
+    </ul>
+  </section>
+  <section class="slide">
+    <div class="kicker">Habit 1 of 3 • 2:30</div>
+    <h1>Device-Free Family Rhythms</h1>
+    <ul>
+      <li>Screen-free dinner tables and bedrooms</li>
+      <li>8:30 PM kitchen charging basket</li>
+      <li>Adults model the habit first</li>
+    </ul>
+  </section>
+  <section class="slide">
+    <div class="kicker">Habit 2 of 3 • 2:30</div>
+    <h1>Two-Minute Privacy &amp; Scam Check</h1>
+    <ul>
+      <li class="gold">Turn off public photo location tags</li>
+      <li class="gold">Set a family code word</li>
+      <li class="gold">Hang up and call back</li>
+    </ul>
+  </section>
+  <section class="slide">
+    <div class="kicker">Habit 3 of 3 • 2:30</div>
+    <h1>Use Free Local Support</h1>
+    <ul>
+      <li class="green">Saturday library drop-ins, 10 AM – 12 PM</li>
+      <li class="green">School PTA family media agreement</li>
+      <li class="green">Start together — never alone</li>
+    </ul>
+  </section>
+  <section class="slide">
+    <div class="kicker">Closing Action • 1:30</div>
+    <h1>Your One Step Tonight</h1>
+    <ul>
+      <li class="green">Pick one habit</li>
+      <li class="green">Write it on your card</li>
+      <li class="green">Share it with family tomorrow</li>
+    </ul>
+  </section>
+  <div class="bar">
+    <span>Practical AI for Everyday People (2027) • Lesson 29 Sample Clean Deck</span>
+    <span id="counter">Slide 1 / 6</span>
+    <div><button class="btn" onclick="go(-1)">Prev</button> <button class="btn" onclick="go(1)">Next</button></div>
+  </div>
+<script>
+  let idx = 0; const slides = document.querySelectorAll('.slide');
+  function go(d){ slides[idx].classList.remove('active'); idx = (idx + d + slides.length) % slides.length; slides[idx].classList.add('active'); document.getElementById('counter').textContent = 'Slide ' + (idx+1) + ' / ' + slides.length; }
+  document.addEventListener('keydown', e => { if (e.key === 'ArrowRight' || e.key === ' ') go(1); if (e.key === 'ArrowLeft') go(-1); });
+</script>
+</body>
+</html>
