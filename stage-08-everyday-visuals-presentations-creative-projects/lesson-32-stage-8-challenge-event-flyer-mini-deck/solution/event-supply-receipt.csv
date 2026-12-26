@@ -1,0 +1,9 @@
+Item,Category,Amount,Currency
+Sewing kits,Repair,24.00,USD
+Labels,Organization,12.00,USD
+Tea and cups,Refreshments,18.00,USD
+Printed flyers,Promotion,20.00,USD
+Cleaning supplies,Cleanup,10.00,USD
+Total,,84.00,USD
+Budget,,100.00,USD
+Remaining budget,,16.00,USD
