@@ -1,0 +1,7 @@
+skill_id,skill,current_level_1_to_5,target_level_1_to_5,gap_points,evidence_you_already_have,self_rating_note
+S1,Spreadsheet formulas & pivot tables,3,4,1,Built the weekly operations delivery tracker in Excel,"1 = never used, 3 = can do with help, 5 = can teach others"
+S2,"SQL querying (SELECT, WHERE, JOIN, GROUP BY)",1,4,3,No hands-on SQL yet,"1 = never used, 3 = can do with help, 5 = can teach others"
+S3,Data cleaning & validation,2,4,2,Cleaned vendor delivery logs by hand,"1 = never used, 3 = can do with help, 5 = can teach others"
+S4,Charts & simple dashboards,1,3,2,Made basic bar charts for team meetings,"1 = never used, 3 = can do with help, 5 = can teach others"
+S5,Stakeholder summaries & communication,4,4,0,Writes the weekly operations status note,"1 = never used, 3 = can do with help, 5 = can teach others"
+S6,"Basic statistics (mean, median, outliers)",1,3,2,No formal statistics practice yet,"1 = never used, 3 = can do with help, 5 = can teach others"
