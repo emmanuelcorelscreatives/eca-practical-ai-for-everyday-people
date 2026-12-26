@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Lesson 33 Trip Budget Calculator</title>
+<style>
+body{font-family:Arial,sans-serif;max-width:860px;margin:30px auto;color:#142238}
+h1{color:#0f4c5c}table{border-collapse:collapse;width:100%}
+th,td{border:1px solid #cbd5d1;padding:8px;text-align:right}th:first-child,td:first-child{text-align:left}
+th{background:#bce5df}input{width:80px;text-align:right;font-size:16px}
+.total{font-weight:bold;background:#fff4dc}#summary{margin-top:18px;font-size:20px}
+</style></head><body>
+<!-- Practical AI for Everyday People (2027 Edition) · Lesson 33 · Emmanuel Corels Academy. Works offline. -->
+<h1>Trip Budget Calculator</h1>
+<p>Edit the amounts. Totals and the buffer update automatically. Practice values are estimates until you confirm live prices.</p>
+<label>Total budget limit: <input id="limit" type="number" value="1200"></label>
+<table id="t">
+<tr><th>Category</th><th>Thursday</th><th>Friday</th><th>Saturday</th><th>Sunday</th><th>Total</th></tr>
+<tr><td>Lodging</td><td><input value="160"></td><td><input value="160"></td><td><input value="160"></td><td><input value="0"></td><td class="rt">0</td></tr>
+<tr><td>Local transit</td><td><input value="20"></td><td><input value="25"></td><td><input value="30"></td><td><input value="15"></td><td class="rt">0</td></tr>
+<tr><td>Food</td><td><input value="70"></td><td><input value="85"></td><td><input value="90"></td><td><input value="75"></td><td class="rt">0</td></tr>
+<tr><td>Activities</td><td><input value="0"></td><td><input value="70"></td><td><input value="80"></td><td><input value="30"></td><td class="rt">0</td></tr>
+<tr class="total"><td>Planned spending</td><td class="dt">0</td><td class="dt">0</td><td class="dt">0</td><td class="dt">0</td><td id="grand">0</td></tr>
+</table>
+<p id="summary"></p>
+<script>
+function calc(){
+ var rows=[...document.querySelectorAll('#t tr')].slice(1,5),days=[0,0,0,0],grand=0;
+ rows.forEach(r=>{var ins=[...r.querySelectorAll('input')],s=0;ins.forEach((x,i)=>{var v=parseFloat(x.value)||0;s+=v;days[i]+=v});r.querySelector('.rt').textContent=s;grand+=s;});
+ document.querySelectorAll('.dt').forEach((c,i)=>c.textContent=days[i]);
+ document.getElementById('grand').textContent=grand;
+ var lim=parseFloat(document.getElementById('limit').value)||0,b=lim-grand;
+ document.getElementById('summary').textContent='Planned total: '+grand+' · Buffer left: '+b+(b<0?' (over budget)':'');
+}
+document.addEventListener('input',calc);calc();
+</script>
+</body></html>
