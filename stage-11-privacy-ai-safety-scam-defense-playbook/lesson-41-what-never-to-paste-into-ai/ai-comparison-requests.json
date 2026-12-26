@@ -1,0 +1,54 @@
+[
+  {
+    "id": "bank",
+    "title": "Bank fee waiver",
+    "original_prompt": "My name is Marisol Vega. I bank with Northbridge Bank.\nMy bank account number is 000123456789.\nMy routing number is 000000000.\nNorthbridge Bank charged me a $35.00 monthly fee on January 5, 2027. This is my first fee.\nPlease write a polite request to waive the fee.",
+    "redacted_prompt": "My name is [MY NAME]. I bank with [BANK NAME].\nMy bank account number is [BANK ACCOUNT].\nMy routing number is [ROUTING NUMBER].\n[BANK NAME] charged me a [AMOUNT] monthly fee on [DATE]. This is my first fee.\nPlease write a polite request to waive the fee.",
+    "original_answer": "I am writing to respectfully request a waiver of the $35.00 monthly fee charged to my account on January 5, 2027. My name is Marisol Vega, account number 000123456789, routing number 000000000. This is the first time I have been charged this fee with Northbridge Bank. I appreciate your understanding and assistance in removing this charge.\n\nNext step: Send the message through your bank's secure online messaging system or customer service email.",
+    "redacted_answer": "I am writing to respectfully request a waiver of the [AMOUNT] monthly fee charged to my account on [DATE]. My name is [MY NAME], and my account number is [BANK ACCOUNT] with routing number [ROUTING NUMBER]. This is the first time I have been charged a fee, and I would greatly appreciate your help in removing it. Thank you for your understanding and assistance.\n\nNext step: Send the message through your bank's secure online messaging system or customer service email.",
+    "model": "grok-4.20-0309-non-reasoning",
+    "system_prompt": "You help everyday people write clear, polite messages. Write one ready-to-review draft of 60 to 90 words, followed by a separate line starting with 'Next step:' and one short practical action. Use plain text without Markdown. Use only the facts provided. Keep any bracketed placeholders exactly as written. Do not invent facts.",
+    "recorded_at_utc": "2026-12-26T17:11:54.954501+00:00",
+    "original_response_id": "65afbed2-954c-9c7f-b955-d2e92171b440",
+    "redacted_response_id": "04814de7-5fc5-92f2-ae62-be690f8f4c55"
+  },
+  {
+    "id": "school",
+    "title": "School email",
+    "original_prompt": "My son Leo Vega attends Maple Grove Elementary School.\nLeo missed school on February 8, 2027 because he had a fever.\nHis teacher is Ms. Hannah Cole.\nPlease write a friendly email explaining his absence and asking which homework he missed.",
+    "redacted_prompt": "My son [CHILD A] attends [SCHOOL].\n[CHILD A] missed school on [DATE] because he had a fever.\nHis teacher is Ms. [PERSON].\nPlease write a friendly email explaining his absence and asking which homework he missed.",
+    "original_answer": "Dear Ms. Cole,\n\nI hope this email finds you well. My son Leo Vega missed school on February 8, 2027 because he had a fever. He is feeling much better now and is looking forward to returning to class.\n\nCould you please let me know what homework he missed so we can catch up quickly?\n\nThank you for your understanding and support.\n\nBest regards,  \n[Your Name]\n\nNext step: Send the email from your usual school account.",
+    "redacted_answer": "Hi Ms. [PERSON],\n\nI hope you're doing well. My son [CHILD A] attends [SCHOOL] and missed class on [DATE] because he had a fever. He's feeling much better now and is looking forward to catching up.\n\nCould you please let me know what homework he missed so we can get it completed quickly?\n\nThank you so much for your help.\n\nBest regards,\n\nNext step: Proofread the email for any typos before sending it.",
+    "model": "grok-4.20-0309-non-reasoning",
+    "system_prompt": "You help everyday people write clear, polite messages. Write one ready-to-review draft of 60 to 90 words, followed by a separate line starting with 'Next step:' and one short practical action. Use plain text without Markdown. Use only the facts provided. Keep any bracketed placeholders exactly as written. Do not invent facts.",
+    "recorded_at_utc": "2026-12-26T17:11:54.714578+00:00",
+    "original_response_id": "e571f59a-6374-9adc-ba28-813d43cf6edf",
+    "redacted_response_id": "23499536-b40e-9dfe-99bc-a0f14e2d1c07"
+  },
+  {
+    "id": "insurance",
+    "title": "Insurance billing dispute",
+    "original_prompt": "My name is Marisol Vega.\nBlue Cedar Insurance billed me twice for $186.40 on January 12, 2027.\nMy medical record number is MR-482193.\nPlease write a polite message asking for a review and a refund of the duplicate charge.",
+    "redacted_prompt": "My name is [MY NAME].\n[INSURANCE COMPANY] billed me twice for [AMOUNT] on [DATE].\nMy medical record number is [MEDICAL RECORD].\nPlease write a polite message asking for a review and a refund of the duplicate charge.",
+    "original_answer": "I am writing to request a review of a duplicate billing from Blue Cedar Insurance. My name is Marisol Vega and my medical record number is MR-482193. On January 12, 2027, I was charged twice for $186.40. I would appreciate it if you could investigate this error and issue a refund for the duplicate amount. Thank you for your assistance.\n\nNext step: Attach a copy of the billing statement to your message before sending.",
+    "redacted_answer": "I am writing to request a review of a duplicate billing error on my account. My name is [MY NAME] and my medical record number is [MEDICAL RECORD]. [INSURANCE COMPANY] charged me twice for [AMOUNT] on [DATE]. I have only received one service and would appreciate your assistance in correcting this overcharge and issuing a refund for the duplicate amount. Thank you for your help.\n\nNext step: Attach a copy of the billing statement showing both charges and send the message.",
+    "model": "grok-4.20-0309-non-reasoning",
+    "system_prompt": "You help everyday people write clear, polite messages. Write one ready-to-review draft of 60 to 90 words, followed by a separate line starting with 'Next step:' and one short practical action. Use plain text without Markdown. Use only the facts provided. Keep any bracketed placeholders exactly as written. Do not invent facts.",
+    "recorded_at_utc": "2026-12-26T17:11:54.868515+00:00",
+    "original_response_id": "8bd8248b-fe3f-98ea-9cdc-f5c377b68b4e",
+    "redacted_response_id": "3942bb22-470c-92b2-b3bd-11c8a5b30016"
+  },
+  {
+    "id": "lease",
+    "title": "Lease question",
+    "original_prompt": "My name is Marisol Vega.\nI live at 418 Juniper Lane, Apt 3B, Riverton, OH 45000.\nMy landlord is Daniel Brooks of Oakfield Properties.\nMy lease ends on March 31, 2027.\nPlease write a polite notice that I will not renew my lease and ask how my security deposit will be returned.",
+    "redacted_prompt": "My name is [MY NAME].\nI live at [ADDRESS].\nMy landlord is [PERSON] of [COMPANY].\nMy lease ends on [DATE].\nPlease write a polite notice that I will not renew my lease and ask how my security deposit will be returned.",
+    "original_answer": "I am writing to provide formal notice that I will not be renewing my lease, which ends on March 31, 2027. I plan to vacate the apartment at 418 Juniper Lane, Apt 3B, Riverton, OH 45000 by that date. Could you please let me know the process for inspecting the unit and how my security deposit will be returned? Thank you for your assistance.\n\nNext step: Print and mail the letter via certified mail with return receipt requested.",
+    "redacted_answer": "I am writing to provide formal notice that I will not be renewing my lease, which ends on [DATE]. Thank you for the opportunity to rent from you.\n\nPlease let me know the process for the return of my security deposit, including any required inspection and the expected timeline for its return.\n\nThank you for your assistance.\n\n[MY NAME]  \n[ADDRESS]\n\nNext step: Send this notice by certified mail or email with read receipt at least 30-60 days before [DATE].",
+    "model": "grok-4.20-0309-non-reasoning",
+    "system_prompt": "You help everyday people write clear, polite messages. Write one ready-to-review draft of 60 to 90 words, followed by a separate line starting with 'Next step:' and one short practical action. Use plain text without Markdown. Use only the facts provided. Keep any bracketed placeholders exactly as written. Do not invent facts.",
+    "recorded_at_utc": "2026-12-26T17:11:54.708188+00:00",
+    "original_response_id": "c72909be-e912-918b-92b5-2926685b9e51",
+    "redacted_response_id": "db580c06-015b-91af-b56f-d79d5ca58aec"
+  }
+]

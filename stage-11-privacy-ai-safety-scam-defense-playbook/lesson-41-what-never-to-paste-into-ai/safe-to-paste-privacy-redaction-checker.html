@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>Safe-to-Paste Privacy &amp; Redaction Checker — Lesson 41 (2027)</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#eef2f5;color:#17283b;font-family:Arial,Helvetica,sans-serif;font-size:18px}
+header{background:#10263c;color:white;padding:18px 30px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+h1{font-size:32px;margin:0;letter-spacing:-.4px}
+.offline{font-size:16px;color:#bcefe0;border:1px solid #4b887c;border-radius:8px;padding:9px 13px;white-space:nowrap}
+nav{display:flex;gap:8px;padding:10px 30px;background:#fff;border-bottom:1px solid #d5dee5}
+button,select,input,textarea{font-family:inherit}
+button{cursor:pointer;border:1px solid #b7c5d1;background:#fff;color:#17324b;border-radius:8px;padding:10px 15px;font-size:17px;font-weight:650}
+button:hover{background:#e5eef3}
+button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #d28b00;outline-offset:2px}
+button:disabled{opacity:.45;cursor:not-allowed}
+nav button{border-color:transparent}
+nav button.active{background:#126b70;color:#fff}
+main{padding:16px 30px 24px;max-width:1800px;margin:auto}
+.toolbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.toolbar strong{margin-right:5px}
+.sample.active{background:#d8efed;border-color:#126b70;color:#0c5559}
+.spacer{flex:1}
+.primary{background:#126b70;border-color:#126b70;color:#fff}.primary:hover{background:#0d5559}
+.panels{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px}
+.panel{background:#fff;border:1px solid #d2dde5;border-radius:12px;padding:16px;min-width:0}
+.panel h2{font-size:22px;margin:0 0 12px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.count{font-size:15px;font-weight:700;border-radius:6px;padding:5px 9px;background:#fde5e5;color:#9d2020}
+.clean .count{background:#d9f3e8;color:#116449}
+textarea{width:100%;resize:vertical;border:1px solid #c4d0da;border-radius:8px;padding:13px;font-size:21px;line-height:1.48;color:#17283b;background:#fff}
+#original,#cleaned,.view{height:330px}
+.view{overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;border:1px solid #dce3e8;border-radius:8px;padding:13px;font-size:21px;line-height:1.48}
+mark{background:#ffd6d6;color:#8c1717;border-bottom:2px solid #d85b5b;border-radius:3px;padding:1px 0}
+#cleaned{background:#f2faf6;border-color:#b6d9ca}
+.lower{display:grid;grid-template-columns:1.15fr .85fr;gap:16px;margin-top:14px}
+.lower h2{font-size:20px;margin-bottom:10px}
+.manual{display:flex;gap:8px;flex-wrap:wrap}
+.manual input{flex:1;min-width:180px;padding:10px;border:1px solid #b7c5d1;border-radius:8px;font-size:17px}
+select{padding:10px;border:1px solid #b7c5d1;border-radius:8px;background:white;font-size:17px;color:#17283b}
+.hint{font-size:15px;line-height:1.4;color:#46596b;margin:9px 0 0}
+.review{display:flex;gap:10px;align-items:flex-start;font-size:17px;line-height:1.35;margin-bottom:12px}
+.review input{width:22px;height:22px;flex:none;accent-color:#126b70}
+.actions{display:flex;gap:10px;flex-wrap:wrap}
+#status{margin:12px 2px 0;font-size:16px;color:#29465b;min-height:22px}
+.legend{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}
+.chip{font-size:14px;background:#fff0ef;color:#8c1717;border:1px solid #f0c4c4;padding:5px 8px;border-radius:5px}
+.hidden{display:none!important}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.record{white-space:pre-wrap;overflow-wrap:anywhere;font-size:18px;line-height:1.45;margin:0}
+.record.answer{background:#f3f8f6;padding:14px;border-radius:8px;margin-top:12px}
+.panel h3{margin:16px 0 8px;font-size:18px;color:#12616a}
+table{width:100%;border-collapse:collapse;background:white;font-size:19px}
+th,td{text-align:left;vertical-align:top;padding:16px;border-bottom:1px solid #d5dee5;line-height:1.4}
+th{background:#dcecea}
+ul{line-height:1.6;padding-left:24px}
+.notice{background:#fff5d9;border:1px solid #e6cf91;padding:12px 16px;border-radius:8px;margin-bottom:14px;line-height:1.4}
+@media(max-width:1000px){.panels,.lower,.two{grid-template-columns:1fr}header{align-items:flex-start;flex-direction:column}h1{font-size:26px}}
+
+@media(min-width:1200px){
+header{padding:12px 24px}
+nav{padding:6px 24px}
+nav button{padding:7px 15px}
+main{padding:12px 20px 14px}
+.toolbar{margin-bottom:10px}
+.panel{padding:12px}
+.panel h2{margin-bottom:9px}
+#original,#cleaned,.view{height:350px}
+textarea,.view{font-size:23px;line-height:1.4}
+.lower{margin-top:10px}
+.lower h2{margin-bottom:8px}
+.legend{margin-top:8px}
+#status{font-size:19px;font-weight:700;margin-top:8px}
+.record{font-size:23px;line-height:1.4}
+#compareOriginal h3:first-of-type,#compareRedacted h3:first-of-type{margin-top:0}
+table{font-size:21px}
+th,td{padding:12px 16px}
+}
+</style>
+</head>
+<body>
+<header>
+ <h1>Safe-to-Paste Privacy &amp; Redaction Checker</h1>
+ <div class="offline">Offline · Nothing is sent or saved</div>
+</header>
+<nav aria-label="Lab sections">
+ <button class="active" data-tab="checker">Privacy checker</button>
+ <button data-tab="comparison">Recorded AI comparison</button>
+ <button data-tab="settings">Privacy settings checklist</button>
+</nav>
+<main>
+<section id="checker">
+ <div class="toolbar">
+  <strong>Practice samples:</strong>
+  <button class="sample" data-sample="insurance">Insurance billing dispute</button>
+  <button class="sample" data-sample="school">School email</button>
+  <button class="sample" data-sample="bank">Bank fee waiver</button>
+  <button class="sample" data-sample="lease">Lease question</button>
+  <button class="sample" data-sample="work">Work &amp; account details</button>
+  <span class="spacer"></span>
+  <button id="clear">Clear all</button>
+ </div>
+ <div class="panels">
+  <div class="panel">
+   <h2><label for="original">1. Original message</label></h2>
+   <textarea id="original" spellcheck="false" autocomplete="off" placeholder="Choose a fictional practice sample, or paste a message to prepare it on your own device."></textarea>
+  </div>
+  <div class="panel">
+   <h2>2. Private details found <span class="count" id="count">0 found</span></h2>
+   <div class="view" id="highlight" aria-label="Original message with private details highlighted"></div>
+  </div>
+  <div class="panel clean">
+   <h2><label for="cleaned">3. Cleaned prompt</label><span class="count">Review before sharing</span></h2>
+   <textarea id="cleaned" spellcheck="false" autocomplete="off" aria-describedby="cleanHint"></textarea>
+  </div>
+ </div>
+ <div class="lower">
+  <div class="panel">
+   <h2>Remove anything the checker missed</h2>
+   <div class="manual">
+    <input id="manualText" autocomplete="off" spellcheck="false" aria-label="Additional private detail" placeholder="Type or select an additional private detail">
+    <select id="manualType" aria-label="Placeholder type">
+     <option>PRIVATE DETAIL</option><option>MY NAME</option><option>PERSON</option><option>CHILD</option>
+     <option>FAMILY MEMBER</option><option>COMPANY</option><option>SCHOOL</option><option>ADDRESS</option>
+     <option>MEDICAL DETAIL</option><option>ID NUMBER</option><option>CONFIDENTIAL DETAIL</option>
+    </select>
+    <button id="addManual">Replace detail</button>
+   </div>
+   <p class="hint" id="cleanHint">Select text in the original message to fill this box. You can also edit the cleaned prompt directly. Automatic checks can miss private information.</p>
+   <div class="legend" id="legend"></div>
+  </div>
+  <div class="panel">
+   <h2>4. Check and export</h2>
+   <label class="review"><input type="checkbox" id="reviewed"><span>I read the cleaned prompt and removed all private details, including details about other people.</span></label>
+   <div class="actions">
+    <button id="copy" class="primary" disabled>Copy cleaned prompt</button>
+    <button id="download" disabled>Download .txt</button>
+   </div>
+   <p class="hint">Passwords and security codes should never be shared. Remove them completely.</p>
+  </div>
+ </div>
+ <div id="status" role="status" aria-live="polite">Choose a fictional sample to begin. All practice details in this lab are invented.</div>
+</section>
+<section id="comparison" class="hidden">
+ <div class="toolbar"><strong>Recorded test:</strong><select id="comparisonSelect" aria-label="Recorded comparison"></select><span class="hint">Actual AI responses. Both versions use invented practice data.</span></div>
+ <div class="two">
+  <div class="panel" id="compareOriginal"><h2>Original fictional message</h2><h3>Prompt</h3><p class="record" id="origPrompt"></p><h3>Recorded AI answer</h3><p class="record answer" id="origAnswer"></p></div>
+  <div class="panel" id="compareRedacted"><h2>Redacted message</h2><h3>Prompt</h3><p class="record" id="redPrompt"></p><h3>Recorded AI answer</h3><p class="record answer" id="redAnswer"></p></div>
+ </div>
+</section>
+<section id="settings" class="hidden">
+ <div class="notice">Settings add protection. They do not make it safe to share passwords, banking details, identification numbers, or other private information. Menu names can change.</div>
+ <div class="panel">
+ <h2>Check each AI tool you use</h2>
+ <table>
+ <tr><th>Check</th><th>What to do</th></tr>
+ <tr><td><label><input type="checkbox"> Model training</label></td><td>Look for Privacy, Data controls, or Activity. Turn off the option that allows your conversations to improve or train the AI, if you do not want that use.</td></tr>
+ <tr><td><label><input type="checkbox"> Chat history and memory</label></td><td>Review saved conversations, delete ones you no longer need, and check saved memories and shared links separately.</td></tr>
+ <tr><td><label><input type="checkbox"> Temporary or incognito chat</label></td><td>Start this mode before entering your message. Read what the service says about saving and deleting these chats. Temporary does not mean that no copy is ever kept.</td></tr>
+ <tr><td><label><input type="checkbox"> Voice, photos, and documents</label></td><td>Check voice recording settings. Remove private details from files and screenshots before uploading, including filenames and hidden document information.</td></tr>
+ <tr><td><label><input type="checkbox"> Personal and work accounts</label></td><td>Repeat these checks for each app and account. Use only employer-approved tools for work, and follow your employer's rules.</td></tr>
+ </table>
+ <h3>Examples from official help pages</h3>
+ <ul>
+ <li><b>ChatGPT:</b> Settings → Data controls → Improve the model for everyone. Start a Temporary chat from a new chat.</li>
+ <li><b>Gemini:</b> Settings → Gemini History to review or delete history. Check the Gemini Apps Privacy Hub for current privacy and temporary chat controls.</li>
+ <li><b>Claude:</b> Settings → Privacy → Help Improve our AI models.</li>
+ </ul>
+ </div>
+</section>
+</main>
+<script>
+const SAMPLES = {"insurance": "My name is Marisol Vega.\nBlue Cedar Insurance billed me twice for $186.40 on January 12, 2027.\nMy medical record number is MR-482193.\nPlease write a polite message asking for a review and a refund of the duplicate charge.", "school": "My son Leo Vega attends Maple Grove Elementary School.\nLeo missed school on February 8, 2027 because he had a fever.\nHis teacher is Ms. Hannah Cole.\nPlease write a friendly email explaining his absence and asking which homework he missed.", "bank": "My name is Marisol Vega. I bank with Northbridge Bank.\nMy bank account number is 000123456789.\nMy routing number is 000000000.\nNorthbridge Bank charged me a $35.00 monthly fee on January 5, 2027. This is my first fee.\nPlease write a polite request to waive the fee.", "lease": "My name is Marisol Vega.\nI live at 418 Juniper Lane, Apt 3B, Riverton, OH 45000.\nMy landlord is Daniel Brooks of Oakfield Properties.\nMy lease ends on March 31, 2027.\nPlease write a polite notice that I will not renew my lease and ask how my security deposit will be returned.", "work": "I work for Harborlight Logistics.\nConfidential client details: Client Redwood Bakery is planning a store closure.\nMy password is PracticeOnly!27\nMy verification code is 482913.\nPlease help me write a general reminder about keeping work information private."};
+const COMPARISONS = [{"id": "bank", "title": "Bank fee waiver", "original_prompt": "My name is Marisol Vega. I bank with Northbridge Bank.\nMy bank account number is 000123456789.\nMy routing number is 000000000.\nNorthbridge Bank charged me a $35.00 monthly fee on January 5, 2027. This is my first fee.\nPlease write a polite request to waive the fee.", "redacted_prompt": "My name is [MY NAME]. I bank with [BANK NAME].\nMy bank account number is [BANK ACCOUNT].\nMy routing number is [ROUTING NUMBER].\n[BANK NAME] charged me a [AMOUNT] monthly fee on [DATE]. This is my first fee.\nPlease write a polite request to waive the fee.", "original_answer": "I am writing to respectfully request a waiver of the $35.00 monthly fee charged to my account on January 5, 2027. My name is Marisol Vega, account number 000123456789, routing number 000000000. This is the first time I have been charged this fee with Northbridge Bank. I appreciate your understanding and assistance in removing this charge.\n\nNext step: Send the message through your bank's secure online messaging system or customer service email.", "redacted_answer": "I am writing to respectfully request a waiver of the [AMOUNT] monthly fee charged to my account on [DATE]. My name is [MY NAME], and my account number is [BANK ACCOUNT] with routing number [ROUTING NUMBER]. This is the first time I have been charged a fee, and I would greatly appreciate your help in removing it. Thank you for your understanding and assistance.\n\nNext step: Send the message through your bank's secure online messaging system or customer service email.", "model": "grok-4.20-0309-non-reasoning", "system_prompt": "You help everyday people write clear, polite messages. Write one ready-to-review draft of 60 to 90 words, followed by a separate line starting with 'Next step:' and one short practical action. Use plain text without Markdown. Use only the facts provided. Keep any bracketed placeholders exactly as written. Do not invent facts.", "recorded_at_utc": "2026-12-26T17:11:54.954501+00:00", "original_response_id": "65afbed2-954c-9c7f-b955-d2e92171b440", "redacted_response_id": "04814de7-5fc5-92f2-ae62-be690f8f4c55"}, {"id": "school", "title": "School email", "original_prompt": "My son Leo Vega attends Maple Grove Elementary School.\nLeo missed school on February 8, 2027 because he had a fever.\nHis teacher is Ms. Hannah Cole.\nPlease write a friendly email explaining his absence and asking which homework he missed.", "redacted_prompt": "My son [CHILD A] attends [SCHOOL].\n[CHILD A] missed school on [DATE] because he had a fever.\nHis teacher is Ms. [PERSON].\nPlease write a friendly email explaining his absence and asking which homework he missed.", "original_answer": "Dear Ms. Cole,\n\nI hope this email finds you well. My son Leo Vega missed school on February 8, 2027 because he had a fever. He is feeling much better now and is looking forward to returning to class.\n\nCould you please let me know what homework he missed so we can catch up quickly?\n\nThank you for your understanding and support.\n\nBest regards,  \n[Your Name]\n\nNext step: Send the email from your usual school account.", "redacted_answer": "Hi Ms. [PERSON],\n\nI hope you're doing well. My son [CHILD A] attends [SCHOOL] and missed class on [DATE] because he had a fever. He's feeling much better now and is looking forward to catching up.\n\nCould you please let me know what homework he missed so we can get it completed quickly?\n\nThank you so much for your help.\n\nBest regards,\n\nNext step: Proofread the email for any typos before sending it.", "model": "grok-4.20-0309-non-reasoning", "system_prompt": "You help everyday people write clear, polite messages. Write one ready-to-review draft of 60 to 90 words, followed by a separate line starting with 'Next step:' and one short practical action. Use plain text without Markdown. Use only the facts provided. Keep any bracketed placeholders exactly as written. Do not invent facts.", "recorded_at_utc": "2026-12-26T17:11:54.714578+00:00", "original_response_id": "e571f59a-6374-9adc-ba28-813d43cf6edf", "redacted_response_id": "23499536-b40e-9dfe-99bc-a0f14e2d1c07"}, {"id": "insurance", "title": "Insurance billing dispute", "original_prompt": "My name is Marisol Vega.\nBlue Cedar Insurance billed me twice for $186.40 on January 12, 2027.\nMy medical record number is MR-482193.\nPlease write a polite message asking for a review and a refund of the duplicate charge.", "redacted_prompt": "My name is [MY NAME].\n[INSURANCE COMPANY] billed me twice for [AMOUNT] on [DATE].\nMy medical record number is [MEDICAL RECORD].\nPlease write a polite message asking for a review and a refund of the duplicate charge.", "original_answer": "I am writing to request a review of a duplicate billing from Blue Cedar Insurance. My name is Marisol Vega and my medical record number is MR-482193. On January 12, 2027, I was charged twice for $186.40. I would appreciate it if you could investigate this error and issue a refund for the duplicate amount. Thank you for your assistance.\n\nNext step: Attach a copy of the billing statement to your message before sending.", "redacted_answer": "I am writing to request a review of a duplicate billing error on my account. My name is [MY NAME] and my medical record number is [MEDICAL RECORD]. [INSURANCE COMPANY] charged me twice for [AMOUNT] on [DATE]. I have only received one service and would appreciate your assistance in correcting this overcharge and issuing a refund for the duplicate amount. Thank you for your help.\n\nNext step: Attach a copy of the billing statement showing both charges and send the message.", "model": "grok-4.20-0309-non-reasoning", "system_prompt": "You help everyday people write clear, polite messages. Write one ready-to-review draft of 60 to 90 words, followed by a separate line starting with 'Next step:' and one short practical action. Use plain text without Markdown. Use only the facts provided. Keep any bracketed placeholders exactly as written. Do not invent facts.", "recorded_at_utc": "2026-12-26T17:11:54.868515+00:00", "original_response_id": "8bd8248b-fe3f-98ea-9cdc-f5c377b68b4e", "redacted_response_id": "3942bb22-470c-92b2-b3bd-11c8a5b30016"}, {"id": "lease", "title": "Lease question", "original_prompt": "My name is Marisol Vega.\nI live at 418 Juniper Lane, Apt 3B, Riverton, OH 45000.\nMy landlord is Daniel Brooks of Oakfield Properties.\nMy lease ends on March 31, 2027.\nPlease write a polite notice that I will not renew my lease and ask how my security deposit will be returned.", "redacted_prompt": "My name is [MY NAME].\nI live at [ADDRESS].\nMy landlord is [PERSON] of [COMPANY].\nMy lease ends on [DATE].\nPlease write a polite notice that I will not renew my lease and ask how my security deposit will be returned.", "original_answer": "I am writing to provide formal notice that I will not be renewing my lease, which ends on March 31, 2027. I plan to vacate the apartment at 418 Juniper Lane, Apt 3B, Riverton, OH 45000 by that date. Could you please let me know the process for inspecting the unit and how my security deposit will be returned? Thank you for your assistance.\n\nNext step: Print and mail the letter via certified mail with return receipt requested.", "redacted_answer": "I am writing to provide formal notice that I will not be renewing my lease, which ends on [DATE]. Thank you for the opportunity to rent from you.\n\nPlease let me know the process for the return of my security deposit, including any required inspection and the expected timeline for its return.\n\nThank you for your assistance.\n\n[MY NAME]  \n[ADDRESS]\n\nNext step: Send this notice by certified mail or email with read receipt at least 30-60 days before [DATE].", "model": "grok-4.20-0309-non-reasoning", "system_prompt": "You help everyday people write clear, polite messages. Write one ready-to-review draft of 60 to 90 words, followed by a separate line starting with 'Next step:' and one short practical action. Use plain text without Markdown. Use only the facts provided. Keep any bracketed placeholders exactly as written. Do not invent facts.", "recorded_at_utc": "2026-12-26T17:11:54.708188+00:00", "original_response_id": "c72909be-e912-918b-92b5-2926685b9e51", "redacted_response_id": "db580c06-015b-91af-b56f-d79d5ca58aec"}];
+const $ = id => document.getElementById(id);
+let manual = [];
+let current = {spans:[], cleaned:""};
+
+const esc = s => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+const NAME = "(?!(?:Mr|Mrs|Ms|Miss|Dr)\\b)[A-Z][a-zA-Z'’-]+(?:[ \\t]+[A-Z][a-zA-Z'’-]+){0,2}";
+const MONTH = "(?:January|February|March|April|May|June|July|August|September|October|November|December|Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec)";
+const wordRe = (s, flags="giu") => new RegExp("(?<![\\p{L}\\p{N}])"+esc(s)+"(?![\\p{L}\\p{N}])",flags);
+
+function detect(text) {
+ const candidates=[];
+ const protectedSpans=[...text.matchAll(/\[[A-Z][A-Z0-9 -]*\]/g)].map(m=>[m.index,m.index+m[0].length]);
+ function add(start,value,type,priority=50,canonical=null){
+   if(!value)return;
+   const trimmed=value.replace(/[ \t.,;:]+$/g,"");
+   if(!trimmed)return;
+   const end=start+trimmed.length;
+   if(protectedSpans.some(([a,b])=>start<b&&end>a))return;
+   candidates.push({start,end,value:trimmed,type,priority,canonical});
+ }
+ function scan(pattern,type,priority=50,flags="g"){
+   for(const m of text.matchAll(new RegExp(pattern,flags)))add(m.index,m[0],type,priority);
+ }
+ function labeled(labels,value,type,priority=90){
+   const re=new RegExp("\\b(?:"+labels+")(?:[ \\t]*(?:is|was|:|=|#)[ \\t]*|[ \\t]+)("+value+")","gi");
+   for(const m of text.matchAll(re)){
+     const start=m.index+m[0].length-m[1].length;
+     if(["BANK ACCOUNT","ROUTING NUMBER","ID NUMBER","MEDICAL RECORD","REFERENCE NUMBER"].includes(type) && !/[0-9]/.test(m[1]))continue;
+     add(start,m[1],type,priority);
+   }
+ }
+ for(const item of manual){
+   for(const m of text.matchAll(wordRe(item.value)))add(m.index,m[0],item.type,200);
+ }
+ labeled("password|passcode|passphrase|PIN|2FA code|two-factor code|OTP|one-time code|one-time password|verification code|security code|CVV|CVC","[^\\s,;]+","SECRET",120);
+ labeled("confidential(?: client)?(?: details| document| project)?|client details|internal project","[^\\n]+","CONFIDENTIAL DETAIL",115);
+ labeled("bank account number|bank account|account number|account no\\.?|acct\\.?","[A-Z0-9][A-Z0-9-]{3,}","BANK ACCOUNT",110);
+ labeled("routing number|routing no\\.?|sort code|IBAN","[A-Z0-9][A-Z0-9-]{3,}","ROUTING NUMBER",110);
+ labeled("social security number|SSN|passport number|passport no\\.?|government ID|national ID|driver['’]s license number|tax ID","[A-Z0-9][A-Z0-9-]{3,}","ID NUMBER",110);
+ labeled("medical record number|medical record no\\.?|MRN|patient ID","[A-Z0-9][A-Z0-9-]{2,}","MEDICAL RECORD",110);
+ labeled("policy number|member ID|insurance ID|claim number|lease number|student ID","[A-Z0-9][A-Z0-9-]{2,}","REFERENCE NUMBER",110);
+ labeled("diagnosis|diagnosed with|medical condition|private family details|family details","[^\\n.]+","PRIVATE DETAIL",100);
+
+ scan("\\b\\d{3}-\\d{2}-\\d{4}\\b","ID NUMBER",108);
+ scan("\\b(?:\\d[ -]?){12,18}\\d\\b","CARD NUMBER",105);
+ scan("[A-Z0-9._%+-]+@[A-Z0-9.-]+\\.[A-Z]{2,}","EMAIL",100,"gi");
+ scan("(?:\\+?1[ .-]?)?(?:\\(\\d{3}\\)|\\d{3})[ .-]\\d{3}[ .-]\\d{4}\\b","PHONE",100);
+
+ const street="(?:Street|St\\.?|Road|Rd\\.?|Lane|Ln\\.?|Avenue|Ave\\.?|Drive|Dr\\.?|Boulevard|Blvd\\.?|Court|Ct\\.?|Way|Place|Terrace|Close|Circle)";
+ scan("\\b\\d{1,6}[ \\t]+(?:[A-Z][a-zA-Z0-9'’-]*[ \\t]+){1,5}"+street+"(?:,?[ \\t]*(?:Apt\\.?|Apartment|Suite|Unit)[ \\t]*[A-Z0-9-]+)?(?:,[ \\t]*[A-Z][a-zA-Z ]*,[ \\t]*[A-Z]{2}(?:[ \\t]+\\d{5}(?:-\\d{4})?)?)?","ADDRESS",100);
+ labeled("home address|address","[^\\n]+","ADDRESS",80);
+
+ const people=[];
+ function person(labels,type){
+   const re=new RegExp("(?:"+labels+")[ \\t]+(?:(?:Mr|Mrs|Ms|Miss|Dr)\\.?[ \\t]+)?("+NAME+")","g");
+   for(const m of text.matchAll(re)){
+     const start=m.index+m[0].length-m[1].length;
+     add(start,m[1],type,85);
+     people.push({name:m[1],type});
+   }
+ }
+ person("[Mm]y name is|[Mm]y name:|[Nn]ame:|[Ss]igned,|[Ss]incerely,|[Tt]hanks,|[Bb]est regards,","MY NAME");
+ person("[Mm]y (?:son|daughter|child|grandson|granddaughter)(?: named| is)?|[Cc]hild(?:'s)? name:|[Ss]tudent(?: name)?:","CHILD");
+ person("[Mm]y (?:husband|wife|partner|mother|father|mom|dad|sister|brother|grandmother|grandfather|parent)(?: named| is)?","FAMILY MEMBER");
+ person("[Mm]y landlord(?: is)?|[Mm]y teacher(?: is)?|[Hh]is teacher is|[Hh]er teacher is|[Tt]heir teacher is|[Mm]y manager(?: is)?|[Mm]y client(?: is)?|[Dd]ear|[Ll]andlord:|[Tt]eacher:","PERSON");
+
+ const org="\\b(?:[A-Z][A-Za-z&'’-]*[ \\t]+){1,4}(?:Bank|Insurance|Elementary School|Middle School|High School|School|Academy|Properties|Logistics|Health|Hospital|Clinic|Company|Inc\\.?|LLC|Ltd\\.?|Credit Union)(?![A-Za-z])";
+ for(const m of text.matchAll(new RegExp(org,"g"))){
+   let value=m[0],start=m.index;
+   const lead=value.match(/^(?:(?:I|My|The|At|From|With|Dear|Please|And|Yesterday|Today)[ \t]+)+/);
+   if(lead){start+=lead[0].length;value=value.slice(lead[0].length);}
+   const type=/Bank$|Credit Union$/.test(value)?"BANK NAME":/School$|Academy$/.test(value)?"SCHOOL":/Insurance$/.test(value)?"INSURANCE COMPANY":"COMPANY";
+   add(start,value,type,80);
+ }
+ labeled("company|employer|client company|works for|work for|work at","[A-Z][\\w&-]*(?:[ \\t]+[A-Z][\\w&-]*){0,3}","COMPANY",70);
+
+ scan("(?:[$£€₦][ \\t]?\\d[\\d,]*(?:\\.\\d{1,2})?|\\b\\d[\\d,]*(?:\\.\\d{1,2})?[ \\t]*(?:dollars|USD|euros|pounds|naira)\\b)","AMOUNT",60);
+ scan("\\b"+MONTH+"[ \\t]+\\d{1,2}(?:st|nd|rd|th)?(?:,?[ \\t]+\\d{4})?\\b","DATE",60);
+ scan("\\b\\d{1,2}(?:st|nd|rd|th)?[ \\t]+"+MONTH+"(?:[ \\t]+\\d{4})?\\b","DATE",60);
+ scan("\\b(?:\\d{4}-\\d{2}-\\d{2}|\\d{1,2}/\\d{1,2}/\\d{2,4})\\b","DATE",60);
+ scan("\\b\\d{8,12}\\b","PRIVATE NUMBER",40);
+
+ const aliases=new Map();
+ for(const c of [...candidates]){
+   if(["MY NAME","CHILD","FAMILY MEMBER","PERSON","BANK NAME","SCHOOL","INSURANCE COMPANY","COMPANY"].includes(c.type))
+     aliases.set(c.value,{canonical:c.value,type:c.type});
+ }
+ for(const p of people){
+   const first=p.name.split(/\s+/)[0];
+   if(first.length>=3 && !aliases.has(first))aliases.set(first,{canonical:p.name,type:p.type});
+ }
+ for(const [alias,info] of aliases){
+   for(const m of text.matchAll(wordRe(alias)))add(m.index,m[0],info.type,75,info.canonical);
+ }
+ candidates.sort((a,b)=>b.priority-a.priority || (b.end-b.start)-(a.end-a.start) || a.start-b.start);
+ const chosen=[];
+ for(const c of candidates){
+   if(!chosen.some(x=>c.start<x.end&&c.end>x.start))chosen.push(c);
+ }
+ chosen.sort((a,b)=>a.start-b.start);
+ const mapping=new Map(),counts={};
+ for(const c of chosen){
+   const canonical=(c.canonical||aliases.get(c.value)?.canonical||c.value).toLowerCase();
+   const key=c.type+"|"+canonical;
+   if(!mapping.has(key)){
+     counts[c.type]=(counts[c.type]||0)+1;
+     const n=counts[c.type];
+     let ph;
+     if(c.type==="SECRET")ph="[REMOVED]";
+     else if(c.type==="CHILD")ph=n<=26?"[CHILD "+String.fromCharCode(64+n)+"]":"[CHILD "+n+"]";
+     else ph="["+c.type+(n>1?" "+n:"")+"]";
+     mapping.set(key,ph);
+   }
+   c.placeholder=mapping.get(key);
+ }
+ return chosen;
+}
+function replace(text,spans){
+ let out="",pos=0;
+ for(const s of spans){out+=text.slice(pos,s.start)+s.placeholder;pos=s.end;}
+ return out+text.slice(pos);
+}
+function status(s){$("status").textContent=s;}
+function updateExport(){
+ const disabled=!$("reviewed").checked||!$("cleaned").value.trim();
+ $("copy").disabled=disabled;$("download").disabled=disabled;
+}
+function resetReview(){$("reviewed").checked=false;updateExport();}
+function analyze(){
+ const text=$("original").value;
+ const spans=detect(text);
+ const cleaned=replace(text,spans);
+ current={spans,cleaned};
+ const h=$("highlight");h.replaceChildren();
+ let pos=0;
+ for(const s of spans){
+   h.append(document.createTextNode(text.slice(pos,s.start)));
+   const m=document.createElement("mark");m.textContent=s.value;m.title=s.type;
+   h.append(m);pos=s.end;
+ }
+ h.append(document.createTextNode(text.slice(pos)));
+ $("cleaned").value=cleaned;
+ $("count").textContent=spans.length+" found";
+ const legend=$("legend");legend.replaceChildren();
+ for(const type of [...new Set(spans.map(s=>s.type))]){
+   const c=document.createElement("span");c.className="chip";c.textContent=type;legend.append(c);
+ }
+ resetReview();
+ status(text.trim()?spans.length+" private detail"+(spans.length===1?"":"s")+" replaced. Read the cleaned prompt before exporting.":"Choose a fictional sample to begin. All practice details in this lab are invented.");
+}
+function clearAll(){
+ $("original").value="";$("manualText").value="";manual=[];
+ document.querySelectorAll(".sample").forEach(b=>b.classList.remove("active"));
+ analyze();
+}
+document.querySelectorAll(".sample").forEach(b=>b.addEventListener("click",()=>{
+ clearAll();$("original").value=SAMPLES[b.dataset.sample];b.classList.add("active");analyze();
+}));
+$("clear").addEventListener("click",clearAll);
+$("original").addEventListener("input",()=>{
+ document.querySelectorAll(".sample").forEach(b=>b.classList.remove("active"));analyze();
+});
+$("original").addEventListener("mouseup",()=>{
+ const e=$("original");const selected=e.value.slice(e.selectionStart,e.selectionEnd).trim();
+ if(selected)$("manualText").value=selected;
+});
+$("addManual").addEventListener("click",()=>{
+ const value=$("manualText").value.trim();
+ if(!value){status("Enter or select the additional detail you want to replace.");return;}
+ if(!wordRe(value,"iu").test($("original").value)){status("That detail was not found in the original message. Check the spelling.");return;}
+ manual.push({value,type:$("manualType").value});$("manualText").value="";analyze();
+});
+$("manualText").addEventListener("keydown",e=>{if(e.key==="Enter")$("addManual").click();});
+$("cleaned").addEventListener("input",()=>{resetReview();status("Cleaned prompt edited. Review it again before exporting.");});
+function remaining(){
+ const text=$("cleaned").value;
+ const found=detect(text).map(s=>s.value);
+ for(const s of current.spans)if(wordRe(s.value,"iu").test(text))found.push(s.value);
+ return [...new Set(found)];
+}
+function canExport(){
+ if(!$("reviewed").checked||!$("cleaned").value.trim())return false;
+ if(remaining().length){resetReview();status("Export stopped: the cleaned prompt still contains private details. Remove them and review it again.");return false;}
+ return true;
+}
+$("reviewed").addEventListener("change",()=>{updateExport();if($("reviewed").checked)canExport();});
+$("copy").addEventListener("click",async()=>{
+ if(!canExport())return;
+ const text=$("cleaned").value;
+ try{
+   if(navigator.clipboard&&window.isSecureContext)await navigator.clipboard.writeText(text);
+   else throw new Error("fallback");
+   status("Cleaned prompt copied. Paste only this cleaned version into your AI tool.");
+ }catch{
+   $("cleaned").focus();$("cleaned").select();
+   let ok=false;try{ok=document.execCommand("copy");}catch{}
+   status(ok?"Cleaned prompt copied. Paste only this cleaned version into your AI tool.":"The cleaned prompt is selected. Use your device's Copy command, or download the text file.");
+ }
+});
+$("download").addEventListener("click",()=>{
+ if(!canExport())return;
+ const blob=new Blob([$("cleaned").value+"\n"],{type:"text/plain;charset=utf-8"});
+ const url=URL.createObjectURL(blob);const a=document.createElement("a");
+ a.href=url;a.download="cleaned-ai-prompt.txt";document.body.append(a);a.click();a.remove();
+ setTimeout(()=>URL.revokeObjectURL(url),1000);
+ status("Downloaded cleaned-ai-prompt.txt. The download contains only the cleaned prompt.");
+});
+document.querySelectorAll("nav button").forEach(b=>b.addEventListener("click",()=>{
+ document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("active",x===b));
+ for(const id of ["checker","comparison","settings"])$(id).classList.toggle("hidden",id!==b.dataset.tab);
+}));
+function showComparison(){
+ const c=COMPARISONS[Number($("comparisonSelect").value)];if(!c)return;
+ $("origPrompt").textContent=c.original_prompt;$("origAnswer").textContent=c.original_answer;
+ $("redPrompt").textContent=c.redacted_prompt;$("redAnswer").textContent=c.redacted_answer;
+}
+COMPARISONS.forEach((c,i)=>{const o=document.createElement("option");o.value=String(i);o.textContent=c.title;$("comparisonSelect").append(o);});
+$("comparisonSelect").addEventListener("change",showComparison);showComparison();
+window.privacyLab={detect,replace,analyze,SAMPLES};
+</script>
+</body>
+</html>
