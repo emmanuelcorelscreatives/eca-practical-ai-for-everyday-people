@@ -1,0 +1,22 @@
+[
+  {
+    "id": "amara",
+    "title": "Amara's usage notes",
+    "prompt": "Here is a price list.\nTypical official public prices checked on 26 December 2026 (US dollars, before tax; prices change):\n- ChatGPT: Free $0; Go $8/month; Plus $20/month; Pro from $100/month.\n- Claude: Free $0; Pro $20/month billed monthly or $17/month billed annually.\n- Gemini: Free $0; Google AI Plus $4.99/month; Google AI Pro $19.99/month.\n- Grok: Free $0 with limited chat requests; Plus $8/month; Premium $30/month.\n- Perplexity: Free (Standard) $0; Pro $17/month when billed annually.\n- Ollama: running models locally on your own computer costs $0 with no subscription.\n\nUsage notes:\nFictional learner Amara uses AI about 2 days a week for recipes, letters, and weekend plans. She rarely uploads files and almost never reaches a free-plan limit. She pays for no AI plans and her monthly AI budget is $0. Should she stay on free plans or upgrade?\n\nGive a practical recommendation.",
+    "answer": "Recommendation: Stay on free plans.\nWhy: Amara uses AI lightly 2 days a week for simple tasks, rarely hits limits, and has a strict $0 monthly budget.\nNext step: Continue with free tiers of ChatGPT, Claude or Gemini and revisit only if her usage increases significantly.",
+    "model": "grok-4.20-0309-non-reasoning",
+    "system_prompt": "You are a calm, practical assistant helping an everyday person decide between free and paid AI plans. Use ONLY the prices in the supplied price list and never invent prices, limits, or features. Recommend paying for at most one plan unless there is a clear separate need. Write plain text without Markdown, in at most 90 words, using exactly three lines that start with 'Recommendation:', 'Why:', and 'Next step:'.",
+    "recorded_at_utc": "2026-12-26T18:33:02.449935+00:00",
+    "response_id": "2acc3275-decf-90aa-93dc-e86862e99a13"
+  },
+  {
+    "id": "colin",
+    "title": "Colin's usage notes",
+    "prompt": "Here is a price list.\nTypical official public prices checked on 26 December 2026 (US dollars, before tax; prices change):\n- ChatGPT: Free $0; Go $8/month; Plus $20/month; Pro from $100/month.\n- Claude: Free $0; Pro $20/month billed monthly or $17/month billed annually.\n- Gemini: Free $0; Google AI Plus $4.99/month; Google AI Pro $19.99/month.\n- Grok: Free $0 with limited chat requests; Plus $8/month; Premium $30/month.\n- Perplexity: Free (Standard) $0; Pro $17/month when billed annually.\n- Ollama: running models locally on your own computer costs $0 with no subscription.\n\nUsage notes:\nFictional learner Colin uses AI 5 days a week for work reports, uploads long documents, and runs longer research. He often reaches free-plan limits before his work is finished. He currently pays for three plans: ChatGPT Plus at $20, Claude Pro at $20 billed monthly, and Google AI Pro at $19.99. Last month he used ChatGPT regularly but did not use the other two. His monthly AI budget is $25. What should he do?\n\nGive a practical recommendation.",
+    "answer": "Recommendation: Cancel Claude Pro and Google AI Pro. Keep ChatGPT Plus.\nWhy: It fits his $25 budget, he actually uses it, and one paid plan is enough for his reports and research.\nNext step: Check renewal dates before cancelling the unused plans.",
+    "model": "grok-4.20-0309-non-reasoning",
+    "system_prompt": "You are a calm, practical assistant helping an everyday person decide between free and paid AI plans. Use ONLY the prices in the supplied price list and never invent prices, limits, or features. Do not claim that any plan removes usage limits; say the person should test it. Recommend paying for at most one plan unless there is a clear separate need. When cancelling, suggest checking renewal dates first. Write plain text without Markdown, in at most 90 words, using exactly three lines that start with 'Recommendation:', 'Why:', and 'Next step:'.",
+    "recorded_at_utc": "2026-12-26T18:33:11.796513+00:00",
+    "response_id": "090a21b7-f424-94d4-a796-83d1b7ca4f15"
+  }
+]

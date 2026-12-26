@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>Monthly AI Budget &amp; Upgrade Decision Calculator — Lesson 43 (2027)</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#edf1f4;color:#17283b;font-family:Arial,Helvetica,sans-serif;font-size:18px}
+header{background:#10263c;color:#fff;padding:14px 28px;display:flex;justify-content:space-between;align-items:center;gap:20px}
+h1{font-size:29px;margin:0}header span{font-size:16px;color:#c7efe3}
+nav{display:flex;gap:8px;padding:8px 28px;background:#fff;border-bottom:1px solid #d5dee5;align-items:center;flex-wrap:wrap}
+button,select,input,textarea{font-family:inherit}
+button,select,input[type=number]{border:1px solid #b7c5d1;background:#fff;color:#17324b;border-radius:7px;padding:9px 14px;font-size:17px}
+button{cursor:pointer;font-weight:650}
+button:hover{background:#e5eef3}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #d28b00;outline-offset:2px}
+nav button{border-color:transparent}
+nav button.active,.primary{background:#126b70;color:#fff;border-color:#126b70}
+.preset.active{background:#1d4e89;color:#fff;border-color:#1d4e89}
+.spacer{flex:1}
+main{padding:12px 28px 8px;max-width:1800px;margin:auto}
+.note{background:#fff7df;border:1px solid #e2c36a;border-radius:8px;padding:10px 14px;font-size:17px;line-height:1.35;margin:0 0 12px}
+h2{font-size:25px;margin:0 0 10px}h3{font-size:20px;margin:14px 0 8px}
+.panel{background:#fff;border:1px solid #d2dde5;border-radius:10px;padding:12px 18px;min-width:0}
+.layout{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
+.layout3{display:grid;grid-template-columns:1.05fr .95fr;gap:18px;align-items:start}
+table{width:100%;border-collapse:collapse;font-size:18px;background:#fff}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid #d9e2e8;vertical-align:top}
+th{background:#d7efea;color:#102d32}
+tr.hl td{background:#ffe8a3}
+.toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+label.f{display:block;font-weight:700;margin:10px 0 4px;font-size:17px}
+.checks label{display:flex;gap:10px;align-items:center;margin:6px 0;font-size:18px}
+.checks input{width:20px;height:20px}
+.small{font-size:16px;color:#40546a;line-height:1.35}
+#decision{border-radius:10px;padding:16px 18px;margin-top:6px;border:2px solid #9fb3c2;background:#f4f7f9}
+#decision.free{background:#e7f7ef;border-color:#2f9e6b}
+#decision.mid{background:#fff6dc;border-color:#d2a21b}
+#decision.paid{background:#e8f1fb;border-color:#2f6fb0}
+#decision h3{margin-top:0;font-size:24px}
+#decision p{font-size:19px;line-height:1.4;margin:6px 0}
+.big{font-size:34px;font-weight:800;margin:4px 0}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:8px 0 12px}
+.kpi{background:#f4f7f9;border:1px solid #d2dde5;border-radius:8px;padding:10px 14px}
+.kpi span{display:block;font-size:15px;color:#40546a;font-weight:700}
+.kpi b{font-size:30px}
+#audit-verdict{border-radius:10px;padding:14px 18px;border:2px solid #9fb3c2;background:#f4f7f9;font-size:19px;line-height:1.4}
+#audit-verdict.warn{background:#fff0ee;border-color:#d96b60}
+#audit-verdict.ok{background:#e7f7ef;border-color:#2f9e6b}
+.audit-row{display:grid;grid-template-columns:1.3fr 1.6fr .7fr .8fr auto;gap:8px;align-items:center;margin:6px 0}
+.audit-row input,.audit-row select{width:100%}
+.ai-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+pre{white-space:pre-wrap;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.32;background:#f7f9fb;border:1px solid #d9e2e8;border-radius:8px;padding:12px 14px;margin:0}
+.hidden{display:none}
+footer{padding:4px 28px 8px;font-size:15px;color:#40546a}
+</style>
+</head>
+<body>
+<header>
+  <h1>Monthly AI Budget &amp; Upgrade Decision Calculator</h1>
+  <span>Lesson 43 · Practical AI for Everyday People (2027 Edition) · Works offline</span>
+</header>
+<nav>
+  <button id="nav-prices" class="active">1. Price snapshot</button>
+  <button id="nav-decide">2. Upgrade decision</button>
+  <button id="nav-audit">3. Subscription audit</button>
+  <button id="nav-ai">4. Recorded AI advice</button>
+  <span class="spacer"></span>
+  <button id="reset">Reset</button>
+</nav>
+<main>
+  <p class="note" id="price-note">Typical official public prices checked on 26 December 2026, in US dollars before tax. Plans, names, and limits change. Always confirm the provider's live pricing page before you pay.</p>
+
+  <section id="tab-prices">
+    <div class="panel">
+      <h2>Typical public plans for everyday AI</h2>
+      <p class="small">Free plans are real products, not just trials. Paid plans usually raise usage limits and add heavier features. A higher price does not automatically mean better everyday results.</p>
+      <table id="price-table">
+        <thead><tr><th>Service</th><th>Free plan</th><th>Lower-cost paid plan</th><th>Everyday paid plan</th><th>Higher tiers</th></tr></thead>
+        <tbody>
+          <tr data-svc="chatgpt"><td>ChatGPT</td><td>Free: $0</td><td>Go: $8/month</td><td>Plus: $20/month</td><td>Pro: from $100/month</td></tr>
+          <tr data-svc="claude"><td>Claude</td><td>Free: $0</td><td>—</td><td>Pro: $20/month billed monthly, or $17/month billed annually ($200/year)</td><td>Max: $100/month · Ultra: $200/month</td></tr>
+          <tr data-svc="gemini"><td>Gemini</td><td>Free: $0 with a Google Account</td><td>Google AI Plus: $4.99/month</td><td>Google AI Pro: $19.99/month</td><td>Google AI Ultra: $99.99 or $199.99/month</td></tr>
+          <tr data-svc="grok"><td>Grok</td><td>Free: $0, limited chat requests</td><td>Plus: $8/month</td><td>Premium: $30/month</td><td>Super: $100/month · Ultra: $200/month</td></tr>
+          <tr data-svc="perplexity"><td>Perplexity</td><td>Free (Standard): $0</td><td>Education Pro: $10/month for verified students and educators</td><td>Pro: $17/month when billed annually</td><td>Max: higher tier</td></tr>
+          <tr data-svc="ollama"><td>Ollama (local)</td><td>Run models on your own computer: $0, no subscription</td><td>—</td><td>Optional cloud plans are separate</td><td>—</td></tr>
+        </tbody>
+      </table>
+      <p class="small" style="margin-top:10px">Sources: chatgpt.com/pricing, claude.com/pricing, gemini.google/subscriptions, grok.com/plans, the Perplexity Help Center and perplexity.ai/pro, and ollama.com/pricing.</p>
+    </div>
+  </section>
+
+  <section id="tab-decide" class="hidden">
+    <div class="toolbar">
+      <b>Load a practice profile:</b>
+      <button class="preset" id="preset-amara">Amara: casual weekly user</button>
+      <button class="preset" id="preset-colin">Colin: heavy work user</button>
+      <button class="preset" id="preset-sometimes">Sometimes hits limits</button>
+    </div>
+    <div class="layout3">
+      <div class="panel">
+        <h2>Your usage this month</h2>
+        <label class="f" for="days">How many days a week do you use AI?</label>
+        <select id="days">
+          <option value="1">1 day or fewer</option>
+          <option value="2">2 days</option>
+          <option value="3">3 days</option>
+          <option value="4">4 days</option>
+          <option value="5">5 days</option>
+          <option value="6">6 or 7 days</option>
+        </select>
+        <label class="f" for="limits">How often do you hit a free-plan limit?</label>
+        <select id="limits">
+          <option value="never">Never or almost never</option>
+          <option value="sometimes">Sometimes</option>
+          <option value="often">Often, before my task is finished</option>
+        </select>
+        <div class="checks">
+          <label class="f">Which heavier tasks do you do regularly?</label>
+          <label><input type="checkbox" id="need-files"> Uploading long files or many documents</label>
+          <label><input type="checkbox" id="need-research"> Longer research reports</label>
+          <label><input type="checkbox" id="need-voice"> Frequent or long voice conversations</label>
+          <label><input type="checkbox" id="need-work"> Work tasks with deadlines</label>
+        </div>
+        <label class="f" for="budget">Monthly AI budget (US dollars)</label>
+        <input type="number" id="budget" min="0" step="1" value="0" style="width:140px">
+        <div style="margin-top:14px"><button class="primary" id="calc">Show my recommendation</button></div>
+      </div>
+      <div class="panel">
+        <h2>Recommendation</h2>
+        <div id="decision"><h3 id="decision-title">Choose your usage, then select “Show my recommendation”.</h3><p id="decision-text">This calculator gives a practical starting point. It does not connect to any AI service.</p></div>
+        <h3>How the decision works</h3>
+        <p class="small">1. Occasional use, rarely hitting limits, mostly short questions: <b>$0 is plenty</b>.</p>
+        <p class="small">2. Sometimes hitting limits: try waiting for the limit to reset, another free tool, or a lower-cost plan before a plan around $20.</p>
+        <p class="small">3. Often hitting limits and regularly doing heavier file, research, voice, or work tasks: <b>one paid plan around $20 a month can pay off</b>, if it fits your budget.</p>
+        <p class="small">4. Pay for <b>one</b> plan first. Add another only if it does a job the first one cannot.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="tab-audit" class="hidden">
+    <div class="toolbar">
+      <b>Load a practice audit:</b>
+      <button class="preset" id="preset-stack">Colin pays for three plans</button>
+      <button class="preset" id="preset-one">Colin keeps one plan</button>
+      <button id="add-row">Add a plan</button>
+    </div>
+    <div class="layout">
+      <div class="panel">
+        <h2>Monthly Subscription Audit</h2>
+        <p class="small">List every AI plan you pay for. Mark whether you used it in the last month and whether another plan you pay for already does the same job.</p>
+        <div class="audit-row small" style="font-weight:700"><span>Service</span><span>Plan</span><span>US$/month</span><span>Used last month?</span><span></span></div>
+        <div id="audit-rows"></div>
+      </div>
+      <div class="panel">
+        <h2>Audit totals</h2>
+        <div class="kpis">
+          <div class="kpi"><span>Paid plans</span><b id="kpi-count">0</b></div>
+          <div class="kpi"><span>Per month</span><b id="kpi-month">$0.00</b></div>
+          <div class="kpi"><span>Per year</span><b id="kpi-year">$0.00</b></div>
+        </div>
+        <div id="audit-verdict">Add your plans to see the totals.</div>
+        <h3>Avoiding subscription creep</h3>
+        <p class="small">Subscription creep happens when several similar paid plans renew quietly. Keep the one plan you actually use. Before a free trial ends, set a reminder and cancel if you do not need it. Check renewal dates before cancelling an annual plan.</p>
+        <button id="download-audit">Download my audit</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="tab-ai" class="hidden">
+    <div class="toolbar">
+      <b>Recorded example:</b>
+      <button class="preset" id="ai-amara">Amara's usage notes</button>
+      <button class="preset" id="ai-colin">Colin's usage notes</button>
+    </div>
+    <div class="ai-grid">
+      <div class="panel"><h2>Prompt sent (no personal details)</h2><pre id="ai-prompt"></pre></div>
+      <div class="panel"><h2>Recorded AI answer</h2><pre id="ai-answer"></pre></div>
+    </div>
+    <p class="small" style="margin-top:10px">These answers were recorded earlier through the xAI API and saved in ai-budget-advice-outputs.md. This page does not contact an AI service. AI can be wrong about prices, so check the official pricing page yourself.</p>
+  </section>
+</main>
+<footer>Lesson 43 resources · Emmanuel Corels Academy · All practice profiles are fictional. Nothing you type here is sent anywhere or saved after you close the page.</footer>
+<script>
+const AI = [{"id": "amara", "title": "Amara's usage notes", "prompt": "Here is a price list.\nTypical official public prices checked on 26 December 2026 (US dollars, before tax; prices change):\n- ChatGPT: Free $0; Go $8/month; Plus $20/month; Pro from $100/month.\n- Claude: Free $0; Pro $20/month billed monthly or $17/month billed annually.\n- Gemini: Free $0; Google AI Plus $4.99/month; Google AI Pro $19.99/month.\n- Grok: Free $0 with limited chat requests; Plus $8/month; Premium $30/month.\n- Perplexity: Free (Standard) $0; Pro $17/month when billed annually.\n- Ollama: running models locally on your own computer costs $0 with no subscription.\n\nUsage notes:\nFictional learner Amara uses AI about 2 days a week for recipes, letters, and weekend plans. She rarely uploads files and almost never reaches a free-plan limit. She pays for no AI plans and her monthly AI budget is $0. Should she stay on free plans or upgrade?\n\nGive a practical recommendation.", "answer": "Recommendation: Stay on free plans.\nWhy: Amara uses AI lightly 2 days a week for simple tasks, rarely hits limits, and has a strict $0 monthly budget.\nNext step: Continue with free tiers of ChatGPT, Claude or Gemini and revisit only if her usage increases significantly.", "model": "grok-4.20-0309-non-reasoning", "system_prompt": "You are a calm, practical assistant helping an everyday person decide between free and paid AI plans. Use ONLY the prices in the supplied price list and never invent prices, limits, or features. Recommend paying for at most one plan unless there is a clear separate need. Write plain text without Markdown, in at most 90 words, using exactly three lines that start with 'Recommendation:', 'Why:', and 'Next step:'.", "recorded_at_utc": "2026-12-26T18:33:02.449935+00:00", "response_id": "2acc3275-decf-90aa-93dc-e86862e99a13"}, {"id": "colin", "title": "Colin's usage notes", "prompt": "Here is a price list.\nTypical official public prices checked on 26 December 2026 (US dollars, before tax; prices change):\n- ChatGPT: Free $0; Go $8/month; Plus $20/month; Pro from $100/month.\n- Claude: Free $0; Pro $20/month billed monthly or $17/month billed annually.\n- Gemini: Free $0; Google AI Plus $4.99/month; Google AI Pro $19.99/month.\n- Grok: Free $0 with limited chat requests; Plus $8/month; Premium $30/month.\n- Perplexity: Free (Standard) $0; Pro $17/month when billed annually.\n- Ollama: running models locally on your own computer costs $0 with no subscription.\n\nUsage notes:\nFictional learner Colin uses AI 5 days a week for work reports, uploads long documents, and runs longer research. He often reaches free-plan limits before his work is finished. He currently pays for three plans: ChatGPT Plus at $20, Claude Pro at $20 billed monthly, and Google AI Pro at $19.99. Last month he used ChatGPT regularly but did not use the other two. His monthly AI budget is $25. What should he do?\n\nGive a practical recommendation.", "answer": "Recommendation: Cancel Claude Pro and Google AI Pro. Keep ChatGPT Plus.\nWhy: It fits his $25 budget, he actually uses it, and one paid plan is enough for his reports and research.\nNext step: Check renewal dates before cancelling the unused plans.", "model": "grok-4.20-0309-non-reasoning", "system_prompt": "You are a calm, practical assistant helping an everyday person decide between free and paid AI plans. Use ONLY the prices in the supplied price list and never invent prices, limits, or features. Do not claim that any plan removes usage limits; say the person should test it. Recommend paying for at most one plan unless there is a clear separate need. When cancelling, suggest checking renewal dates first. Write plain text without Markdown, in at most 90 words, using exactly three lines that start with 'Recommendation:', 'Why:', and 'Next step:'.", "recorded_at_utc": "2026-12-26T18:33:11.796513+00:00", "response_id": "090a21b7-f424-94d4-a796-83d1b7ca4f15"}];
+const $ = id => document.getElementById(id);
+const tabs = ["prices","decide","audit","ai"];
+function showTab(t){
+  tabs.forEach(x=>{$("tab-"+x).classList.toggle("hidden", x!==t); $("nav-"+x).classList.toggle("active", x===t);});
+  window.scrollTo(0,0);
+}
+tabs.forEach(t=>$("nav-"+t).onclick=()=>showTab(t));
+function highlight(svc){
+  document.querySelectorAll("#price-table tbody tr").forEach(r=>r.classList.toggle("hl", !!svc && r.dataset.svc===svc));
+}
+window.highlightPrice = highlight;
+
+const presets = {
+  amara:{days:"2",limits:"never",files:false,research:false,voice:false,work:false,budget:"0"},
+  colin:{days:"5",limits:"often",files:true,research:true,voice:false,work:true,budget:"25"},
+  sometimes:{days:"3",limits:"sometimes",files:true,research:false,voice:false,work:false,budget:"10"}
+};
+function loadPreset(name){
+  const p=presets[name];
+  $("days").value=p.days;$("limits").value=p.limits;
+  $("need-files").checked=p.files;$("need-research").checked=p.research;$("need-voice").checked=p.voice;$("need-work").checked=p.work;
+  $("budget").value=p.budget;
+  document.querySelectorAll("#tab-decide .preset").forEach(b=>b.classList.toggle("active", b.id==="preset-"+name));
+  decide();
+}
+function decide(){
+  const days=+$("days").value, limits=$("limits").value, budget=parseFloat($("budget").value)||0;
+  const needs=[["need-files","long files"],["need-research","research reports"],["need-voice","voice conversations"],["need-work","work deadlines"]].filter(x=>$(x[0]).checked).map(x=>x[1]);
+  const heavy = needs.length>0;
+  const d=$("decision"); d.className="";
+  let title, text, extra="";
+  if(limits==="often" && (heavy || days>=4)){
+    if(budget>=20){
+      d.classList.add("paid");
+      title="One paid plan around $20 a month can pay off";
+      text="You often hit free limits"+(needs.length?" and regularly use AI for "+needs.join(", "):"")+". Try ONE everyday paid plan for a month, such as ChatGPT Plus ($20), Claude Pro ($20 billed monthly), or Google AI Pro ($19.99). Keep it only if it clearly saves time or finishes work the free plan blocked.";
+    }else{
+      d.classList.add("mid");
+      title="You hit limits often, but a $20 plan is above your budget";
+      text="Compare lower-cost plans such as Google AI Plus ($4.99), ChatGPT Go ($8), or Grok Plus ($8), or use another free tool when one free plan runs out. Do not pay more than your budget allows.";
+    }
+  }else if(limits==="sometimes" || (limits==="often")){
+    d.classList.add("mid");
+    title="Not yet: try free options or a lower-cost plan first";
+    text="You sometimes reach a limit. Wait for the limit to reset, split long tasks, or use a second free tool. If that still blocks you, compare lower-cost plans such as Google AI Plus ($4.99), ChatGPT Go ($8), or Grok Plus ($8) before paying around $20.";
+  }else{
+    d.classList.add("free");
+    title="$0 is plenty for now";
+    text="You rarely hit a free-plan limit"+(days<=3?" and you use AI only a few days a week":"")+". Free plans can handle everyday questions, drafts, and simple planning. Stay on $0 and review again if your usage changes.";
+  }
+  if(budget===0 && d.classList.contains("paid")) extra=" Your budget is $0, so stay free for now.";
+  $("decision-title").textContent=title;
+  $("decision-text").textContent=text+extra+" Check live pricing before you pay.";
+  return title;
+}
+$("calc").onclick=decide;
+$("preset-amara").onclick=()=>loadPreset("amara");
+$("preset-colin").onclick=()=>loadPreset("colin");
+$("preset-sometimes").onclick=()=>loadPreset("sometimes");
+
+const planOptions = [
+  ["ChatGPT Plus",20],["ChatGPT Go",8],["Claude Pro (monthly)",20],["Claude Pro (annual, per month)",17],
+  ["Google AI Pro",19.99],["Google AI Plus",4.99],["Grok Plus",8],["Grok Premium",30],
+  ["Perplexity Pro (annual, per month)",17],["Other paid plan",0]
+];
+let rows=[];
+function money(n){return "$"+n.toFixed(2);}
+function renderRows(){
+  const box=$("audit-rows"); box.innerHTML="";
+  rows.forEach((r,i)=>{
+    const div=document.createElement("div"); div.className="audit-row"; div.id="audit-row-"+i;
+    const svc=document.createElement("input"); svc.value=r.service; svc.setAttribute("aria-label","Service"); svc.oninput=()=>{r.service=svc.value;};
+    const plan=document.createElement("select"); plan.setAttribute("aria-label","Plan");
+    planOptions.forEach(p=>{const o=document.createElement("option");o.value=p[0];o.textContent=p[0];plan.appendChild(o);});
+    plan.value=r.plan; plan.onchange=()=>{r.plan=plan.value; const p=planOptions.find(x=>x[0]===plan.value); if(p && p[1]>0) r.cost=p[1]; renderRows(); audit();};
+    const cost=document.createElement("input"); cost.type="number"; cost.step="0.01"; cost.min="0"; cost.value=Number(r.cost).toFixed(2); cost.setAttribute("aria-label","Monthly cost"); cost.oninput=()=>{r.cost=parseFloat(cost.value)||0; audit();};
+    const used=document.createElement("select"); used.setAttribute("aria-label","Used last month");
+    ["Yes","No"].forEach(v=>{const o=document.createElement("option");o.value=v;o.textContent=v;used.appendChild(o);});
+    used.value=r.used; used.onchange=()=>{r.used=used.value; audit();};
+    const del=document.createElement("button"); del.textContent="Remove"; del.onclick=()=>{rows.splice(i,1); renderRows(); audit();};
+    div.append(svc,plan,cost,used,del); box.appendChild(div);
+  });
+}
+function audit(){
+  const paid=rows.filter(r=>r.cost>0);
+  const month=paid.reduce((s,r)=>s+r.cost,0);
+  $("kpi-count").textContent=paid.length;
+  $("kpi-month").textContent=money(month);
+  $("kpi-year").textContent=money(month*12);
+  const v=$("audit-verdict"); v.className="";
+  const unused=paid.filter(r=>r.used==="No");
+  if(paid.length>=2){
+    v.classList.add("warn");
+    const cheapestKeep = Math.max(...paid.map(r=>r.cost));
+    v.textContent="Subscription creep warning: you pay for "+paid.length+" AI plans, "+money(month)+" a month or "+money(month*12)+" a year. If one plan already covers your work, keeping one plan near $20 and cancelling the others could save about "+money(month-Math.min(...paid.map(r=>r.cost)))+" a month."+(unused.length?" "+unused.length+(unused.length===1?" paid plan was":" paid plans were")+" not used last month.":"");
+  }else if(paid.length===1){
+    v.classList.add("ok");
+    v.textContent="You pay for one AI plan, "+money(month)+" a month or "+money(month*12)+" a year."+(unused.length?" You did not use it last month, so consider cancelling it.":" Keep it only while it clearly earns its cost.");
+  }else{
+    v.classList.add("ok");
+    v.textContent="You pay for no AI plans. Your AI cost is $0.00 a month.";
+  }
+  return {count:paid.length, month, year:month*12};
+}
+function loadAudit(kind){
+  if(kind==="stack") rows=[
+    {service:"ChatGPT",plan:"ChatGPT Plus",cost:20,used:"Yes"},
+    {service:"Claude",plan:"Claude Pro (monthly)",cost:20,used:"No"},
+    {service:"Gemini",plan:"Google AI Pro",cost:19.99,used:"No"}];
+  else rows=[{service:"ChatGPT",plan:"ChatGPT Plus",cost:20,used:"Yes"}];
+  $("preset-stack").classList.toggle("active",kind==="stack");
+  $("preset-one").classList.toggle("active",kind==="one");
+  renderRows(); audit();
+}
+$("preset-stack").onclick=()=>loadAudit("stack");
+$("preset-one").onclick=()=>loadAudit("one");
+$("add-row").onclick=()=>{rows.push({service:"",plan:"Other paid plan",cost:0,used:"Yes"}); renderRows(); audit();};
+$("download-audit").onclick=()=>{
+  const a=audit();
+  const lines=["Monthly Subscription Audit","",...rows.map(r=>r.service+" | "+r.plan+" | "+money(r.cost)+" | used last month: "+r.used),"","Paid plans: "+a.count,"Per month: "+money(a.month),"Per year: "+money(a.year),"",$("audit-verdict").textContent];
+  const blob=new Blob([lines.join("\n")],{type:"text/plain"});
+  const link=document.createElement("a"); link.href=URL.createObjectURL(blob); link.download="my-ai-subscription-audit.txt"; link.click();
+};
+function showAI(which){
+  const r=AI.find(x=>x.id===which)||AI[0];
+  $("ai-prompt").textContent=r.prompt;
+  $("ai-answer").textContent=r.answer;
+  $("ai-amara").classList.toggle("active",which==="amara");
+  $("ai-colin").classList.toggle("active",which==="colin");
+}
+$("ai-amara").onclick=()=>showAI("amara");
+$("ai-colin").onclick=()=>showAI("colin");
+$("reset").onclick=()=>{
+  document.querySelectorAll("#tab-decide .preset, #tab-audit .preset").forEach(b=>b.classList.remove("active"));
+  $("days").value="1";$("limits").value="never";
+  ["need-files","need-research","need-voice","need-work"].forEach(i=>$(i).checked=false);
+  $("budget").value="0";
+  $("decision").className="";$("decision-title").textContent="Choose your usage, then select “Show my recommendation”.";
+  $("decision-text").textContent="This calculator gives a practical starting point. It does not connect to any AI service.";
+  rows=[];renderRows();audit();highlight(null);showTab("prices");
+};
+window.calcState=()=>({title:$("decision-title").textContent,text:$("decision-text").textContent,count:$("kpi-count").textContent,month:$("kpi-month").textContent,year:$("kpi-year").textContent,verdict:$("audit-verdict").textContent});
+renderRows(); audit(); showAI("amara");
+</script>
+</body>
+</html>
