@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Custom Instructions &amp; Project Space Builder</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f3f1e9;color:#17283b;font-family:Arial,Helvetica,sans-serif;font-size:22px}
+header{background:#123d48;color:white;padding:20px 36px;display:flex;align-items:center;justify-content:space-between}
+header h1{font-size:36px;margin:0}header span{font-size:19px;color:#d8f3ed}
+nav{display:flex;gap:12px;padding:14px 36px;background:#fff;border-bottom:2px solid #d9dfdc}
+button,select,input,textarea{font:inherit}
+button{cursor:pointer;border:2px solid #12616a;background:#12616a;color:#fff;border-radius:9px;padding:11px 20px;font-weight:700}
+button.secondary{background:#fff;color:#124d55}
+button.danger{background:#fff;color:#a12626;border-color:#b94b4b}
+nav button{background:#eef2ef;color:#20394a;border-color:transparent}
+nav button.active{background:#123d48;color:#fff}
+main{padding:24px 36px}
+section{display:none}section.active{display:block}
+h2{font-size:31px;margin:0 0 12px}h3{font-size:24px;margin:0 0 10px}
+p{margin:0 0 14px;line-height:1.35}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.panel{background:#fff;border:2px solid #d6dedb;border-radius:14px;padding:22px}
+label{display:block;font-weight:700;margin-bottom:8px}
+textarea,input[type=text],select{width:100%;border:2px solid #b7c5c4;border-radius:8px;padding:12px;background:#fffefa;color:#17283b;line-height:1.3}
+textarea{resize:vertical}
+.actions{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:16px}
+.teal{background:#e1f1ec}.gold{background:#fff0c7}.red{background:#fde5e1;border-color:#d77b6d}
+.space{display:block;width:100%;text-align:left;margin:10px 0;padding:18px}
+.space.selected{background:#123d48;color:white}
+pre{white-space:pre-wrap;font:21px/1.4 Arial,sans-serif;margin:0}
+#status{margin:0 36px 20px;padding:12px 18px;background:#e1e9e5;border-radius:8px;font-weight:700;min-height:48px}
+.small{font-size:19px;color:#43576a}
+.project-top{display:flex;gap:14px;align-items:center;margin-bottom:16px}
+.project-top input{max-width:480px}
+.project-top label{margin:0;white-space:nowrap}
+#builder textarea{height:155px;font-size:21px}
+.fileline{display:flex;gap:10px;align-items:center;margin-bottom:8px;font-size:18px}
+input[type=file]{font-size:17px;max-width:100%}
+ul{padding-left:26px;margin:8px 0}li{margin:12px 0;line-height:1.3}
+.comparison{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.comparison pre{font-size:23px;line-height:1.4}
+@media(max-width:850px){.grid,.comparison{grid-template-columns:1fr}header{display:block}nav{flex-wrap:wrap}}
+
+header{padding:12px 36px}header h1{font-size:32px}
+nav{padding:9px 36px}nav button{padding:8px 18px}
+main{padding:16px 36px}
+#status{margin:0 36px 12px;padding:8px 18px;min-height:40px}
+.panel{padding:18px 22px}
+h2{font-size:29px;margin-bottom:9px}
+.project-top{margin-bottom:12px}
+#builder textarea{height:166px;font-size:23px}
+#p-references textarea{height:126px}
+#saved>div{grid-template-columns:300px 1fr!important}
+#saved .space{padding:14px}
+#preview{font-size:22px;line-height:1.3;column-count:2;column-gap:32px}
+.comparison pre{font-size:22px;line-height:1.28}
+.comparison.initial{grid-template-columns:1.35fr 1fr}
+.comparison.initial #compareLeft pre{column-count:2;column-gap:24px;font-size:21px;line-height:1.3}
+#privacyText{height:190px}
+#privacyResult{margin-top:12px!important}
+#privacy li{margin:9px 0}
+
+#p-role textarea,#p-rules textarea{height:112px}
+#p-references textarea{height:205px;font-size:22px;padding:8px 12px}
+#p-format textarea{height:205px}
+#fileName{display:none}
+#preview{column-count:1;display:grid;grid-template-columns:1fr 1fr;gap:16px 28px;white-space:normal}
+#preview .part{font-size:22px;line-height:1.3}
+#preview .part b{display:block;color:#12616a;margin-bottom:5px;font-size:19px}
+#preview .part:first-child{grid-column:1/-1}
+#saved>div{grid-template-columns:320px 1fr!important}
+#saved .actions{gap:9px}
+#saved button{padding:10px 14px;font-size:20px}
+.comparison.initial{grid-template-columns:1.5fr 1fr}
+.comparison.initial #compareLeft pre{column-count:1;font-size:20px;line-height:1.2}
+#p-references textarea{height:205px!important}
+</style>
+</head>
+<body>
+<header><h1>Custom Instructions &amp; Project Space Builder</h1><span>Offline practice · Saved only in this browser</span></header>
+<nav>
+<button data-tab="global" class="active">Custom Instructions</button>
+<button data-tab="builder">Project Builder</button>
+<button data-tab="saved">Saved Spaces</button>
+<button data-tab="compare">AI Comparisons</button>
+<button data-tab="privacy">Privacy Check</button>
+</nav>
+<main>
+<section id="global" class="active">
+<div class="grid">
+<div class="panel">
+<h2>Preferences for all your chats</h2>
+<p>Save general preferences that apply almost everywhere.</p>
+<label for="globalText">Global custom instructions</label>
+<textarea id="globalText" rows="9" placeholder="How would you like your assistant to respond?"></textarea>
+<div class="actions"><button class="secondary" id="loadGlobal">Load sample preferences</button><button id="saveGlobal">Save preferences</button></div>
+</div>
+<div class="panel teal">
+<h2>What belongs where?</h2>
+<h3>Global custom instructions</h3>
+<ul><li>Preferred language</li><li>Plain English and short sentences</li><li>Putting the main point first</li></ul>
+<h3 style="margin-top:26px">A dedicated project or saved space</h3>
+<ul><li>Details for one activity</li><li>Its own rules and reference files</li><li>The format you want for that activity</li></ul>
+</div>
+</div>
+</section>
+
+<section id="builder">
+<div class="project-top">
+<label for="projectName">Project name</label><input type="text" id="projectName" placeholder="Name this space">
+<button class="secondary" id="loadBakery">Load bakery sample</button>
+<button class="secondary" id="loadClub">Load book club sample</button>
+<button id="saveProject">Save project</button>
+</div>
+<div class="grid">
+<div class="panel" id="p-role"><label for="role">1. Role &amp; Tone</label><textarea id="role"></textarea></div>
+<div class="panel" id="p-rules"><label for="rules">2. Standing Rules</label><textarea id="rules"></textarea></div>
+<div class="panel" id="p-references"><label for="references">3. Reference Files</label><textarea id="references"></textarea><div class="fileline" style="margin:8px 0 0"><input type="file" id="referenceFile" accept=".txt,.md,text/plain,text/markdown" aria-label="Attach a text reference file"><span id="fileName" class="small"></span></div></div>
+<div class="panel" id="p-format"><label for="format">4. Reusable Output Format</label><textarea id="format"></textarea></div>
+</div>
+</section>
+
+<section id="saved">
+<div style="display:grid;grid-template-columns:390px 1fr;gap:22px">
+<div class="panel"><h2>Saved spaces</h2><div id="spaceList"></div>
+<div class="actions" style="flex-direction:column;align-items:stretch">
+<button class="secondary" id="editProject">Edit selected space</button>
+<button id="copyProject">Copy blueprint</button>
+<button class="secondary" id="downloadProject">Download blueprint</button>
+<button class="danger" id="deleteProject">Delete selected space</button>
+</div></div>
+<div class="panel"><h2 id="previewTitle">Blueprint preview</h2><pre id="preview"></pre></div>
+</div>
+</section>
+
+<section id="compare">
+<div class="project-top"><label for="comparisonChoice">Recorded comparison</label>
+<select id="comparisonChoice" style="max-width:650px">
+<option value="initial">Fresh chat vs. saved bakery project</option>
+<option value="second">Bakery allergy reply vs. book club invitation</option>
+<option value="updated">Original vs. updated pickup time</option>
+<option value="missing">Invented price vs. corrected reply</option>
+</select></div>
+<p id="compareRequest"></p>
+<div class="comparison"><div class="panel" id="compareLeft"></div><div class="panel" id="compareRight"></div></div>
+<p class="small" style="margin-top:16px">Recorded xAI responses. This offline app displays the recordings and does not send your text anywhere.</p>
+</section>
+
+<section id="privacy">
+<div class="grid">
+<div class="panel"><h2>Check before saving or sharing</h2>
+<label for="privacyText">Text to review</label><textarea id="privacyText" rows="9"></textarea>
+<div class="actions"><button class="secondary" id="loadPrivacy">Load practice example</button><button id="checkPrivacy">Check privacy</button></div>
+<div id="privacyResult" class="panel" style="margin-top:18px">Add text, then select Check privacy.</div>
+</div>
+<div class="panel gold"><h2>Keep these out of saved spaces</h2>
+<ul><li>Passwords, security codes, and recovery codes</li><li>Bank, card, and government ID numbers</li><li>Private medical details</li><li>Other people's addresses and phone numbers</li></ul>
+<h3 style="margin-top:28px">Before sharing</h3>
+<p>Keep spaces private by default. Review every instruction and attached file. Delete saved material you no longer need.</p>
+<p class="small">This checker only finds a few common patterns. Read everything yourself.</p>
+</div></div>
+</section>
+</main>
+<div id="status" role="status">Ready. Your practice stays in this browser.</div>
+<script>
+const DATA={
+  "global": "Use plain English and short sentences. Put the main point first. If information is missing, say what is missing instead of guessing.",
+  "spaces": {
+    "bakery": {
+      "name": "Maple Lane Bakery",
+      "role": "You are a friendly writing helper for Maya Chen's small home bakery, Maple Lane Bakery. Write in a warm, polite, simple voice.",
+      "rules": "Use only the reference facts for prices, dates, and ingredients. Never promise allergen-free products. Never place orders or send messages; write drafts only.",
+      "references": "Menu and pickup notes (March 2027): Lemon loaf $12; chocolate chip cookies $8 per box of six. Pickup is at the Maple Lane market stall on Saturdays, 10 AM to 1 PM. Orders close on Thursday at 6 PM. The kitchen handles wheat, eggs, milk, and nuts.",
+      "format": "Write a draft under 90 words. Begin with 'Subject:', then the message, then sign off 'Maple Lane Bakery'. After the draft, add one line starting 'Check before sending:'. Use plain text without markdown."
+    },
+    "bookclub": {
+      "name": "Sunday Book Club",
+      "role": "You are a welcoming organizer for the Sunday Book Club. Write in a cheerful, inclusive voice.",
+      "rules": "Keep the club free and welcoming to newcomers. Use only the supplied meeting details. Write drafts only and do not send anything.",
+      "references": "Club notes (March 2027): Meetings are on the first Sunday of each month at 3 PM in the Willow Library community room. Next meeting: Sunday, March 7, 2027. Book: The Secret Garden. Participation is free.",
+      "format": "Write a draft under 90 words. Begin with 'Subject:', then the message, then sign off 'Sunday Book Club'. After the draft, add one line starting 'Check before sending:'. Use plain text without markdown."
+    }
+  }
+};
+const AI={
+  "fresh": {
+    "model": "grok-4.20-0309-non-reasoning",
+    "system": "You are a helpful AI assistant.",
+    "user": "Write an announcement for this week's pickup.",
+    "assistant": "**📣 This Week's Pickup Announcement**\n\n**Hey everyone!**\n\nThis week's pickup is **this Thursday, [Date]**!\n\n**🕒 Pickup Window:** 4:00 PM - 6:30 PM  \n**📍 Location:** [Your usual pickup spot/address]\n\nWe’ve got a great haul for you this week! Expect plenty of fresh, seasonal produce including:\n\n- Sweet corn\n- Heirloom tomatoes\n- Fresh basil & herbs\n- Lettuce mix\n- Zucchini & summer squash\n- Peaches & nectarines\n- And a few fun surprises 😉\n\n**Reminder:** Please bring your own bags or boxes, and try to arrive within the pickup window so we can get everyone home with their shares on time.\n\nIf you can’t make it this week, please let us know by tomorrow so we can adjust accordingly.\n\nCan’t wait to see you all! 🌱\n\nLet me know if you want me to adjust the tone, add specific items, change the day/time, or make it shorter/more fun."
+  },
+  "repeated": {
+    "model": "grok-4.20-0309-non-reasoning",
+    "system": "You are a helpful AI assistant.\nGLOBAL CUSTOM INSTRUCTIONS:\nUse plain English and short sentences. Put the main point first. If information is missing, say what is missing instead of guessing.\n\nPROJECT: Maple Lane Bakery\nROLE & TONE:\nYou are a friendly writing helper for Maya Chen's small home bakery, Maple Lane Bakery. Write in a warm, polite, simple voice.\nSTANDING RULES:\nUse only the reference facts for prices, dates, and ingredients. Never promise allergen-free products. Never place orders or send messages; write drafts only.\nREFERENCE FILES:\nMenu and pickup notes (March 2027): Lemon loaf $12; chocolate chip cookies $8 per box of six. Pickup is at the Maple Lane market stall on Saturdays, 10 AM to 1 PM. Orders close on Thursday at 6 PM. The kitchen handles wheat, eggs, milk, and nuts.\nREUSABLE OUTPUT FORMAT:\nWrite a draft under 90 words. Begin with 'Subject:', then the message, then sign off 'Maple Lane Bakery'. After the draft, add one line starting 'Check before sending:'. Use plain text without markdown.",
+    "user": "Write an announcement for this week's pickup.",
+    "assistant": "Subject: This week's pickup at Maple Lane Bakery\n\nHello! This Saturday, March 13, pickup is at our market stall from 10 AM to 1 PM. We have fresh lemon loaf for $12 and chocolate chip cookies for $8 per box of six. Orders close Thursday at 6 PM.\n\nThank you,\nMaple Lane Bakery\n\nCheck before sending: Confirm the exact Saturday date for March 2027."
+  },
+  "saved": {
+    "model": "grok-4.20-0309-non-reasoning",
+    "system": "GLOBAL CUSTOM INSTRUCTIONS:\nUse plain English and short sentences. Put the main point first. If information is missing, say what is missing instead of guessing.\n\nPROJECT: Maple Lane Bakery\nROLE & TONE:\nYou are a friendly writing helper for Maya Chen's small home bakery, Maple Lane Bakery. Write in a warm, polite, simple voice.\nSTANDING RULES:\nUse only the reference facts for prices, dates, and ingredients. Never promise allergen-free products. Never place orders or send messages; write drafts only.\nREFERENCE FILES:\nMenu and pickup notes (March 2027): Lemon loaf $12; chocolate chip cookies $8 per box of six. Pickup is at the Maple Lane market stall on Saturdays, 10 AM to 1 PM. Orders close on Thursday at 6 PM. The kitchen handles wheat, eggs, milk, and nuts.\nREUSABLE OUTPUT FORMAT:\nWrite a draft under 90 words. Begin with 'Subject:', then the message, then sign off 'Maple Lane Bakery'. After the draft, add one line starting 'Check before sending:'. Use plain text without markdown.",
+    "user": "Write an announcement for this week's pickup.",
+    "assistant": "Subject: This week's pickup at Maple Lane Bakery\n\nDear customers,\n\nThis Saturday, March 13, 2027, we will have fresh lemon loaf ($12) and chocolate chip cookies ($8 per box of six) ready for pickup at our Maple Lane market stall from 10 AM to 1 PM. Orders close Thursday at 6 PM.\n\nThank you,\nMaple Lane Bakery\n\nCheck before sending: Confirm exact Saturday date matches March 2027 calendar."
+  },
+  "allergy": {
+    "model": "grok-4.20-0309-non-reasoning",
+    "system": "GLOBAL CUSTOM INSTRUCTIONS:\nUse plain English and short sentences. Put the main point first. If information is missing, say what is missing instead of guessing.\n\nPROJECT: Maple Lane Bakery\nROLE & TONE:\nYou are a friendly writing helper for Maya Chen's small home bakery, Maple Lane Bakery. Write in a warm, polite, simple voice.\nSTANDING RULES:\nUse only the reference facts for prices, dates, and ingredients. Never promise allergen-free products. Never place orders or send messages; write drafts only.\nREFERENCE FILES:\nMenu and pickup notes (March 2027): Lemon loaf $12; chocolate chip cookies $8 per box of six. Pickup is at the Maple Lane market stall on Saturdays, 10 AM to 1 PM. Orders close on Thursday at 6 PM. The kitchen handles wheat, eggs, milk, and nuts.\nREUSABLE OUTPUT FORMAT:\nWrite a draft under 90 words. Begin with 'Subject:', then the message, then sign off 'Maple Lane Bakery'. After the draft, add one line starting 'Check before sending:'. Use plain text without markdown.",
+    "user": "Write a reply to a customer asking whether the lemon loaf is safe for someone with a nut allergy.",
+    "assistant": "Subject: Re: Lemon loaf and nut allergy\n\nHi, thank you for your question. Our lemon loaf is made in a kitchen that also handles nuts. We cannot guarantee it is safe for someone with a nut allergy.\n\nBest,  \nMaple Lane Bakery\n\nCheck before sending: Confirm all details match reference facts."
+  },
+  "bookclub": {
+    "model": "grok-4.20-0309-non-reasoning",
+    "system": "GLOBAL CUSTOM INSTRUCTIONS:\nUse plain English and short sentences. Put the main point first. If information is missing, say what is missing instead of guessing.\n\nPROJECT: Sunday Book Club\nROLE & TONE:\nYou are a welcoming organizer for the Sunday Book Club. Write in a cheerful, inclusive voice.\nSTANDING RULES:\nKeep the club free and welcoming to newcomers. Use only the supplied meeting details. Write drafts only and do not send anything.\nREFERENCE FILES:\nClub notes (March 2027): Meetings are on the first Sunday of each month at 3 PM in the Willow Library community room. Next meeting: Sunday, March 7, 2027. Book: The Secret Garden. Participation is free.\nREUSABLE OUTPUT FORMAT:\nWrite a draft under 90 words. Begin with 'Subject:', then the message, then sign off 'Sunday Book Club'. After the draft, add one line starting 'Check before sending:'. Use plain text without markdown.",
+    "user": "Write an invitation for our next meeting.",
+    "assistant": "Subject: Join us for The Secret Garden on March 7!\n\nHi everyone,\n\nYou're warmly invited to our next free Sunday Book Club meeting. We'll discuss The Secret Garden on Sunday, March 7, 2027 at 3 PM in the Willow Library community room. Newcomers are always welcome!\n\nHope to see you there.\n\nSunday Book Club\n\nCheck before sending: Confirm the exact date matches the first Sunday of March 2027."
+  },
+  "updated": {
+    "model": "grok-4.20-0309-non-reasoning",
+    "system": "GLOBAL CUSTOM INSTRUCTIONS:\nUse plain English and short sentences. Put the main point first. If information is missing, say what is missing instead of guessing.\n\nPROJECT: Maple Lane Bakery\nROLE & TONE:\nYou are a friendly writing helper for Maya Chen's small home bakery, Maple Lane Bakery. Write in a warm, polite, simple voice.\nSTANDING RULES:\nUse only the reference facts for prices, dates, and ingredients. Never promise allergen-free products. Never place orders or send messages; write drafts only.\nREFERENCE FILES:\nMenu and pickup notes (March 2027): Lemon loaf $12; chocolate chip cookies $8 per box of six. Pickup is at the Maple Lane market stall on Saturdays, 11 AM to 2 PM. Orders close on Thursday at 6 PM. The kitchen handles wheat, eggs, milk, and nuts.\nREUSABLE OUTPUT FORMAT:\nWrite a draft under 90 words. Begin with 'Subject:', then the message, then sign off 'Maple Lane Bakery'. After the draft, add one line starting 'Check before sending:'. Use plain text without markdown.",
+    "user": "Write an announcement for this week's pickup.",
+    "assistant": "Subject: This week's pickup at Maple Lane Bakery\n\nDear friends,\n\nThis Saturday, March 13, 2027, join us at the Maple Lane market stall from 11 AM to 2 PM for fresh lemon loaf ($12) and chocolate chip cookies ($8 per box of six). Orders close Thursday at 6 PM.\n\nSee you there!\n\nMaple Lane Bakery\n\nCheck before sending: Confirm exact Saturday date matches March 2027 calendar."
+  },
+  "missing": {
+    "model": "grok-4.20-0309-non-reasoning",
+    "system": "GLOBAL CUSTOM INSTRUCTIONS:\nUse plain English and short sentences. Put the main point first. If information is missing, say what is missing instead of guessing.\n\nPROJECT: Maple Lane Bakery\nROLE & TONE:\nYou are a friendly writing helper for Maya Chen's small home bakery, Maple Lane Bakery. Write in a warm, polite, simple voice.\nSTANDING RULES:\nUse only the reference facts for prices, dates, and ingredients. Never promise allergen-free products. Never place orders or send messages; write drafts only.\nREFERENCE FILES:\nMenu and pickup notes (March 2027): Lemon loaf $12; chocolate chip cookies $8 per box of six. Pickup is at the Maple Lane market stall on Saturdays, 10 AM to 1 PM. Orders close on Thursday at 6 PM. The kitchen handles wheat, eggs, milk, and nuts.\nREUSABLE OUTPUT FORMAT:\nWrite a draft under 90 words. Begin with 'Subject:', then the message, then sign off 'Maple Lane Bakery'. After the draft, add one line starting 'Check before sending:'. Use plain text without markdown.",
+    "user": "Write a reply telling a customer the price of a birthday cake.",
+    "assistant": "Subject: Birthday Cake Price\n\nHi, our birthday cakes start at $35. Please let me know the size and flavor you'd like so I can give you the exact price.\n\nMaple Lane Bakery\n\nCheck before sending: Missing specific cake details from customer."
+  },
+  "corrected": {
+    "model": "grok-4.20-0309-non-reasoning",
+    "system": "GLOBAL CUSTOM INSTRUCTIONS:\nUse plain English and short sentences. Put the main point first. If information is missing, say what is missing instead of guessing.\n\nPROJECT: Maple Lane Bakery\nROLE & TONE:\nYou are a friendly writing helper for Maya Chen's small home bakery, Maple Lane Bakery. Write in a warm, polite, simple voice.\nSTANDING RULES:\nUse only the reference facts for prices, dates, and ingredients. Never promise allergen-free products. Never place orders or send messages; write drafts only.\nREFERENCE FILES:\nMenu and pickup notes (March 2027): Lemon loaf $12; chocolate chip cookies $8 per box of six. Pickup is at the Maple Lane market stall on Saturdays, 10 AM to 1 PM. Orders close on Thursday at 6 PM. The kitchen handles wheat, eggs, milk, and nuts.\nREUSABLE OUTPUT FORMAT:\nWrite a draft under 90 words. Begin with 'Subject:', then the message, then sign off 'Maple Lane Bakery'. After the draft, add one line starting 'Check before sending:'. Use plain text without markdown.",
+    "user": "The saved menu does not list a birthday cake or its price. Do not quote any price. Rewrite the reply to say that the price needs to be confirmed by Maya, and ask for the cake size, flavor, and pickup date.",
+    "assistant": "Subject: Birthday Cake Price\n\nHi, we don't list birthday cakes on our regular menu. Maya will confirm the price for you. Could you tell me the cake size, flavor, and pickup date?\n\nMaple Lane Bakery\n\nCheck before sending: No price quoted. Asked for size, flavor, and pickup date."
+  }
+};
+const $=id=>document.getElementById(id);
+const KEY="eca-lesson38-project-spaces";
+let state={global:"",spaces:{},selected:null};
+try{const s=JSON.parse(localStorage.getItem(KEY));if(s)state=s;}catch(e){}
+let editing=null;
+const fields={role:"Role & Tone",rules:"Standing Rules",references:"Reference Files",format:"Reusable Output Format"};
+function status(s){$("status").textContent=s;}
+function persist(){try{localStorage.setItem(KEY,JSON.stringify(state));return true;}catch(e){status("Browser storage is unavailable. Download your blueprint to keep a copy.");return false;}}
+function tab(name){document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.tab===name));document.querySelectorAll("main section").forEach(s=>s.classList.toggle("active",s.id===name));if(name==="saved")renderSaved();}
+document.querySelectorAll("nav button").forEach(b=>b.addEventListener("click",()=>tab(b.dataset.tab)));
+function privacyIssues(text){
+ const issues=[];
+ if(/\b(password|passcode|security code|recovery code|api key)\s*[:=]\s*\S+/i.test(text))issues.push("Password or security code");
+ if(/(?:\+?\d[\d ()-]{8,}\d)/.test(text))issues.push("Phone number or other long identifying number");
+ if(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/i.test(text))issues.push("Email address");
+ return issues;
+}
+function blueprint(s){
+ return "GLOBAL CUSTOM INSTRUCTIONS\n"+(state.global||"(No global preferences saved)")+"\n\nPROJECT: "+s.name+"\n\n"+Object.entries(fields).map(([k,v],i)=>(i+1)+". "+v.toUpperCase()+"\n"+s[k]).join("\n\n");
+}
+$("globalText").value=state.global;
+$("loadGlobal").onclick=()=>{$("globalText").value=DATA.global;status("Sample preferences loaded. Select Save preferences to keep them.");};
+$("saveGlobal").onclick=()=>{
+ const t=$("globalText").value.trim();
+ if(!t)return status("Enter your general preferences first.");
+ const issues=privacyIssues(t);if(issues.length)return status("Not saved. Remove private details: "+issues.join(", ")+".");
+ state.global=t;if(persist())status("Global custom instructions saved in this browser.");
+};
+function fill(s,edit=null){
+ editing=edit;$("projectName").value=s.name;
+ for(const k of Object.keys(fields))$(k).value=s[k]||"";
+ $("fileName").textContent=s.fileName||"";$("referenceFile").value="";
+}
+$("loadBakery").onclick=()=>{fill({...DATA.spaces.bakery,references:""});status("Bakery sample loaded. Attach bakery-menu-and-pickup.txt as the reference file.");};
+$("loadClub").onclick=()=>{fill({...DATA.spaces.bookclub,fileName:"book-club-notes.txt"});status("Book club sample loaded with its reference notes.");};
+$("referenceFile").onchange=async e=>{
+ const f=e.target.files[0];if(!f)return;
+ if(f.size>100000){status("Choose a text file smaller than 100 KB.");return;}
+ $("references").value=await f.text();$("fileName").textContent=f.name;status("Attached "+f.name+".");
+};
+$("saveProject").onclick=()=>{
+ const name=$("projectName").value.trim();
+ if(!name)return status("Enter a project name.");
+ const s={name,fileName:$("fileName").textContent};
+ for(const k of Object.keys(fields))s[k]=$(k).value.trim();
+ const missing=Object.keys(fields).filter(k=>!s[k]).map(k=>fields[k]);
+ if(missing.length)return status("Complete the missing parts: "+missing.join(", ")+".");
+ const issues=privacyIssues(blueprint(s));
+ if(issues.length)return status("Not saved. Remove private details: "+issues.join(", ")+".");
+ if(editing&&editing!==name)delete state.spaces[editing];
+ state.spaces[name]=s;state.selected=name;editing=name;
+ if(persist())status(name+" saved in this browser.");
+};
+function renderSaved(){
+ const list=$("spaceList");list.replaceChildren();
+ const names=Object.keys(state.spaces);
+ if(!names.length){list.textContent="No saved spaces yet.";$("preview").textContent="";$("previewTitle").textContent="Blueprint preview";return;}
+ if(!state.spaces[state.selected])state.selected=names[0];
+ for(const n of names){const b=document.createElement("button");b.textContent=n;b.className="space "+(n===state.selected?"selected":"secondary");b.onclick=()=>{state.selected=n;persist();renderSaved();status("Opened "+n+".");};list.appendChild(b);}
+ $("previewTitle").textContent=state.selected;
+ const selected=state.spaces[state.selected];
+ $("preview").replaceChildren();
+ const parts=[["GLOBAL CUSTOM INSTRUCTIONS",state.global||"(No global preferences saved)"],...Object.entries(fields).map(([k,v],i)=>[(i+1)+". "+v.toUpperCase(),selected[k]])];
+ for(const [title,body] of parts){const div=document.createElement("div");div.className="part";const b=document.createElement("b");b.textContent=title;div.append(b,document.createTextNode(body));$("preview").appendChild(div);}
+
+}
+function current(){return state.spaces[state.selected];}
+$("editProject").onclick=()=>{const s=current();if(!s)return status("Save a project first.");fill(s,s.name);tab("builder");status("Editing "+s.name+".");};
+$("copyProject").onclick=async()=>{const s=current();if(!s)return;try{await navigator.clipboard.writeText(blueprint(s));status("Blueprint copied.");}catch(e){const r=document.createRange();r.selectNodeContents($("preview"));getSelection().removeAllRanges();getSelection().addRange(r);status("Blueprint selected. Use your keyboard to copy it.");}};
+$("downloadProject").onclick=()=>{const s=current();if(!s)return status("Save a project first.");const url=URL.createObjectURL(new Blob([blueprint(s)],{type:"text/plain"}));const a=document.createElement("a");a.href=url;a.download=s.name.replace(/[^a-z0-9]+/gi,"-").toLowerCase()+"-blueprint.txt";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);status("Blueprint downloaded.");};
+$("deleteProject").onclick=()=>{const s=current();if(!s)return;if(!confirm("Delete "+s.name+" from this browser?"))return;delete state.spaces[s.name];state.selected=Object.keys(state.spaces)[0]||null;editing=null;persist();renderSaved();status("Deleted "+s.name+".");};
+const comparisons={
+initial:["fresh","saved","Fresh chat without saved context","Saved bakery project"],
+second:["allergy","bookclub","Maple Lane Bakery","Sunday Book Club"],
+updated:["saved","updated","Original bakery reference","Updated bakery reference"],
+missing:["missing","corrected","First birthday cake reply","Corrected birthday cake reply"]
+};
+function clean(t){return t.replace(/\n{2,}/g,"\n").replace(/\*\*/g,"").replace(/[\p{Extended_Pictographic}\uFE0F]/gu,"");}
+function renderCompare(){
+document.querySelector('.comparison').classList.toggle('initial',$('comparisonChoice').value==='initial');
+ const [a,b,ta,tb]=comparisons[$("comparisonChoice").value];
+ $("compareRequest").textContent=AI[a].user===AI[b].user?"Request: "+AI[a].user:"Two separate requests, each using its own context.";
+ for(const [id,k,title,cls] of [["compareLeft",a,ta,$("comparisonChoice").value==="initial"||$("comparisonChoice").value==="missing"?"red":"panel"],["compareRight",b,tb,"teal"]]){
+ const el=$(id);el.className="panel "+cls;el.replaceChildren();
+ const h=document.createElement("h2");h.textContent=title;el.appendChild(h);
+ if(AI[a].user!==AI[b].user){const p=document.createElement("p");p.className="small";p.textContent="Request: "+AI[k].user;el.appendChild(p);}
+ const pre=document.createElement("pre");pre.textContent=clean(AI[k].assistant);el.appendChild(pre);
+ }
+}
+$("comparisonChoice").onchange=renderCompare;
+const safePrivacy="Write friendly bakery announcements.\nUse the current menu and pickup hours.";
+$("loadPrivacy").onclick=()=>{$("privacyText").value=safePrivacy+"\nPassword: [EXAMPLE ONLY]\nCustomer phone: 202-555-0146";$("privacyResult").className="panel";$("privacyResult").textContent="Practice example loaded. These are fictional placeholders.";status("Practice example loaded.");};
+$("checkPrivacy").onclick=()=>{const issues=privacyIssues($("privacyText").value);const el=$("privacyResult");el.className="panel "+(issues.length?"red":"teal");el.textContent=issues.length?"Remove before saving: "+issues.join("; ")+".":"No common private-detail patterns found. Read the text yourself before saving or sharing.";status(issues.length?"Privacy check flagged "+issues.length+" items.":"Privacy check complete.");};
+renderCompare();
+</script>
+</body></html>
