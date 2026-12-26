@@ -1,0 +1,36 @@
+section,item_id,category_or_aisle,item_name,quantity,unit_price_usd,line_total_usd,days_until_expiry,notes
+monthly_food_spend,F01,Food & Dining,Unplanned Grocery Runs (4 weeks),4 weeks,,388.40,,Redacted 4-week total
+monthly_food_spend,F02,Food & Dining,Weeknight Takeout & Delivery,4 weeks,,194.60,,Redacted 4-week total
+monthly_food_spend,F03,Food & Dining,Coffee & Convenience Snacks,4 weeks,,67.00,,Redacted 4-week total
+recurring_leak,R01,Bills & Subs,Unused Streaming Bundle,monthly,22.99,22.99,,New rate $0.00 - Cancel unused bundle
+recurring_leak,R02,Bills & Subs,Duplicate Cloud Storage Tier,monthly,9.99,9.99,,New rate $0.00 - Downgrade to included free tier
+recurring_leak,R03,Bills & Subs,Home Internet Promo Roll-off,monthly,89.00,25.00,,New rate $64.00 - Apply polite retention script
+pantry_on_hand,P01,Protein,Chicken drumsticks,1.2 kg,,6.60,2,Already paid for - Cook Sunday (Cook 1)
+pantry_on_hand,P02,Produce,Fresh kale bunch,1 bunch,,2.49,2,Already paid for - Cook Sunday (Cook 1)
+pantry_on_hand,P03,Produce,Ripe plantains,3 count,,2.40,3,Already paid for - Roast Tuesday (Cook 2)
+pantry_on_hand,P04,Dairy,Plain Greek yogurt,500 g,,3.89,4,Already paid for - Overnight oats Mon-Thu
+pantry_on_hand,P05,Pantry,Jasmine rice,2.0 kg,,5.20,180,Already paid for - Base for Sun/Mon/Tue
+pantry_on_hand,P06,Pantry,Dried black beans,900 g,,3.10,180,Already paid for - Simmer Tuesday chili
+pantry_on_hand,P07,Pantry,Rolled oats,1.0 kg,,3.99,120,Already paid for - Daily breakfasts
+pantry_on_hand,P08,Pantry,"Olive oil, garlic, onions, cumin & paprika",Assorted,,7.13,90,Already paid for - Seasoning & roasting
+planned_buy,B01,Produce,Roma tomatoes,1.5 kg,2.98,4.47,,Planned 7-day shop
+planned_buy,B02,Produce,Bell peppers,4 count,1.15,4.60,,Planned 7-day shop
+planned_buy,B03,Produce,Carrots,1.0 kg,2.29,2.29,,Planned 7-day shop
+planned_buy,B04,Produce,Sweet potatoes,1.5 kg,2.60,3.90,,Planned 7-day shop
+planned_buy,B05,Produce,Apples,6 count,0.75,4.50,,Planned 7-day shop
+planned_buy,B06,Produce,Fresh cilantro & limes bundle,1 bundle,2.49,2.49,,Planned 7-day shop
+planned_buy,B07,Protein,Ground turkey,1.0 kg,7.99,7.99,,Planned 7-day shop
+planned_buy,B08,Protein,Large eggs (18-pack),1 carton,5.49,5.49,,Planned 7-day shop
+planned_buy,B09,Protein,Canned tuna in water,4 cans,1.65,6.60,,Planned 7-day shop
+planned_buy,B10,Dairy,Whole milk (2L),1 jug,3.89,3.89,,Planned 7-day shop
+planned_buy,B11,Dairy,Shredded mozzarella (300g),1 bag,4.49,4.49,,Planned 7-day shop
+planned_buy,B12,Bakery,Whole-wheat tortillas (10-pack),1 pack,3.49,3.49,,Planned 7-day shop
+planned_buy,B13,Bakery,Whole-grain sandwich loaf,1 loaf,3.29,3.29,,Planned 7-day shop
+planned_buy,B14,Canned & Pantry,Crushed tomatoes (796mL),2 cans,2.19,4.38,,Planned 7-day shop
+planned_buy,B15,Canned & Pantry,Peanut butter (500g),1 jar,3.99,3.99,,Planned 7-day shop
+planned_buy,B16,Canned & Pantry,Whole-wheat pasta (500g),1 box,1.89,1.89,,Planned 7-day shop
+planned_buy,B17,Frozen,Frozen broccoli florets (750g),1 bag,3.29,3.29,,Planned 7-day shop
+planned_buy,B18,Frozen,Frozen mixed berries (600g),1 bag,4.69,4.69,,Planned 7-day shop
+tempting_addon_trap,T01,Pantry Duplicate,Jasmine rice (2.0 kg),1,5.49,5.49,,Already have 2.0 kg in pantry (P05)
+tempting_addon_trap,T02,Fake Bulk Deal,Bulk 3-pack fresh spinach tubs,1,11.97,11.97,,Expires in 3 days while kale (P02) expires in 2 days
+tempting_addon_trap,T03,Forgotten Leak,Auto-renewing meal-kit delivery add-on,1,14.99,14.99,,Weekly recurring charge left active on card
