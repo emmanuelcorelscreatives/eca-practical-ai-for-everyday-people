@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Voice Session Planner &amp; Transcript Cleanup Lab — Lesson 37</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#eef2f3;color:#172b3d;font:20px/1.4 Arial,sans-serif}
+header{background:#123b46;color:white;padding:20px 42px 16px}
+h1{margin:0 0 6px;font-size:36px}h2{margin:0 0 12px;font-size:28px}h3{margin:0 0 8px;font-size:23px}
+header p{margin:0;color:#dcebed;font-size:18px}
+nav{display:flex;gap:10px;padding:12px 42px;background:#dce5e7;flex-wrap:wrap;align-items:center}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer;border:1px solid #17606b;background:#17606b;color:#fff;padding:9px 15px;border-radius:6px;font-weight:700}
+button.secondary{background:#fff;color:#164e59;border-color:#8ba5aa}
+nav button.active{background:#123b46;color:#fff;border-color:#123b46}
+main{padding:20px 42px 30px;max-width:1600px;margin:auto}
+section.panel{display:none}section.panel.active{display:block}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}
+.cols3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:start}
+.box{background:#fff;border:1px solid #cbd7da;border-radius:8px;padding:18px 22px;margin-bottom:16px}
+label{display:block;font-weight:700;margin:8px 0 5px}
+input[type=text],select,textarea{width:100%;padding:8px 11px;border:1px solid #9aadb2;border-radius:5px;background:#fff;color:#172b3d}
+textarea{min-height:150px;resize:vertical}
+.task{display:flex;gap:14px;align-items:flex-start;padding:9px 4px;border-bottom:1px solid #e0e7e8;font-weight:400;margin:0}
+.task input{width:24px;height:24px;flex:none;margin-top:2px;accent-color:#17606b}
+.task.done span{text-decoration:line-through;color:#526572}
+.zone{padding:13px 18px;border-left:7px solid;margin:10px 0;border-radius:4px}
+.green{background:#dcf4e7;border-color:#16845b}.yellow{background:#fff1c7;border-color:#c58b00}.red{background:#fde0e0;border-color:#c73535}
+.prompt{background:#0b1220;color:#e0f2fe;border:2px solid #38bdf8;border-radius:8px;padding:18px 20px;font:21px/1.5 "DejaVu Sans Mono",monospace;white-space:pre-wrap;min-height:190px}
+.clean{background:#f7fbf8;border:2px solid #16845b;border-radius:8px;padding:16px 18px;white-space:pre-wrap;min-height:190px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.muted{color:#425866;font-size:18px}
+.bar{height:22px;background:#d7e1e3;border-radius:11px;overflow:hidden;margin:8px 0}
+.bar div{height:100%;background:#16845b}
+.pill{display:inline-block;padding:4px 12px;border-radius:20px;background:#dce9e8;font-weight:700;margin:3px 4px 3px 0}
+.stat{font-size:30px;font-weight:800;color:#123b46}
+table{width:100%;border-collapse:collapse;background:#fff}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid #d7e1e3;vertical-align:top}
+th{background:#dce9e8}
+footer{padding:10px 42px 30px;color:#425866;font-size:17px}
+@media print{nav,.actions,button{display:none!important}section.panel{display:block!important}body{background:#fff}}
+</style>
+</head>
+<body>
+<header>
+<h1>Voice Session Planner &amp; Transcript Cleanup Lab</h1>
+<p>Lesson 37 — Hands-Free Voice Mode for Commutes, Brainstorming &amp; Language Practice · Works offline · No account needed</p>
+</header>
+<nav>
+<button id="tabPlan" class="active">Session planner</button>
+<button id="tabClean">Transcript cleanup</button>
+<button id="tabLang">Language practice</button>
+<button id="tabSafe">Safety &amp; privacy</button>
+<button id="tabNotes" class="secondary">My notes</button>
+<span id="status" class="muted" style="margin-left:auto"></span>
+</nav>
+<main>
+
+<section id="plan" class="panel active">
+<div class="cols">
+<div class="box">
+<h2>1. Plan the voice session</h2>
+<label for="useCase">Session type</label>
+<select id="useCase">
+<option value="brainstorm">Train brainstorm (passenger)</option>
+<option value="walk">Walking reflection</option>
+<option value="spanish">Spanish café roleplay</option>
+<option value="french">French hotel check-in roleplay</option>
+<option value="custom">Custom session</option>
+</select>
+<label for="role">Part 1 — Role</label>
+<input type="text" id="role">
+<label for="topic">Topic</label>
+<input type="text" id="topic">
+<label for="pace">Part 2 — Speaking pace and brevity</label>
+<select id="pace">
+<option value="calm">Calm pace, two or three short sentences</option>
+<option value="short">Very short replies, one or two sentences</option>
+<option value="slow">Slow and clear, one or two short sentences</option>
+</select>
+<label for="summary">Part 3 — End-of-session summary</label>
+<input type="text" id="summary">
+<div class="actions"><button id="buildPrompt">Build my voice prompt</button><button id="resetPlan" class="secondary">Reset planner</button></div>
+</div>
+<div class="box">
+<h2>Your 3-part voice prompt</h2>
+<div id="promptOut" class="prompt">Choose a session type, then select “Build my voice prompt”.</div>
+<div class="actions"><button id="copyPrompt" class="secondary">Copy prompt</button><button id="savePrompt" class="secondary">Save to my notes</button></div>
+<p class="muted">Say this prompt once at the start of the session. Say “wrap up” when you are finished.</p>
+<div id="formulaCheck"></div>
+</div>
+</div>
+</section>
+
+<section id="clean" class="panel">
+<div class="cols">
+<div class="box">
+<h2>2. Paste a voice transcript</h2>
+<textarea id="rawText" placeholder="Paste the transcript from your voice session here."></textarea>
+<div class="actions">
+<button id="loadSample" class="secondary">Load sample transcript</button>
+<button id="cleanBtn">Clean up transcript</button>
+</div>
+<h3 style="margin-top:16px">Cleanup checklist</h3>
+<label class="task"><input type="checkbox" id="optFiller" checked><span>Remove filler words (um, uh, ok so, lol)</span></label>
+<label class="task"><input type="checkbox" id="optMisheard" checked><span>Fix common misheard words</span></label>
+<label class="task"><input type="checkbox" id="optLines" checked><span>Split into short note lines</span></label>
+<label class="task"><input type="checkbox" id="optPrivate" checked><span>Flag possible private details</span></label>
+</div>
+<div class="box">
+<h2>Clean notes</h2>
+<div id="cleanOut" class="clean">Your cleaned notes will appear here.</div>
+<div class="cols3" style="margin-top:14px">
+<div><div class="muted">Words before</div><div class="stat" id="beforeCount">0</div></div>
+<div><div class="muted">Words after</div><div class="stat" id="afterCount">0</div></div>
+<div><div class="muted">Fillers removed</div><div class="stat" id="fillerCount">0</div></div>
+</div>
+<div id="privateFlags"></div>
+<div class="actions"><button id="saveClean" class="secondary">Save clean notes</button><button id="downloadClean" class="secondary">Download clean notes</button></div>
+<p class="muted">Always review cleaned notes yourself. Automatic cleanup can miss or change words.</p>
+</div>
+</div>
+</section>
+
+<section id="lang" class="panel">
+<h2>3. Language practice tracker</h2>
+<p class="muted">Tick each phrase after you have said it aloud and tried the gentle correction. Practice at home or quietly with earbuds, never while driving.</p>
+<div class="cols">
+<div class="box"><h3>Spanish café — Madrid</h3><div id="spanishList"></div><div id="spanishProgress" class="muted"></div></div>
+<div class="box"><h3>French hotel check-in — Paris</h3><div id="frenchList"></div><div id="frenchProgress" class="muted"></div></div>
+</div>
+<div class="box"><h3>Gentle correction rule</h3><p>Ask the assistant to correct only one mistake at a time, keep the correction short, and let you repeat the corrected phrase. Check important phrases with a teacher, phrasebook, or dictionary.</p></div>
+</section>
+
+<section id="safe" class="panel">
+<h2>4. Safety &amp; privacy checklist</h2>
+<div class="cols">
+<div class="box">
+<h3>Before you speak</h3>
+<div id="safeList"></div>
+<div class="bar"><div id="safeBar" style="width:0%"></div></div>
+<div id="safeProgress" class="muted"></div>
+</div>
+<div class="box">
+<div class="zone red"><strong>Driving:</strong> Never look at, tap, or hold a phone while driving. Set up voice mode before you start, or pull over safely. Hands-free is not distraction-free.</div>
+<div class="zone yellow"><strong>Walking:</strong> Keep your eyes on your surroundings and crossings. Stop if you need to focus on the conversation.</div>
+<div class="zone green"><strong>Public spaces:</strong> People nearby can hear you. Keep passwords, bank details, addresses, health details, and booking numbers out of spoken practice.</div>
+</div>
+</div>
+</section>
+
+<section id="notes" class="panel">
+<h2>My notes</h2>
+<div class="box"><h3>Saved voice prompt</h3><div id="savedPrompt" class="prompt">No prompt saved yet.</div></div>
+<div class="box"><h3>Saved clean notes</h3><div id="savedClean" class="clean">No clean notes saved yet.</div></div>
+<div class="actions"><button id="printLab" class="secondary">Print</button><button id="clearAll" class="secondary">Clear saved data</button></div>
+<p class="muted">Changes are saved only in this browser.</p>
+</section>
+
+</main>
+<footer>Emmanuel Corels · Emmanuel Corels Academy · Jordan Blake and the garden open day are fictional practice material.</footer>
+<script>
+const KEY="eca-lesson-37-voice-lab";
+const $=s=>document.querySelector(s);
+const PRESETS={
+ brainstorm:{role:"friendly brainstorming partner",topic:"a neighborhood community garden open day on Saturday, June 12, 2027",pace:"calm",summary:"the best three ideas, any decisions, and one next step"},
+ walk:{role:"calm thinking partner",topic:"choosing between a seed swap, a kids' planting station, and a short garden tour",pace:"short",summary:"which idea I seemed to prefer and one next step"},
+ spanish:{role:"patient Spanish conversation partner and café waiter in Madrid",topic:"ordering at a café",pace:"slow",summary:"in English, three useful phrases I practiced and one mistake to review"},
+ french:{role:"patient French conversation partner and hotel receptionist in Paris",topic:"checking in at a hotel",pace:"slow",summary:"in English, three useful phrases I practiced and one mistake to review"},
+ custom:{role:"",topic:"",pace:"calm",summary:"the main ideas, any decisions, and one next step"}
+};
+const PACE={calm:"Speak at a calm pace. Keep each reply to two or three short sentences, and ask me one question at a time.",short:"I'm walking, so keep every reply very short: one or two sentences. Ask me one simple question at a time.",slow:"Speak slowly and clearly, and keep each reply to one or two short sentences."};
+const SAMPLE="ok so um garden open day ideas maybe a seed swap and kids planting station and uh rain plan tent or community hall and I like the seed shop and the kids planting station let's go with those two and next step sketch a simple schedule for the day lol";
+const PHRASES={
+ spanish:[["Hola, buenos días.","Hello, good morning."],["Un café con leche, por favor.","A coffee with milk, please."],["¿Me trae la cuenta, por favor?","Could you bring me the bill, please?"],["Muchas gracias.","Thank you very much."]],
+ french:[["Bonjour, j'ai une réservation.","Hello, I have a reservation."],["À quelle heure est le petit-déjeuner ?","What time is breakfast?"],["Quel est le mot de passe du Wi-Fi ?","What is the Wi-Fi password?"],["Merci beaucoup.","Thank you very much."]]
+};
+const SAFE=["I am not driving, or I set up voice mode before driving and will not touch the phone","I will keep my eyes on my surroundings while walking","I will not say passwords, bank details, addresses, health details, or booking numbers out loud","I chose a “wrap up” phrase so I leave with a summary","I will review the transcript before saving or sharing it"];
+function defaults(){return {useCase:"brainstorm",role:PRESETS.brainstorm.role,topic:PRESETS.brainstorm.topic,pace:"calm",summary:PRESETS.brainstorm.summary,prompt:"",raw:"",clean:"",savedPrompt:"",savedClean:"",spanish:[false,false,false,false],french:[false,false,false,false],safe:[false,false,false,false,false],opts:{filler:true,misheard:true,lines:true,priv:true}};}
+let state;
+try{state=Object.assign(defaults(),JSON.parse(localStorage.getItem(KEY))||{});}catch(e){state=defaults();}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state));$("#status").textContent="Saved in this browser";}catch(e){$("#status").textContent="Saving unavailable; download your notes";}}
+
+function showTab(id,btn){
+ document.querySelectorAll("section.panel").forEach(p=>p.classList.remove("active"));
+ document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
+ $("#"+id).classList.add("active"); btn.classList.add("active"); window.scrollTo(0,0);
+ renderNotes();
+}
+$("#tabPlan").onclick=()=>showTab("plan",$("#tabPlan"));
+$("#tabClean").onclick=()=>showTab("clean",$("#tabClean"));
+$("#tabLang").onclick=()=>showTab("lang",$("#tabLang"));
+$("#tabSafe").onclick=()=>showTab("safe",$("#tabSafe"));
+$("#tabNotes").onclick=()=>showTab("notes",$("#tabNotes"));
+
+function applyPreset(k){const p=PRESETS[k];state.useCase=k;state.role=p.role;state.topic=p.topic;state.pace=p.pace;state.summary=p.summary;fillPlan();}
+function fillPlan(){$("#useCase").value=state.useCase;$("#role").value=state.role;$("#topic").value=state.topic;$("#pace").value=state.pace;$("#summary").value=state.summary;if(state.prompt)$("#promptOut").textContent=state.prompt;checkFormula();}
+$("#useCase").onchange=e=>{applyPreset(e.target.value);save();};
+["role","topic","pace","summary"].forEach(id=>$("#"+id).oninput=e=>{state[id]=e.target.value;checkFormula();save();});
+function buildPrompt(){
+ const role=state.role.trim()||"[role]", topic=state.topic.trim();
+ let first="Be my "+role+(topic?" for "+topic:"")+".";
+ if(state.useCase==="spanish") first="Be my "+role+". You are the waiter, and I am the customer.";
+ if(state.useCase==="french") first="Be my "+role+". You are the receptionist, and I am the guest.";
+ let second=PACE[state.pace];
+ if(state.useCase==="spanish"||state.useCase==="french") second+=" If I make a mistake, gently give me the corrected phrase, then let me try again.";
+ const third='When I say "wrap up", give me a short summary: '+(state.summary.trim()||"the main ideas and one next step")+".";
+ state.prompt=first+"\n"+second+"\n"+third;
+ $("#promptOut").textContent=state.prompt; checkFormula(); save();
+}
+function checkFormula(){
+ const parts=[state.role.trim()?"Role":"", (state.pace?"Pace and brevity":""), state.summary.trim()?"End-of-session summary":""].filter(Boolean);
+ $("#formulaCheck").innerHTML='<p class="muted">Formula parts filled in: '+parts.length+' of 3</p>'+["Role","Pace and brevity","End-of-session summary"].map(p=>'<span class="pill">'+(parts.includes(p)?"✓ ":"○ ")+p+'</span>').join("");
+}
+$("#buildPrompt").onclick=buildPrompt;
+$("#resetPlan").onclick=()=>{applyPreset("brainstorm");state.prompt="";$("#promptOut").textContent="Choose a session type, then select “Build my voice prompt”.";save();};
+$("#copyPrompt").onclick=async()=>{try{await navigator.clipboard.writeText(state.prompt||"");$("#status").textContent="Prompt copied";}catch(e){$("#status").textContent="Select the prompt text and copy it";}};
+$("#savePrompt").onclick=()=>{state.savedPrompt=state.prompt;save();$("#status").textContent="Prompt saved to my notes";};
+
+const FILLERS=[/\bok so\b/gi,/\bum+\b/gi,/\buh+\b/gi,/\ber+m?\b/gi,/\blol\b/gi,/\byou know\b/gi,/\blike,/gi];
+const MISHEARD=[[/\bseed shop\b/gi,"seed swap"],[/\bkid's\b/gi,"kids'"],[/\brainplant\b/gi,"rain plan"]];
+const PRIVATE=[/\b\d{3}[- ]?\d{3}[- ]?\d{4}\b/g,/\bpassword\b/gi,/\b\d{12,19}\b/g,/\bpin\b/gi];
+function words(t){return (t.trim().match(/\S+/g)||[]).length;}
+function cleanTranscript(){
+ let t=$("#rawText").value; state.raw=t;
+ const before=words(t); let removed=0;
+ if($("#optFiller").checked){FILLERS.forEach(r=>{t=t.replace(r,m=>{removed++;return " ";});});}
+ if($("#optMisheard").checked){MISHEARD.forEach(([r,w])=>{t=t.replace(r,w);});}
+ t=t.replace(/\s+/g," ").replace(/\s+([,.])/g,"$1").trim();
+ let lines=[t];
+ if($("#optLines").checked){
+  lines=t.split(/\s+(?:and|then)\s+(?=(?:next step|I like|let's|rain plan|kids|maybe))|\s+(?=next step)/i).map(s=>s.trim()).filter(Boolean);
+ }
+ let out=lines.map(s=>"• "+s.charAt(0).toUpperCase()+s.slice(1)).join("\n");
+ const flags=[];
+ if($("#optPrivate").checked){PRIVATE.forEach(r=>{const m=t.match(r);if(m)flags.push(...m);});}
+ state.clean=out;
+ $("#cleanOut").textContent=out||"Your cleaned notes will appear here.";
+ $("#beforeCount").textContent=before; $("#afterCount").textContent=words(out.replace(/•/g,"")); $("#fillerCount").textContent=removed;
+ $("#privateFlags").innerHTML=flags.length?'<div class="zone red">Possible private details found: '+flags.join(", ")+'. Remove them before sharing.</div>':'<div class="zone green">No obvious private details found. Still review the notes yourself.</div>';
+ save();
+}
+$("#cleanBtn").onclick=cleanTranscript;
+$("#loadSample").onclick=()=>{$("#rawText").value=SAMPLE;state.raw=SAMPLE;save();};
+$("#rawText").oninput=e=>{state.raw=e.target.value;};
+["optFiller","optMisheard","optLines","optPrivate"].forEach((id,i)=>{const k=["filler","misheard","lines","priv"][i];$("#"+id).onchange=e=>{state.opts[k]=e.target.checked;save();};});
+$("#saveClean").onclick=()=>{state.savedClean=state.clean;save();$("#status").textContent="Clean notes saved";};
+$("#downloadClean").onclick=()=>{const b=new Blob([state.clean||""],{type:"text/plain"});const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="lesson-37-clean-notes.txt";a.click();};
+
+function renderLang(){
+ ["spanish","french"].forEach(l=>{
+  $("#"+l+"List").innerHTML=PHRASES[l].map((p,i)=>'<label class="task'+(state[l][i]?" done":"")+'"><input type="checkbox" id="'+l+'-'+i+'"'+(state[l][i]?" checked":"")+'><span><strong>'+p[0]+'</strong> — '+p[1]+'</span></label>').join("");
+  PHRASES[l].forEach((p,i)=>{$("#"+l+"-"+i).onchange=e=>{state[l][i]=e.target.checked;save();renderLang();};});
+  $("#"+l+"Progress").textContent=state[l].filter(Boolean).length+" of "+PHRASES[l].length+" phrases practiced";
+ });
+}
+function renderSafe(){
+ $("#safeList").innerHTML=SAFE.map((s,i)=>'<label class="task'+(state.safe[i]?" done":"")+'"><input type="checkbox" id="safe-'+i+'"'+(state.safe[i]?" checked":"")+'><span>'+s+'</span></label>').join("");
+ SAFE.forEach((s,i)=>{$("#safe-"+i).onchange=e=>{state.safe[i]=e.target.checked;save();renderSafe();};});
+ const n=state.safe.filter(Boolean).length;
+ $("#safeBar").style.width=(n/SAFE.length*100)+"%";
+ $("#safeProgress").textContent=n+" of "+SAFE.length+" safety checks confirmed";
+}
+function renderNotes(){$("#savedPrompt").textContent=state.savedPrompt||"No prompt saved yet.";$("#savedClean").textContent=state.savedClean||"No clean notes saved yet.";}
+$("#printLab").onclick=()=>window.print();
+$("#clearAll").onclick=()=>{state=defaults();try{localStorage.removeItem(KEY);}catch(e){} $("#rawText").value="";$("#cleanOut").textContent="Your cleaned notes will appear here.";fillPlan();renderLang();renderSafe();renderNotes();$("#status").textContent="Saved data cleared";};
+
+$("#rawText").value=state.raw||"";
+["optFiller","optMisheard","optLines","optPrivate"].forEach((id,i)=>{$("#"+id).checked=state.opts[["filler","misheard","lines","priv"][i]];});
+if(state.clean){$("#cleanOut").textContent=state.clean;}
+fillPlan();renderLang();renderSafe();renderNotes();
+</script>
+</body>
+</html>
