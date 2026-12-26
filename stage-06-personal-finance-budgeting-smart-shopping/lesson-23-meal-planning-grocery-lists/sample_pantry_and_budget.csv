@@ -1,0 +1,64 @@
+Section,Item,Quantity,Unit,Unit_Price_USD,Line_Total_USD,Aisle_or_Location,Use_By_or_Note,Action
+Budget,Weekly grocery budget,1,week,85.00,85.00,Household,3 people: 2 adults and 1 teenager,CAP
+Budget,Household size,3,people,,,Household,"Plan 7 days of breakfast, lunch, and dinner",INFO
+Pantry On Hand,Long grain rice,2,kg,3.40,6.80,Pantry shelf,Staple already on hand,USE FIRST - BASE
+Pantry On Hand,Dried black beans,0.9,kg,2.80,2.52,Pantry shelf,Staple already on hand,USE FIRST - BASE
+Pantry On Hand,Spaghetti,500,g,1.49,1.49,Pantry shelf,Staple already on hand,USE
+Pantry On Hand,Vegetable oil,1,L,3.29,3.29,Pantry shelf,Staple already on hand,USE
+Pantry On Hand,Rolled oats,800,g,2.49,2.49,Pantry shelf,Staple already on hand,USE
+Pantry On Hand,Tomato paste,2,cans,0.89,1.78,Pantry shelf,Staple already on hand,USE
+Pantry On Hand,Onions,4,pieces,0.60,2.40,Pantry shelf,Staple already on hand,USE
+Pantry On Hand,All-purpose flour,1,kg,1.29,1.29,Pantry shelf,Staple already on hand,USE
+Pantry On Hand,Frozen mixed vegetables,500,g,1.79,1.79,Freezer,Staple already on hand,USE
+Pantry On Hand,Salt and everyday spices,1,set,,,Pantry shelf,Already on hand; no purchase needed,USE
+Use First (Expiring),Baby spinach,200,g,2.49,2.49,Fridge,Use within 2 days,USE FIRST
+Use First (Expiring),Ripe bananas,5,pieces,0.28,1.40,Counter,Use within 3 days,USE FIRST
+Use First (Expiring),Plain yogurt,500,g,2.19,2.19,Fridge,Use within 4 days,USE FIRST
+Use First (Expiring),Chicken thighs,1.2,kg,4.49,5.39,Fridge,Use within 2 days,USE FIRST
+Use First (Expiring),Whole milk,1,L,1.39,1.39,Fridge,Use within 3 days,USE FIRST
+Planned Buy,Carrots,1,kg,1.49,1.49,Produce,Buy this week; price is the sample store unit price,BUY
+Planned Buy,Sweet potatoes,1.5,kg,1.79,2.69,Produce,Buy this week; price is the sample store unit price,BUY
+Planned Buy,Green cabbage,1,head,1.29,1.29,Produce,Buy this week; price is the sample store unit price,BUY
+Planned Buy,Tomatoes,1,kg,2.49,2.49,Produce,Buy this week; price is the sample store unit price,BUY
+Planned Buy,Bell peppers,3,pieces,0.89,2.67,Produce,Buy this week; price is the sample store unit price,BUY
+Planned Buy,Garlic,1,bulb,0.69,0.69,Produce,Buy this week; price is the sample store unit price,BUY
+Planned Buy,Lemons,3,pieces,0.50,1.50,Produce,Buy this week; price is the sample store unit price,BUY
+Planned Buy,Apples,1.5,kg,2.99,4.49,Produce,Buy this week; price is the sample store unit price,BUY
+Planned Buy,Bananas for later in the week,6,pieces,0.28,1.68,Produce,Buy this week; price is the sample store unit price,BUY
+Planned Buy,Eggs,18,count,4.99,4.99,Protein,Buy this week; price is the sample store unit price,BUY
+Planned Buy,Canned tuna,4,cans,1.29,5.16,Protein,Buy this week; price is the sample store unit price,BUY
+Planned Buy,Dry lentils,500,g,2.19,2.19,Protein,Buy this week; price is the sample store unit price,BUY
+Planned Buy,Chicken breast,1,kg,6.49,6.49,Protein,Buy this week; price is the sample store unit price,BUY
+Planned Buy,Cheddar cheese,200,g,2.79,2.79,Dairy,Buy this week; price is the sample store unit price,BUY
+Planned Buy,Whole milk top-up,2,L,2.29,2.29,Dairy,Buy this week; price is the sample store unit price,BUY
+Planned Buy,Plain yogurt top-up,1,kg,3.99,3.99,Dairy,Buy this week; price is the sample store unit price,BUY
+Planned Buy,Whole wheat bread,1,loaf,2.49,2.49,Bakery,Buy this week; price is the sample store unit price,BUY
+Planned Buy,Flour tortillas,10,pack,2.29,2.29,Bakery,Buy this week; price is the sample store unit price,BUY
+Planned Buy,Canned tomatoes,2,cans,1.09,2.18,Canned & Pantry,Buy this week; price is the sample store unit price,BUY
+Planned Buy,Peanut butter,500,g,3.49,3.49,Canned & Pantry,Buy this week; price is the sample store unit price,BUY
+Planned Buy,Frozen green peas,500,g,1.59,1.59,Frozen,Buy this week; price is the sample store unit price,BUY
+Planned Buy,Frozen berries,400,g,3.29,3.29,Frozen,Buy this week; price is the sample store unit price,BUY
+Unplanned Basket,Long grain rice,2,kg,3.40,6.80,Pantry & Grains,Duplicate of rice already on hand,AVOID
+Unplanned Basket,Vegetable oil,1,L,3.29,3.29,Pantry & Grains,Duplicate of oil already on hand,AVOID
+Unplanned Basket,Spaghetti,500,g,1.49,1.49,Pantry & Grains,Duplicate of pasta already on hand,AVOID
+Unplanned Basket,Onions,4,pieces,0.60,2.40,Produce,Duplicate of onions already on hand,AVOID
+Unplanned Basket,Brand cereal,1,box,5.99,5.99,Breakfast,Impulse breakfast buy; oats already on hand,AVOID
+Unplanned Basket,Potato chips,1,bag,3.99,3.99,Snacks,Impulse snack,AVOID
+Unplanned Basket,Soda,6,pack,4.49,4.49,Drinks,Impulse drink,AVOID
+Unplanned Basket,Salad kit,1,kit,4.99,4.99,Produce,Overlaps spinach already in the fridge,AVOID
+Unplanned Basket,Chicken breast,1.5,kg,7.99,11.99,Protein,Larger pack than the planned 1 kg,AVOID
+Unplanned Basket,Bottled water,12,pack,3.49,3.49,Drinks,Not needed for the meal plan,AVOID
+Unplanned Basket,Cookies,1,pack,3.79,3.79,Snacks,Impulse snack,AVOID
+Unplanned Basket,Sliced cheese,1,pack,4.29,4.29,Dairy,Overlaps planned cheddar,AVOID
+Unplanned Basket,Yogurt cups,8,pack,5.49,5.49,Dairy,Duplicate of yogurt already expiring,AVOID
+Unplanned Basket,Bananas,5,pieces,0.28,1.40,Produce,Duplicate of ripe bananas already on the counter,AVOID
+Unplanned Basket,Baby spinach,200,g,2.49,2.49,Produce,Duplicate of spinach that expires in 2 days,AVOID
+Unplanned Basket,Chicken thighs,1.2,kg,4.49,5.39,Protein,Duplicate of thighs that must be used in 2 days,AVOID
+Unplanned Basket,Frozen pizza,1,pizza,6.49,6.49,Frozen,Convenience add-on,AVOID
+Unplanned Basket,Ice cream,1,tub,5.29,5.29,Frozen,Impulse treat,AVOID
+Unplanned Basket,Granola bars,1,box,4.79,4.79,Snacks,Impulse snack,AVOID
+Unplanned Basket,Deli sandwich platter,1,platter,8.99,8.99,Deli,Convenience lunch,AVOID
+Unplanned Basket,Sparkling juice,1,bottle,3.99,3.99,Drinks,Impulse drink,AVOID
+Tempting Add-On,Family-pack chicken breast,2.5,kg,5.49,13.73,Protein,"Lower price per kg, but 1.5 kg extra may spoil before it is cooked",BUDGET AND WASTE TRAP
+Tempting Add-On,Pre-washed salad kit,1,kit,4.99,4.99,Produce,"Looks healthy, but baby spinach already expires in 2 days",WASTE TRAP
+Tempting Add-On,Flavored yogurt cups,8,pack,5.49,5.49,Dairy,Plain yogurt already expires in 4 days; sweetened cups add sugar,NUTRITION AND WASTE TRAP
