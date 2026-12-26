@@ -77,4 +77,5 @@ See [`CURRICULUM.md`](./CURRICULUM.md) for the complete 12-stage, 48-lesson road
 
 ### Stage 11: Privacy, AI Safety, Scam Defense & Your Everyday AI Playbook
 - **Lesson 41:** [What Never to Paste into AI (Passwords, Banking, IDs & Private Family Data)](stage-11-privacy-ai-safety-scam-defense-playbook/lesson-41-what-never-to-paste-into-ai/) — practice brief for fictional learner Marisol Vega, Red-Zone and safe-placeholder examples, interactive offline Safe-to-Paste Privacy & Redaction Checker, recorded AI comparison outputs, practice pack and answer key, privacy settings checklist, printable one-page PDF cheat sheet, and lesson-41-resources.zip.
+- **Lesson 42:** [Spotting AI-Powered Scams, Phishing Emails, Deepfake Voices & Fake Listings](stage-11-privacy-ai-safety-scam-defense-playbook/lesson-42-spotting-ai-scams-phishing-deepfakes-fake-listings/) — practice brief for fictional learner Rosalind Mercer, fictional scam scenarios and answer key, interactive offline Everyday Scam & Red-Flag Inspector Lab, recorded AI analysis, family safe-word card template, practice pack, printable one-page PDF cheat sheet, and lesson-42-resources.zip.
 
