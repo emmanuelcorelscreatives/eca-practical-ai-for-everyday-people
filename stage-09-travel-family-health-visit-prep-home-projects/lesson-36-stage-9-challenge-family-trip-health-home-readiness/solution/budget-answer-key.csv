@@ -1,0 +1,11 @@
+Category,Item,Planned cost (USD),Notes
+Lodging,Lakeside lodge - 2 nights,390.00,Fictional practice price
+Transport,Fuel for the round trip,80.00,Fictional practice price
+Transport,Parking,20.00,Fictional practice price
+Activities,Children's Museum family ticket,72.00,Fictional practice price
+Activities,Pine Lake boat tour family ticket,96.00,Fictional practice price
+Food,Meals and snacks for the weekend,150.00,Estimate
+Other,Small extras,25.00,Estimate
+,Planned total,833.00,Sum of the seven rows
+,Trip budget,900.00,From the family brief
+,Remaining buffer,67.00,900.00 - 833.00

@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stage 9 Challenge Dashboard — Lesson 36</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#eef2f3;color:#172b3d;font:20px/1.4 Arial,sans-serif}
+header{background:#123b46;color:white;padding:20px 42px 16px}
+h1{margin:0 0 6px;font-size:36px}h2{margin:0 0 12px;font-size:28px}h3{margin:0 0 8px;font-size:23px}
+header p{margin:0;color:#dcebed;font-size:18px}
+nav{display:flex;gap:10px;padding:12px 42px;background:#dce5e7;flex-wrap:wrap;align-items:center}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer;border:1px solid #17606b;background:#17606b;color:#fff;padding:9px 15px;border-radius:6px;font-weight:700}
+button.secondary{background:#fff;color:#164e59;border-color:#8ba5aa}
+nav button.active{background:#123b46;color:#fff;border-color:#123b46}
+main{padding:20px 42px 30px;max-width:1600px;margin:auto}
+section.panel{display:none}section.panel.active{display:block}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}
+.cols3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:start}
+.box{background:#fff;border:1px solid #cbd7da;border-radius:8px;padding:18px 22px;margin-bottom:16px}
+label{display:block;font-weight:700;margin:8px 0 5px}
+input[type=text],input[type=number],select,textarea{width:100%;padding:8px 11px;border:1px solid #9aadb2;border-radius:5px;background:#fff;color:#172b3d}
+textarea{min-height:80px;resize:vertical}
+.task{display:flex;gap:14px;align-items:flex-start;padding:9px 4px;border-bottom:1px solid #e0e7e8;font-weight:400;margin:0}
+.task input{width:24px;height:24px;flex:none;margin-top:2px;accent-color:#17606b}
+.task.done span{text-decoration:line-through;color:#526572}
+.zone{padding:13px 18px;border-left:7px solid;margin:10px 0;border-radius:4px}
+.green{background:#dcf4e7;border-color:#16845b}.yellow{background:#fff1c7;border-color:#c58b00}.red{background:#fde0e0;border-color:#c73535}
+table{width:100%;border-collapse:collapse;background:#fff}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid #d7e1e3;vertical-align:middle}
+th{background:#dce9e8}
+td input{padding:6px 8px}
+.total{font-size:30px;font-weight:800;color:#123b46}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.muted{color:#425866;font-size:18px}
+.bar{height:22px;background:#d7e1e3;border-radius:11px;overflow:hidden;margin:8px 0}
+.bar div{height:100%;background:#16845b}
+.day h3{color:#123b46;border-bottom:2px solid #dce9e8;padding-bottom:6px}
+.pill{display:inline-block;padding:3px 10px;border-radius:12px;background:#dce9e8;font-size:17px;margin-left:6px}
+footer{color:#425866;font-size:16px;margin-top:8px}
+#status{margin-left:auto;align-self:center;font-size:17px}
+.score{font-size:44px;font-weight:800;color:#123b46}
+@media(max-width:1000px){.cols,.cols3{grid-template-columns:1fr}main,header,nav{padding-left:16px;padding-right:16px}}
+@media print{nav,footer,.actions,.noprint{display:none!important}section.panel{display:block!important}body{background:#fff}.box{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header><h1>Stage 9 Challenge Dashboard</h1><p id="scenario">Fictional Bennett family weekend at Pine Lake · Friday, May 14 – Sunday, May 16, 2027 · Works offline; no account required.</p></header>
+<nav>
+<button id="tabOverview" class="active" data-tab="overview">Overview</button>
+<button id="tabTrip" class="secondary" data-tab="trip">Itinerary</button>
+<button id="tabBudget" class="secondary" data-tab="budget">Budget</button>
+<button id="tabHealth" class="secondary" data-tab="health">Health-prep card</button>
+<button id="tabHome" class="secondary" data-tab="home">Home readiness</button>
+<button id="download" class="secondary">Download notes</button>
+<button id="print" class="secondary">Print</button>
+<span id="status" role="status"></span>
+</nav>
+<main>
+<section id="overview" class="panel active">
+<div class="cols">
+<div class="box"><h2>Challenge progress</h2><div id="overall" class="score"></div><div class="bar"><div id="overallBar"></div></div><p id="overallDetail" class="muted"></p></div>
+<div class="box"><h2>Family brief at a glance</h2>
+<table><tbody>
+<tr><th>Travelers</th><td>Two adults and two children, ages 9 and 6</td></tr>
+<tr><th>Dates</th><td>Leave Friday, May 14, 4:30 PM · Return Sunday, May 16, afternoon</td></tr>
+<tr><th>Budget</th><td>$900 for the whole family</td></tr>
+<tr><th>Health note</th><td>The 6-year-old uses a prescribed quick-relief inhaler</td></tr>
+<tr><th>Home note</th><td>Gas stove; main water shutoff in the basement; neighbor waters plants</td></tr>
+</tbody></table></div>
+</div>
+<div class="cols">
+<div class="box"><h3>Itinerary</h3><p id="ovTrip" class="total"></p><p class="muted">Main activities per day, checked against the two-activity limit.</p></div>
+<div class="box"><h3>Budget</h3><p id="ovBudget" class="total"></p><p id="ovBudgetDetail" class="muted"></p></div>
+</div>
+<div class="cols">
+<div class="box"><h3>Health-prep card</h3><p id="ovHealth" class="total"></p><p class="muted">Card items confirmed.</p></div>
+<div class="box"><h3>Home readiness</h3><p id="ovHome" class="total"></p><p class="muted">Checklist steps completed.</p></div>
+</div>
+</section>
+
+<section id="trip" class="panel">
+<div class="cols3" id="days"></div>
+<div class="box"><h3>Moved or dropped from the wish list</h3><textarea id="moved" aria-label="Moved or dropped"></textarea></div>
+</section>
+
+<section id="budget" class="panel">
+<div class="box"><h2>Weekend budget tracker</h2><div id="budgetTotal" class="total"></div><p id="budgetDetail" class="muted"></p><div id="budgetZone" class="zone"></div></div>
+<div class="box"><table><thead><tr><th>Category</th><th>Item</th><th>Planned cost (USD)</th><th>Include</th></tr></thead><tbody id="budgetRows"></tbody></table>
+<div class="actions"><button id="addCost" class="secondary">Add cost</button></div></div>
+</section>
+
+<section id="health" class="panel">
+<div class="cols">
+<div class="box"><h2>Travel medication &amp; emergency card</h2><p id="healthProgress" class="total"></p><div id="healthItems"></div>
+<div class="zone yellow"><strong>Use the original label.</strong> Copy the exact medicine name, dose, and schedule from the label. Do not add a name or dose that AI suggested.</div></div>
+<div class="box"><h2>Contacts and notes</h2>
+<label for="medNote">Medicine details copied from the label</label><textarea id="medNote"></textarea>
+<label for="contacts">Emergency contacts</label><textarea id="contacts" placeholder="Doctor, pharmacist, nearest urgent care, local emergency number"></textarea>
+<div class="zone red"><strong>Urgent warning signs</strong>Severe trouble breathing, chest pain, fainting, or signs of a stroke need emergency care right away. Do not wait for an AI response.</div></div>
+</div>
+</section>
+
+<section id="home" class="panel">
+<div class="box"><h2>Pre-trip home shutoff &amp; safety readiness</h2><p id="homeProgress" class="total"></p></div>
+<div class="cols" id="homeGroups"></div>
+<div class="zone red"><strong>If you smell gas</strong>Leave immediately and call the gas utility or emergency services from outside.</div>
+</section>
+<footer><button id="reset" class="secondary">Restore fictional practice data</button> <button id="clear" class="secondary">Clear and start my own plan</button><p>Changes are saved only in this browser. Clear your data when using a shared computer. All family details, hours, and prices are fictional practice values.</p></footer>
+</main>
+<script>
+const KEY="eca-lesson36-stage9-dashboard";
+const LIMIT=900;
+function defaults(){return {
+ days:[
+  {name:"Friday, May 14 — Travel and Settle In",rows:[
+   {time:"4:00 PM",plan:"Finish the home readiness checklist",note:"Before loading the car",main:false,done:true},
+   {time:"4:30 PM",plan:"Leave home",note:"About a two-hour drive",main:false,done:false},
+   {time:"6:30 PM",plan:"Arrive and check in at the lakeside lodge",note:"Check-in from 4:00 PM",main:false,done:false},
+   {time:"7:15 PM",plan:"Dinner near the lodge",note:"",main:false,done:false},
+   {time:"8:15 PM",plan:"Rest",note:"Light arrival evening",main:false,done:false}]},
+  {name:"Saturday, May 15 — Museum and Boat Tour",rows:[
+   {time:"8:30 AM",plan:"Breakfast",note:"",main:false,done:false},
+   {time:"10:00 AM",plan:"Children's Museum",note:"Opens 10:00 AM; about 2 hours",main:true,done:false},
+   {time:"12:15 PM",plan:"Lunch",note:"",main:false,done:false},
+   {time:"1:15 PM",plan:"Travel to the pier",note:"30-minute buffer",main:false,done:false},
+   {time:"2:00 PM",plan:"Pine Lake boat tour",note:"Last tour of the day is 2:00 PM",main:true,done:false},
+   {time:"3:30 PM",plan:"Rest at the lodge",note:"",main:false,done:false},
+   {time:"6:30 PM",plan:"Easy lakeside walk and ice cream near the pier",note:"Evening stroll",main:false,done:false}]},
+  {name:"Sunday, May 16 — Trail and Drive Home",rows:[
+   {time:"9:00 AM",plan:"Lakeside nature trail",note:"Easy family walk, about 1 hour",main:true,done:false},
+   {time:"10:15 AM",plan:"Pack and check out",note:"Check-out by 11:00 AM",main:false,done:false},
+   {time:"11:30 AM",plan:"Lunch",note:"",main:false,done:false},
+   {time:"1:00 PM",plan:"Drive home",note:"Arrive home in the afternoon",main:false,done:false}]}
+ ],
+ moved:"Saturday farmers market: nice-to-have; swap it for the Children's Museum if the family prefers.\nScience center and mini golf: skipped to keep no more than two main activities a day.\nBeach at sunset: optional on Friday evening.",
+ costs:[
+  {cat:"Lodging",item:"Lakeside lodge - 2 nights",cost:390,include:true},
+  {cat:"Transport",item:"Fuel for the round trip",cost:80,include:true},
+  {cat:"Transport",item:"Parking",cost:20,include:true},
+  {cat:"Activities",item:"Children's Museum family ticket",cost:72,include:true},
+  {cat:"Activities",item:"Pine Lake boat tour family ticket",cost:96,include:true},
+  {cat:"Food",item:"Meals and snacks for the weekend",cost:150,include:true},
+  {cat:"Other",item:"Small extras",cost:25,include:true}],
+ health:[
+  {text:"Prescribed quick-relief inhaler packed in its original labeled packaging",done:false},
+  {text:"Exact name, dose, and schedule copied from the label",done:false},
+  {text:"Asked the doctor or pharmacist about a spare inhaler and storage",done:false},
+  {text:"Small first-aid kit packed",done:false},
+  {text:"Emergency contacts filled in",done:false},
+  {text:"Urgent warning signs reviewed with the family",done:false}],
+ medNote:"",contacts:"",
+ home:[
+  {group:"Kitchen and appliances",items:["Turn off the gas stove and oven, and check every burner knob","Unplug small appliances that are not needed","Check that the kitchen and bathroom taps are fully off"]},
+  {group:"Water",items:["Find the main water shutoff valve in the basement, near the water heater","Look under the sinks for drips or damp spots","Turn off the main water only if your household normally does this"]},
+  {group:"Heating and windows",items:["Set the thermostat to your usual away setting","Close and lock every window"]},
+  {group:"Doors and security",items:["Lock every exterior door","Turn off lights, except timer or security lights","Take out the trash"]},
+  {group:"Neighbor and contact notes",items:["Confirm the neighbor will water the plants","Share your return time privately with the neighbor"]}
+ ].map(g=>({group:g.group,items:g.items.map(text=>({text,done:false}))}))
+};}
+function blank(){const d=defaults();d.days.forEach(x=>{x.rows=[];});d.moved="";d.costs=[];d.health.forEach(h=>h.done=false);d.home.forEach(g=>g.items.forEach(i=>i.done=false));d.days=[{name:"Day 1",rows:[]},{name:"Day 2",rows:[]},{name:"Day 3",rows:[]}];return d;}
+let state;
+try{state=JSON.parse(localStorage.getItem(KEY))||defaults();}catch(e){state=defaults();}
+const $=s=>document.querySelector(s);
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state));$("#status").textContent="Saved in this browser";}catch(e){$("#status").textContent="Saving unavailable; download your notes";}}
+function show(tab){document.querySelectorAll("section.panel").forEach(p=>p.classList.toggle("active",p.id===tab));document.querySelectorAll("[data-tab]").forEach(b=>{b.classList.toggle("active",b.dataset.tab===tab);b.classList.toggle("secondary",b.dataset.tab!==tab);});window.scrollTo(0,0);}
+document.querySelectorAll("[data-tab]").forEach(b=>b.addEventListener("click",()=>show(b.dataset.tab)));
+function money(n){return "$"+n.toFixed(2);}
+function planned(){return state.costs.reduce((s,c)=>s+(c.include?Number(c.cost)||0:0),0);}
+function mainCount(d){return d.rows.filter(r=>r.main).length;}
+function homeCounts(){let done=0,all=0;state.home.forEach(g=>g.items.forEach(i=>{all++;if(i.done)done++;}));return [done,all];}
+
+function renderTrip(){
+ const wrap=$("#days");wrap.replaceChildren();
+ state.days.forEach((d,di)=>{
+  const box=document.createElement("div");box.className="box day";box.id="day-"+di;
+  const h=document.createElement("h3");h.textContent=d.name;box.append(h);
+  const m=mainCount(d);
+  const z=document.createElement("div");z.className="zone "+(m>2?"red":"green");z.id="dayzone-"+di;
+  z.textContent=m+" main "+(m===1?"activity":"activities")+(m>2?" — over the two-activity limit":" — within the two-activity limit");
+  box.append(z);
+  const t=document.createElement("table");
+  const hr=document.createElement("tr");["Done","Time","Plan"].forEach(x=>{const th=document.createElement("th");th.textContent=x;hr.append(th);});t.append(hr);
+  d.rows.forEach((r,ri)=>{
+   const tr=document.createElement("tr");
+   const td0=document.createElement("td");const cb=document.createElement("input");cb.type="checkbox";cb.id="trip-"+di+"-"+ri;cb.checked=r.done;cb.setAttribute("aria-label","Done: "+r.plan);
+   cb.addEventListener("change",()=>{r.done=cb.checked;save();renderAll();});td0.append(cb);tr.append(td0);
+   const td1=document.createElement("td");td1.textContent=r.time;td1.style.whiteSpace="nowrap";tr.append(td1);
+   const td2=document.createElement("td");const s=document.createElement("div");s.textContent=r.plan;if(r.main){const p=document.createElement("span");p.className="pill";p.textContent="main";s.append(p);}td2.append(s);
+   if(r.note){const n=document.createElement("div");n.className="muted";n.textContent=r.note;td2.append(n);}tr.append(td2);
+   if(r.done)tr.style.opacity=".7";
+   t.append(tr);
+  });
+  box.append(t);wrap.append(box);
+ });
+ $("#moved").value=state.moved;
+}
+$("#moved").addEventListener("input",e=>{state.moved=e.target.value;save();});
+
+function renderBudget(){
+ const tb=$("#budgetRows");tb.replaceChildren();
+ state.costs.forEach((c,i)=>{
+  const tr=document.createElement("tr");tr.id="cost-"+i;
+  [ ["text","cat"],["text","item"],["number","cost"] ].forEach(([type,key])=>{
+   const td=document.createElement("td");const el=document.createElement("input");el.type=type;el.value=c[key];el.id="cost-"+i+"-"+key;el.setAttribute("aria-label",c.item+" "+key);
+   if(type==="number"){el.min="0";el.step="0.01";el.style.width="140px";}
+   el.addEventListener("input",()=>{c[key]=type==="number"?Number(el.value):el.value;save();renderTotals();});
+   td.append(el);tr.append(td);
+  });
+  const td=document.createElement("td");const cb=document.createElement("input");cb.type="checkbox";cb.id="cost-"+i+"-include";cb.checked=c.include;cb.style.width="24px";cb.style.height="24px";cb.setAttribute("aria-label","Include "+c.item);
+  cb.addEventListener("change",()=>{c.include=cb.checked;save();renderTotals();});td.append(cb);tr.append(td);
+  tb.append(tr);
+ });
+ renderTotals();
+}
+function renderTotals(){
+ const p=planned(),buf=LIMIT-p;
+ $("#budgetTotal").textContent="Planned total: "+money(p);
+ $("#budgetDetail").textContent="Trip budget: "+money(LIMIT)+" · "+(buf>=0?"Remaining buffer: "+money(buf):"Over budget by "+money(-buf));
+ const z=$("#budgetZone");z.className="zone "+(buf>=0?"green":"red");
+ z.textContent=buf>=0?"Within the $900 limit, with "+money(buf)+" left as a buffer.":"Over the $900 limit. Remove or reduce a cost.";
+ renderOverview();
+}
+$("#addCost").addEventListener("click",()=>{state.costs.push({cat:"Other",item:"New cost",cost:0,include:true});save();renderBudget();});
+
+function renderHealth(){
+ const list=$("#healthItems");list.replaceChildren();
+ state.health.forEach((h,i)=>{
+  const l=document.createElement("label");l.className="task"+(h.done?" done":"");
+  const cb=document.createElement("input");cb.type="checkbox";cb.id="health-"+i;cb.checked=h.done;
+  cb.addEventListener("change",()=>{h.done=cb.checked;save();renderAll();});
+  const s=document.createElement("span");s.textContent=h.text;l.append(cb,s);list.append(l);
+ });
+ const d=state.health.filter(h=>h.done).length;
+ $("#healthProgress").textContent=d+" of "+state.health.length+" confirmed";
+ $("#medNote").value=state.medNote;$("#contacts").value=state.contacts;
+}
+$("#medNote").addEventListener("input",e=>{state.medNote=e.target.value;save();});
+$("#contacts").addEventListener("input",e=>{state.contacts=e.target.value;save();});
+
+function renderHome(){
+ const wrap=$("#homeGroups");wrap.replaceChildren();
+ state.home.forEach((g,gi)=>{
+  const box=document.createElement("div");box.className="box";box.id="homegroup-"+gi;
+  const h=document.createElement("h3");h.textContent=g.group;box.append(h);
+  g.items.forEach((it,ii)=>{
+   const l=document.createElement("label");l.className="task"+(it.done?" done":"");
+   const cb=document.createElement("input");cb.type="checkbox";cb.id="home-"+gi+"-"+ii;cb.checked=it.done;
+   cb.addEventListener("change",()=>{it.done=cb.checked;save();renderAll();});
+   const s=document.createElement("span");s.textContent=it.text;l.append(cb,s);box.append(l);
+  });
+  wrap.append(box);
+ });
+ const [d,a]=homeCounts();
+ $("#homeProgress").textContent=d+" of "+a+" steps completed";
+}
+function renderOverview(){
+ const mains=state.days.map(mainCount);
+ const over=mains.filter(m=>m>2).length;
+ $("#ovTrip").textContent=mains.join(" · ")+" main activities";
+ const p=planned();
+ $("#ovBudget").textContent=money(p)+" planned";
+ $("#ovBudgetDetail").textContent=p<=LIMIT?"Buffer: "+money(LIMIT-p)+" under the $900 limit":"Over the $900 limit";
+ const hd=state.health.filter(h=>h.done).length;
+ $("#ovHealth").textContent=hd+" of "+state.health.length+" confirmed";
+ const [d,a]=homeCounts();
+ $("#ovHome").textContent=d+" of "+a+" steps completed";
+ const parts=[over===0&&mains.some(m=>m>0),p<=LIMIT&&p>0,hd===state.health.length,a>0&&d===a];
+ const score=parts.filter(Boolean).length;
+ $("#overall").textContent=score+" of 4 parts ready";
+ $("#overallBar").style.width=(score/4*100)+"%";
+ $("#overallDetail").textContent="A part is ready when the itinerary stays within two main activities a day, the budget is within $900, every health-prep item is confirmed, and every home step is completed.";
+}
+function renderAll(){renderTrip();renderBudget();renderHealth();renderHome();renderOverview();}
+function downloadNotes(){
+ const lines=["Stage 9 Challenge Dashboard notes",""];
+ state.days.forEach(d=>{lines.push(d.name);d.rows.forEach(r=>lines.push("  ["+(r.done?"x":" ")+"] "+r.time+"  "+r.plan+(r.note?" ("+r.note+")":"")));lines.push("");});
+ lines.push("Moved or dropped: "+state.moved,"");
+ state.costs.forEach(c=>lines.push(c.cat+" | "+c.item+" | "+money(Number(c.cost)||0)+(c.include?"":" | not included")));
+ lines.push("Planned total: "+money(planned()),"");
+ lines.push("Health-prep card:");state.health.forEach(h=>lines.push("  ["+(h.done?"x":" ")+"] "+h.text));
+ lines.push("Medicine details: "+state.medNote,"Contacts: "+state.contacts,"");
+ lines.push("Home readiness:");state.home.forEach(g=>{lines.push("  "+g.group);g.items.forEach(i=>lines.push("    ["+(i.done?"x":" ")+"] "+i.text));});
+ const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([lines.join("\n")],{type:"text/plain"}));a.download="stage-9-challenge-notes.txt";a.click();
+}
+$("#download").addEventListener("click",downloadNotes);
+$("#print").addEventListener("click",()=>window.print());
+$("#reset").addEventListener("click",()=>{state=defaults();save();renderAll();});
+$("#clear").addEventListener("click",()=>{if(confirm("Clear the practice data and start your own plan?")){state=blank();save();renderAll();}});
+renderAll();
+</script>
+</body>
+</html>
