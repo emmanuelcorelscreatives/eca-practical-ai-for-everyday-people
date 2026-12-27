@@ -1,5 +1,8 @@
 # Practical AI for Everyday People (2027 Edition) — Student Materials
 
+> **Copy-Pasteable Prompts & Line-by-Line Workflow Guide:** Read [COMMANDS_AND_CODE_GUIDE.md](./COMMANDS_AND_CODE_GUIDE.md) for every copy-paste everyday prompt template, verification rule, and custom-assistant blueprint across all 11 stages (44 lessons).
+
+
 Official companion repository for **Practical AI for Everyday People** by **Emmanuel Corels** (**Emmanuel Corels Academy**).
 
 Zero coding and zero tech jargon — every folder contains the printable 1-page PDF cheat sheets, copy-paste everyday prompt packs, and practice templates used live in the course.
